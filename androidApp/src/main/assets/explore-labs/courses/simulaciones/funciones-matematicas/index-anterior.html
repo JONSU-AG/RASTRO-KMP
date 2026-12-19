@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de funciones matemáticas: lineal, cuadrática, exponencial, logarítmica y trigonométrica con gráficas cartesianas en tiempo real.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Funciones Matemáticas · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"><link rel="stylesheet" href="../../runtime/math-teaching.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <path d="M6 38 L22 6 L38 38" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M6 6 L38 38" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+              <path d="M38 6 L6 38" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Funciones matemáticas</span>
+          </span>
+        </div>
+        <span class="hero__badge">Álgebra · Gráficas cartesianas</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Matemáticas · Funciones elementales</p>
+          <h1>Funciones Matemáticas</h1>
+          <p class="hero__lead">Una función relaciona cada entrada x con una salida f(x). Cambia un valor, mira el punto en la gráfica y comprueba cómo se obtiene su altura.</p>
+        </div>
+        <div class="hero__law" aria-label="Función general">
+          <span class="hero__law-label">Función general</span>
+          <span class="hero__law-formula">f(x) = a·f(b(x−h)) + k</span>
+          <span class="hero__law-note">Transformaciones de funciones</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Gráfica de la función</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div id="studyExplanation" class="study-explanation" aria-live="polite"></div>
+<div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Selecciona el tipo de función y ajusta los coeficientes para modificar la gráfica.</p>
+
+            <div class="study-explanation"><label for="probeX"><strong>Elige una entrada x</strong> · <output id="probeXOut">1</output></label>
+<input id="probeX" type="range" min="-5" max="5" step="0.5" value="1" style="width:100%;min-height:44px;accent-color:#087b5b">
+<p id="probeResult" role="status"></p></div><div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Información de la función">
+                <div class="readout">
+                  <span class="readout__label" id="typeLabel">Tipo</span>
+                  <span class="readout__value"><span id="typeValue">—</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="rootsLabel">Raíces</span>
+                  <span class="readout__value"><span id="rootsValue">—</span></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta la función</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="funcType">Tipo de función</label>
+                  <output class="control__value" id="funcTypeOut" for="funcType">Lineal</output>
+                </div>
+                <div style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <button type="button" class="func-btn" data-type="linear" aria-pressed="true">Lineal</button>
+                  <button type="button" class="func-btn" data-type="quadratic" aria-pressed="false">Cuadrática</button>
+                  <button type="button" class="func-btn" data-type="exponential" aria-pressed="false">Exponencial</button>
+                  <button type="button" class="func-btn" data-type="logarithmic" aria-pressed="false">Logarítmica</button>
+                  <button type="button" class="func-btn" data-type="sine" aria-pressed="false">Seno</button>
+                  <button type="button" class="func-btn" data-type="cosine" aria-pressed="false">Coseno</button>
+                </div>
+              </div>
+
+              <div class="control" id="ctrl-a">
+                <div class="control__head">
+                  <label for="coefA">Coeficiente <span class="control__symbol">a</span></label>
+                  <output class="control__value" id="coefAOut" for="coefA">1,0</output>
+                </div>
+                <input class="range" id="coefA" type="range" min="-10" max="10" step="0.1" value="1">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Amplitud / pendiente</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrl-b">
+                <div class="control__head">
+                  <label for="coefB">Coeficiente <span class="control__symbol">b</span></label>
+                  <output class="control__value" id="coefBOut" for="coefB">0,0</output>
+                </div>
+                <input class="range" id="coefB" type="range" min="-10" max="10" step="0.1" value="0">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Frecuencia / desplazamiento</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrl-c">
+                <div class="control__head">
+                  <label for="coefC">Coeficiente <span class="control__symbol">c</span></label>
+                  <output class="control__value" id="coefCOut" for="coefC">0,0</output>
+                </div>
+                <input class="range" id="coefC" type="range" min="-10" max="10" step="0.1" value="0">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Desplazamiento vertical</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrl-d">
+                <div class="control__head">
+                  <label for="coefD">Coeficiente <span class="control__symbol">d</span></label>
+                  <output class="control__value" id="coefDOut" for="coefD">0,0</output>
+                </div>
+                <input class="range" id="coefD" type="range" min="-10" max="10" step="0.1" value="0">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Desplazamiento horizontal</span>
+                  <span>10</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Cambia un control a la vez y compara la gráfica. Solo aparecen los parámetros que utiliza la función elegida.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Propiedades de la función</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--domain">
+                <span class="metric__label">Dominio</span>
+                <span class="metric__value"><span id="mDomain">ℝ</span></span>
+              </article>
+              <article class="metric metric--range">
+                <span class="metric__label">Rango</span>
+                <span class="metric__value"><span id="mRange">ℝ</span></span>
+              </article>
+              <article class="metric metric--roots">
+                <span class="metric__label">Raíces</span>
+                <span class="metric__value"><span id="mRoots">—</span></span>
+              </article>
+              <article class="metric metric--vertex">
+                <span class="metric__label">Vértice / punto clave</span>
+                <span class="metric__value"><span id="mVertex">—</span></span>
+              </article>
+              <article class="metric metric--asymptote">
+                <span class="metric__label">Asíntota</span>
+                <span class="metric__value"><span id="mAsymptote">—</span></span>
+              </article>
+              <article class="metric metric--period">
+                <span class="metric__label">Periodo</span>
+                <span class="metric__value"><span id="mPeriod">—</span></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Selecciona un tipo de función y ajusta los coeficientes para observar cómo cambia la gráfica.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">Ecuación de la función</span>
+              <p class="equation" id="equationMain">f(x) = mx + b</p>
+              <p class="equation-note" id="equationNote">Función lineal.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> Funciones elementales de una variable real. Gráfica en el plano cartesiano con ejes x (horizontal) e y (vertical).</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails">
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    <p class="stage-hint">Logaritmos en base 10. Para seno y coseno se muestran raíces del intervalo [−10, 10]; la lista resume hasta ocho. Las gráficas representan funciones ideales.</p></main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Matemáticas</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar las gráficas.</div>
+  </noscript>
+
+  <script src="../../runtime/math-teaching.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

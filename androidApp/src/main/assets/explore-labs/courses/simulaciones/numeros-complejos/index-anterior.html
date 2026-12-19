@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de números complejos en el plano de Argand: módulo, argumento, forma binómica y polar, suma, resta, multiplicación, división, potencias y raíces.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Números Complejos - Simulador</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M6 22 L22 38 L38 22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Números complejos</span>
+          </span>
+        </div>
+        <span class="hero__badge">Plano de Argand</span>
+      </div>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Análisis complejo</p>
+          <h1>Números Complejos</h1>
+          <p class="hero__lead">Explora números complejos en el plano de Argand. Ajusta parte real e imaginaria, observa módulo, argumento, forma polar y operaciones entre dos números complejos.</p>
+        </div>
+        <div class="hero__law" aria-label="Fórmula de número complejo">
+          <span class="hero__law-label">Número complejo</span>
+          <span class="hero__law-formula">z = a + bi &nbsp;&nbsp;·&nbsp;&nbsp; z = r(cos θ + i·sin θ)</span>
+          <span class="hero__law-note">m = √(a²+b²) &nbsp; θ = arctan(b/a)</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Plano de Argand</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Arrastra los puntos en el plano complejo para modificar los números.</p>
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnReset" class="btn btn--ghost"><span aria-hidden="true">↺</span> Reiniciar</button>
+              </div>
+              <div class="readouts">
+                <div class="readout">
+                  <span class="readout__label" id="z1Label">z₁</span>
+                  <span class="readout__value"><span id="z1Value">3+2i</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="z2Label">z₂</span>
+                  <span class="readout__value"><span id="z2Value">-1+4i</span></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta los números complejos</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="z1r">z₁ real</label>
+                  <output class="control__value" id="z1rOut">3,0</output>
+                </div>
+                <input class="range" id="z1r" type="range" min="-10" max="10" step="0.1" value="3">
+                <div class="control__meta"><span>-10</span><span class="control__hint">Parte real de z₁</span><span>10</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="z1i">z₁ imag</label>
+                  <output class="control__value" id="z1iOut">2,0</output>
+                </div>
+                <input class="range" id="z1i" type="range" min="-10" max="10" step="0.1" value="2">
+                <div class="control__meta"><span>-10</span><span class="control__hint">Parte imaginaria de z₁</span><span>10</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="z2r">z₂ real</label>
+                  <output class="control__value" id="z2rOut">-1,0</output>
+                </div>
+                <input class="range" id="z2r" type="range" min="-10" max="10" step="0.1" value="-1">
+                <div class="control__meta"><span>-10</span><span class="control__hint">Parte real de z₂</span><span>10</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="z2i">z₂ imag</label>
+                  <output class="control__value" id="z2iOut">4,0</output>
+                </div>
+                <input class="range" id="z2i" type="range" min="-10" max="10" step="0.1" value="4">
+                <div class="control__meta"><span>-10</span><span class="control__hint">Parte imaginaria de z₂</span><span>10</span></div>
+              </div>
+            </div>
+            <p class="helper-note">Arrastra los puntos en el plano para modificar los números complejos en tiempo real.</p>
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+        <aside class="workspace__side">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div><p class="section-kicker">En vivo</p><h2 id="metricsTitle">Propiedades complejas</h2></div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric metric--z1mod"><span class="metric__label">|z₁|</span><span class="metric__value"><span id="mZ1mod">3,61</span></span></article>
+              <article class="metric metric--z1arg"><span class="metric__label">arg(z₁)</span><span class="metric__value"><span id="mZ1arg">33,69</span> <span class="unit">°</span></span></article>
+              <article class="metric metric--z2mod"><span class="metric__label">|z₂|</span><span class="metric__value"><span id="mZ2mod">4,12</span></span></article>
+              <article class="metric metric--z2arg"><span class="metric__label">arg(z₂)</span><span class="metric__value"><span id="mZ2arg">104,04</span> <span class="unit">°</span></span></article>
+              <article class="metric metric--zsum"><span class="metric__label">z₁ + z₂</span><span class="metric__value"><span id="mZsum">2+6i</span></span></article>
+              <article class="metric metric--zprod"><span class="metric__label">z₁ · z₂</span><span class="metric__value"><span id="mZprod">-11+10i</span></span></article>
+            </div>
+          </section>
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <div class="explain-text" id="explainText"><p>Ajusta los números complejos y observa cómo cambian sus propiedades.</p></div>
+            <div class="equation-box">
+              <span class="equation-box__label">Ecuación</span>
+              <p class="equation" id="equationMain">z = a + bi</p>
+              <p class="equation-note" id="equationNote">Forma binómica</p>
+            </div>
+          </section>
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+          <section class="model-note"><span class="model-note__icon" aria-hidden="true">i</span><p><strong>Condiciones del modelo:</strong> Números complejos en el plano de Argand. i² = -1.</p></section>
+        </aside>
+      </div>
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary><span><span class="section-kicker">Paso a paso</span><span class="calc-title" id="calcTitle">Cálculos</span></span><span class="summary-hint" aria-hidden="true"></span></summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    </main>
+    <footer class="footer"><span>Simulaciones educativas · Matemáticas</span><span>Recurso independiente · Canvas + JavaScript</span></footer>
+  </div>
+  <noscript><div class="noscript">Este simulador necesita JavaScript activado.</div></noscript>
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

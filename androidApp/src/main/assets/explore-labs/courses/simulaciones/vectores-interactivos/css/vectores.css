@@ -1,0 +1,36 @@
+:root { --bg: #f7f1e6; --fg: #2a2a2a; --surface: #fffaf0; --accent: #e07a10; --a: #1f6fd1; --b: #e0651a; --r: #1d9a5b; --muted: #7a7266; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display: flex; flex-direction: column; min-height: 100vh; padding: 12px; gap: 10px; }
+header h1 { margin: 0; font-size: 1.35rem; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+nav button, .btn { flex: none; border: 1.5px solid color-mix(in srgb, var(--fg) 22%, transparent); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 8px 14px; font: 600 .95rem system-ui, sans-serif; cursor: pointer; }
+nav button.on, .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; }
+main { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+#stage { position: relative; background: var(--surface); border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--fg) 12%, transparent); overflow: hidden; width: 100%; height: 360px; flex: none; }
+#plano { width: 100%; height: 100%; display: block; touch-action: none; }
+#panel { display: flex; flex-direction: column; gap: 10px; }
+#explain { background: var(--surface); border-radius: 16px; padding: 12px 14px; border: 1.5px solid color-mix(in srgb, var(--fg) 10%, transparent); }
+#explain h2 { margin: 0 0 6px; font-size: 1.05rem; }
+#explain .row { margin: 4px 0; font-size: 1rem; }
+#explain .eq { font: 600 1.02rem ui-monospace, "Roboto Mono", monospace; }
+#explain .tip { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.a { color: var(--a); font-weight: 700; } .b { color: var(--b); font-weight: 700; } .r { color: var(--r); font-weight: 700; }
+#controls { display: flex; flex-wrap: wrap; gap: 8px; }
+#examples { display: flex; flex-direction: column; gap: 8px; }
+.ex { text-align: left; border-radius: 14px; padding: 10px 12px; }
+.ex.on { outline: 2.5px solid var(--accent); }
+.ex small { display: block; color: var(--muted); font-weight: 500; }
+.steps { margin: 6px 0 0; padding-left: 20px; }
+.steps li { margin: 4px 0; }
+.steps li.future { opacity: .3; }
+.steps li.now { font-weight: 700; }
+.answer { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--r) 14%, transparent); font-weight: 700; }
+@media (min-width: 820px) and (orientation: landscape) {
+  main { flex-direction: row; }
+  #stage { flex: 1.2; }
+  #panel { flex: 1; overflow: auto; }
+}

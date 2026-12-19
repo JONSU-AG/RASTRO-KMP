@@ -1,0 +1,446 @@
+/* Estilos para la Tabla Periódica Interactiva de los 118 Elementos - JOHJNA */
+
+:root {
+  --bg-color: #0b0e14;
+  --surface-color: rgba(18, 22, 32, 0.92);
+  --surface-border: rgba(255, 255, 255, 0.1);
+  --accent-color: #0a84ff;
+  --text-primary: #f5f5f7;
+  --text-secondary: #8e8e93;
+  --text-muted: #636366;
+  --panel-width: 360px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra Superior */
+.top-nav {
+  padding: 10px 16px;
+  background: var(--surface-color);
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 20;
+}
+
+.brand-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-section h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.brand-section span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.search-box {
+  position: relative;
+  min-width: 220px;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #fff;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--accent-color);
+}
+
+/* Barra de Filtros */
+.filters-bar {
+  padding: 8px 16px;
+  background: rgba(14, 18, 26, 0.85);
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  z-index: 15;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.filter-group-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-right: 4px;
+  font-weight: 600;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.filter-btn.active {
+  background: var(--accent-color);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Área Principal con Scroll Horizontal */
+.main-layout {
+  flex: 1;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+.table-scroll-container {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+/* CSS Grid de la Tabla Periódica (18 columnas + 1 col periodos = 19 cols) */
+.periodic-grid {
+  display: grid;
+  grid-template-columns: 24px repeat(18, minmax(42px, 58px));
+  grid-template-rows: 20px repeat(7, minmax(48px, 64px)) 12px repeat(2, minmax(48px, 64px));
+  gap: 4px;
+  margin: auto;
+  user-select: none;
+}
+
+.grid-header-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.grid-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.grid-series-label {
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-left: 4px;
+}
+
+/* Celda de Elemento */
+.element-cell {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.element-cell:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  border-color: #ffffff;
+}
+
+.element-cell.selected {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  z-index: 12;
+  box-shadow: 0 0 16px rgba(10, 132, 255, 0.8);
+}
+
+.element-cell.dimmed {
+  opacity: 0.18;
+  filter: grayscale(80%);
+}
+
+.element-cell.highlighted {
+  box-shadow: 0 0 12px var(--accent-color);
+  animation: pulse-border 1.5s infinite;
+}
+
+@keyframes pulse-border {
+  0% { border-color: var(--accent-color); }
+  50% { border-color: #ffffff; }
+  100% { border-color: var(--accent-color); }
+}
+
+.cell-z {
+  font-size: 9px;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.cell-symbol {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.cell-name {
+  font-size: 8px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-secondary);
+}
+
+.cell-mass {
+  font-size: 7.5px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Colores por Familias Químicas */
+.cat-alcalino { border-top: 3px solid #ff3b30; background: rgba(255, 59, 48, 0.1); }
+.cat-alcalinoterreo { border-top: 3px solid #ff9500; background: rgba(255, 149, 0, 0.1); }
+.cat-transicion { border-top: 3px solid #ffd60a; background: rgba(255, 214, 10, 0.1); }
+.cat-post-transicion { border-top: 3px solid #30d158; background: rgba(48, 209, 88, 0.1); }
+.cat-metaloide { border-top: 3px solid #64d2ff; background: rgba(100, 210, 255, 0.1); }
+.cat-no-metal { border-top: 3px solid #0a84ff; background: rgba(10, 132, 255, 0.1); }
+.cat-halogeno { border-top: 3px solid #bf5af2; background: rgba(191, 90, 242, 0.1); }
+.cat-gas-noble { border-top: 3px solid #ff2d55; background: rgba(255, 45, 85, 0.1); }
+.cat-lantanido { border-top: 3px solid #ac8e68; background: rgba(172, 142, 104, 0.1); }
+.cat-actinido { border-top: 3px solid #d0a85c; background: rgba(208, 168, 92, 0.1); }
+
+.placeholder-cell {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--surface-border);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Panel Educativo Lateral */
+.education-panel {
+  width: var(--panel-width);
+  background: var(--surface-color);
+  backdrop-filter: blur(16px);
+  border-left: 1px solid var(--surface-border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  z-index: 30;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.education-panel.hidden {
+  transform: translateX(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.elem-hero-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-symbol-box {
+  width: 58px;
+  height: 58px;
+  background: rgba(10, 132, 255, 0.2);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-z {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.hero-symbol {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hero-info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hero-mass {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hero-category-tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.prop-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.prop-cell {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.prop-label {
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.prop-val {
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.panel-block h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.panel-block p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #e5e5ea;
+}
+
+.app-box {
+  background: rgba(48, 209, 88, 0.12);
+  border-left: 3px solid #30d158;
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #b3f0c2;
+}
+
+.btn-tts {
+  width: 100%;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.btn-tts:hover {
+  background: #0071e3;
+}
+
+/* Responsividad Móvil */
+@media (max-width: 900px) {
+  .education-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 50vh;
+    border-radius: 16px 16px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--surface-border);
+    transform: translateY(110%);
+  }
+
+  .education-panel.hidden {
+    transform: translateY(110%);
+  }
+}

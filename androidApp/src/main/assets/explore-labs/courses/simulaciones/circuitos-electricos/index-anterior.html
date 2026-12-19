@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de circuitos eléctricos: serie y paralelo, ley de Ohm, potencia, resistencia equivalente con trazado SVG en tiempo real.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Circuitos Eléctricos · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M10 22 L22 10 L34 22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Circuitos eléctricos</span>
+          </span>
+        </div>
+        <span class="hero__badge">Corriente · Voltaje · Resistencia</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Electricidad · Circuitos DC</p>
+          <h1>Circuitos Eléctricos</h1>
+          <p class="hero__lead">Construye circuitos en serie y paralelo. Ajusta voltaje y resistencia para observar la corriente, la potencia y la resistencia equivalente en tiempo real.</p>
+        </div>
+        <div class="hero__law" aria-label="Ley de Ohm">
+          <span class="hero__law-label">Ley de Ohm</span>
+          <span class="hero__law-formula">V = I · R &nbsp;&nbsp;·&nbsp;&nbsp; P = V · I</span>
+          <span class="hero__law-note">Circuitos de corriente continua</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Esquema del circuito</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <svg id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" viewBox="0 0 900 500">
+                <title id="sceneTitle">Circuito eléctrico con fuente y resistencias</title>
+                <desc id="sceneDesc">Esquema de circuito con fuente de voltaje, interruptor y resistencias en serie o paralelo.</desc>
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#0f766e"/>
+                  </marker>
+                </defs>
+                <g id="circuitLayer"></g>
+              </svg>
+            </div>
+            <p class="stage-hint" id="stageHint">Selecciona tipo de circuito y ajusta los valores para calcular la corriente y potencia.</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnSwitch" class="btn btn--primary" aria-pressed="false">
+                  <span id="switchLabel">Conectar circuito</span>
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Valores del circuito">
+                <div class="readout">
+                  <span class="readout__label" id="voltLabel">V</span>
+                  <span class="readout__value"><span id="voltValue">0,00</span> <small>V</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="currLabel">I</span>
+                  <span class="readout__value"><span id="currValue">0,00</span> <small>A</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="powLabel">P</span>
+                  <span class="readout__value"><span id="powValue">0,00</span> <small>W</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Configura el circuito</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="voltage">Voltaje de fuente <span class="control__symbol">V</span></label>
+                  <output class="control__value" id="voltageOut" for="voltage">9,0 V</output>
+                </div>
+                <input class="range" id="voltage" type="range" min="1" max="50" step="0.5" value="9">
+                <div class="control__meta">
+                  <span>1 V</span>
+                  <span class="control__hint">Diferencia de potencial</span>
+                  <span>50 V</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="res1">Resistencia 1 <span class="control__symbol">R₁</span></label>
+                  <output class="control__value" id="res1Out" for="res1">10,0 Ω</output>
+                </div>
+                <input class="range" id="res1" type="range" min="1" max="100" step="1" value="10">
+                <div class="control__meta">
+                  <span>1 Ω</span>
+                  <span class="control__hint">Primera resistencia</span>
+                  <span>100 Ω</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="res2">Resistencia 2 <span class="control__symbol">R₂</span></label>
+                  <output class="control__value" id="res2Out" for="res2">10,0 Ω</output>
+                </div>
+                <input class="range" id="res2" type="range" min="1" max="100" step="1" value="10">
+                <div class="control__meta">
+                  <span>1 Ω</span>
+                  <span class="control__hint">Segunda resistencia</span>
+                  <span>100 Ω</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="circuitType">Tipo de conexión</label>
+                  <output class="control__value" id="circuitTypeOut" for="circuitType">Serie</output>
+                </div>
+                <div style="margin: 8px 0 0; display: flex; gap: 10px;">
+                  <button type="button" class="circuit-btn" data-type="series" aria-pressed="true">Serie</button>
+                  <button type="button" class="circuit-btn" data-type="parallel" aria-pressed="false">Paralelo</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Serie: misma corriente, voltaje se divide. Paralelo: mismo voltaje, corriente se divide. Resistencia equivalente siempre menor en paralelo.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Magnitudes del circuito</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--voltage">
+                <span class="metric__label">Voltaje fuente <em>V</em></span>
+                <span class="metric__value"><span id="mVoltage">9,0</span><small>V</small></span>
+              </article>
+              <article class="metric metric--current">
+                <span class="metric__label">Corriente total <em>I</em></span>
+                <span class="metric__value"><span id="mCurrent">0,90</span><small>A</small></span>
+              </article>
+              <article class="metric metric--requiv">
+                <span class="metric__label">Resistencia eq. <em>R<sub>eq</sub></em></span>
+                <span class="metric__value"><span id="mRequiv">10,0</span><small>Ω</small></span>
+              </article>
+              <article class="metric metric--power">
+                <span class="metric__label">Potencia total <em>P</em></span>
+                <span class="metric__value"><span id="mPower">8,10</span><small>W</small></span>
+              </article>
+              <article class="metric metric--i1">
+                <span class="metric__label">Corriente R₁ <em>I₁</em></span>
+                <span class="metric__value"><span id="mI1">0,90</span><small>A</small></span>
+              </article>
+              <article class="metric metric--i2">
+                <span class="metric__label">Corriente R₂ <em>I₂</em></span>
+                <span class="metric__value"><span id="mI2">0,90</span><small>A</small></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Configura el circuito y observa cómo se distribuyen voltaje y corriente.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">En este instante</span>
+              <p class="equation" id="equationMain">V = I · R</p>
+              <p class="equation-note" id="equationNote">Ley de Ohm para el circuito completo.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> circuitos DC ideales, resistencias óhmicas, cables sin resistencia, fuente ideal. Simulación educativa sin riesgos eléctricos reales.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 2 decimales. Simulación educativa, sin riesgos eléctricos.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · SVG + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar el circuito.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

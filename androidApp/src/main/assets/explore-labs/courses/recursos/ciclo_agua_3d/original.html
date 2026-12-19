@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclo del Agua Interactivo 3D - Recurso Educativo de Hidrología</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Escenario 3D y Capas de Marcadores -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior de Navegación y HUD -->
+  <div class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Ciclo del Agua 3D</h1>
+        <span>Hidrología y Climatología Global</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Mostrar/Ocultar Etiquetas"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar Cámara"> Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Fila de Selección de Procesos del Ciclo -->
+    <div class="controls-row">
+      <button id="btn-full-cycle" class="btn-cycle-all"> Ciclo Completo</button>
+      <div id="processes-bar" class="processes-scroll"></div>
+    </div>
+
+    <!-- HUD de Parámetros Hidrológicos -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Proceso Hidrológico</span>
+        <span id="hud-val-process" class="hud-value">Ciclo Global Continuo</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Tasa Anual Estimada</span>
+        <span id="hud-val-rate" class="hud-value">~505,000 km³/año (Flujo total)</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Transformación de Fase</span>
+        <span id="hud-val-phase" class="hud-value">Sólido ⇄ Líquido ⇄ Gas</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Mecanismo Conductor</span>
+        <span id="hud-val-energy" class="hud-value">Impulsado por el Sol y la Gravedad</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Ciclo Hidrológico Global</h2>
+        <p id="panel-subtitle">Circulación Biogeoquímica Continua del Agua</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel"></button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Fundamento Científico</h3>
+      <p id="panel-desc">El agua circula continuamente entre los océanos, la atmósfera, la vegetación y los acuíferos subterráneos.</p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Mecanismos y Transporte</h3>
+      <ul id="panel-functions"></ul>
+    </div>
+
+    <div class="panel-section">
+      <h3>Distribución Cuantitativa</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-primary"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Bibliotecas y Módulos -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/water-cycle-data.js"></script>
+  <script src="js/models/water-cycle-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

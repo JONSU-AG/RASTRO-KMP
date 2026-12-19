@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secciones Cónicas 3D - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <div class="logo-badge">
+        <h1>Secciones Cónicas 3D</h1>
+        <span class="tag">Cono Doble de Apolonio y Plano Secante</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-rotate" class="btn-header"> Giro Auto</button>
+      <button id="btn-toggle-labels" class="btn-header active"> Cotas 3D</button>
+      <button id="btn-reset" class="btn-header"> Vista Inicial</button>
+    </div>
+  </header>
+
+  <!-- Panel Izquierdo: Controles -->
+  <div id="left-panel">
+    <div class="panel-title">Secciones Clásicas (Presets)</div>
+    <div class="conic-selector-grid">
+      <button class="conic-chip active" data-conic="circle">1. Circunferencia (β = 0°, e = 0)</button>
+      <button class="conic-chip" data-conic="ellipse">2. Elipse (0° < β < 60°, 0 < e < 1)</button>
+      <button class="conic-chip" data-conic="parabola">3. Parábola (β = 60°, e = 1)</button>
+      <button class="conic-chip" data-conic="hyperbola">4. Hipérbola (β > 60°, e > 1)</button>
+      <button class="conic-chip" data-conic="degenerate">5. Cónica Degenerada (d = 0)</button>
+    </div>
+
+    <div class="panel-title">Parámetros del Plano de Corte</div>
+
+    <div class="control-group">
+      <div class="control-label-row">
+        <span class="control-label">Inclinación del Plano (β)</span>
+        <span class="control-val" id="val-beta">0°</span>
+      </div>
+      <input type="range" id="slider-beta" min="0" max="90" step="1" value="0">
+    </div>
+
+    <div class="control-group">
+      <div class="control-label-row">
+        <span class="control-label">Distancia al Vértice (d)</span>
+        <span class="control-val" id="val-offset">1.8 cm</span>
+      </div>
+      <input type="range" id="slider-offset" min="-3.0" max="3.0" step="0.1" value="1.8">
+    </div>
+
+    <div class="panel-title" style="margin-top: 14px;">Telemetría Geométrica</div>
+    <div class="telemetry-grid">
+      <div class="hud-item" style="grid-column: span 2;">
+        <div class="hud-label">Tipo de Sección Cónica</div>
+        <div class="hud-value" id="hud-name">Circunferencia</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Excentricidad (e)</div>
+        <div class="hud-value" id="hud-ecc">e = 0</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Altura (d)</div>
+        <div class="hud-value" id="hud-offset">1.8 cm</div>
+      </div>
+      <div class="hud-item" style="grid-column: span 2;">
+        <div class="hud-label">Inclinación vs Generatriz</div>
+        <div class="hud-value" id="hud-beta" style="font-size: 11px;">0° (Generatriz: 60°)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Derecho: Gráfico y Educación -->
+  <div id="right-panel">
+    <div class="graph-card">
+      <div class="panel-title" style="margin-bottom: 8px;">Proyección 2D en el Plano de Corte</div>
+      <canvas id="conic-canvas" width="310" height="180"></canvas>
+    </div>
+
+    <div class="education-card">
+      <div id="education-card"></div>
+      <button id="btn-tts" class="btn-tts-action"> Escuchar explicación</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/conic-data.js"></script>
+  <script src="js/models/conic-builder.js"></script>
+  <script src="js/ui/conic-graph.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

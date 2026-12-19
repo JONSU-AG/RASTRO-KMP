@@ -1,0 +1,392 @@
+/**
+ * Estilos para la Circunferencia Trigonométrica Unitaria
+ * Desarrollado por JOHJNA para RASTRO
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0a0f1d;
+  color: #f8fafc;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-badge h1 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fbbf24;
+}
+
+.logo-badge .tag {
+  font-size: 10px;
+  background: rgba(251, 191, 36, 0.15);
+  color: #fde68a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-header {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin-left: 8px;
+}
+
+.btn-header:hover {
+  background: rgba(51, 65, 85, 0.95);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.btn-header.active {
+  background: rgba(251, 191, 36, 0.25);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+/* Contenedor principal de la aplicación */
+#app-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 16px;
+  padding: 16px 20px;
+  max-width: 1500px;
+  margin: 0 auto;
+  min-height: calc(100vh - 65px);
+}
+
+/* Columna Izquierda: Controles y Ángulos Notables */
+.panel-card {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.control-group {
+  padding: 10px;
+  background: rgba(30, 41, 59, 0.4);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.control-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.control-val {
+  font-size: 12px;
+  font-family: monospace;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #d97706;
+  cursor: pointer;
+}
+
+/* Cuadrícula de Ángulos Notables */
+.notable-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.btn-notable {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  padding: 6px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.btn-notable:hover {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #fbbf24;
+}
+
+/* Telemetría */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hud-item {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+.hud-label {
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: monospace;
+  margin-top: 2px;
+}
+
+.val-sin { color: #ef4444; }
+.val-cos { color: #38bdf8; }
+.val-tan { color: #f59e0b; }
+.val-quad { color: #fbbf24; }
+
+/* Columna Central: Circunferencia Unitaria y Ondas */
+#center-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.circle-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#circle-canvas {
+  width: 100%;
+  height: 400px;
+  cursor: crosshair;
+  border-radius: 8px;
+  display: block;
+}
+
+.circle-hint {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+.wave-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+#wave-canvas {
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Columna Derecha: Educación y Signos */
+#right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.quad-badge {
+  font-size: 9px;
+  background: #d97706;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.quad-title {
+  font-size: 15px;
+  color: #f8fafc;
+}
+
+.quad-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+
+.notable-badge-box {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.notable-vals {
+  font-family: monospace;
+  font-size: 10px;
+  margin-top: 2px;
+  color: #f8fafc;
+}
+
+/* Tabla de Signos */
+.signs-table-box {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 8px;
+}
+
+.table-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.signs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.signs-table th {
+  color: #94a3b8;
+  padding: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signs-table td {
+  padding: 4px;
+}
+
+.signs-table tr.active-row {
+  background: rgba(251, 191, 36, 0.15);
+  font-weight: bold;
+}
+
+.sign-pos { color: #10b981; font-weight: bold; }
+.sign-neg { color: #ef4444; font-weight: bold; }
+
+.identity-box {
+  background: rgba(30, 41, 59, 0.4);
+  border-left: 3px solid #38bdf8;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.identity-tex {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 14px;
+  color: #38bdf8;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.btn-tts-action {
+  width: 100%;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+.btn-tts-action:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  #app-layout {
+    grid-template-columns: 1fr;
+  }
+}

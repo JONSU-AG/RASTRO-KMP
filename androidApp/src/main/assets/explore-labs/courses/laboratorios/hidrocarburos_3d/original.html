@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hidrocarburos 3D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="app-container">
+    <!-- Contenedor WebGL Three.js -->
+    <div id="canvas-container"></div>
+
+    <!-- Encabezado HUD -->
+    <header id="header-hud">
+      <div class="title-pill">
+        <h1> Hidrocarburos 3D</h1>
+        <p>Química Orgánica: Alcanos, Alquenos, Alquinos, Cíclicos, Benceno e Isomería</p>
+      </div>
+      <div class="header-badges">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Modelo VSEPR / CPK</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de Selección de Moléculas y Modos -->
+    <div id="selection-bar">
+      <div class="select-group">
+        <label for="select-molecule">Molécula:</label>
+        <select id="select-molecule" class="custom-select">
+          <optgroup label="Alcanos (Enlaces Simples σ, sp³)">
+            <option value="metano" selected>Metano (CH₄)</option>
+            <option value="etano">Etano (C₂H₆)</option>
+            <option value="propano">Propano (C₃H₈)</option>
+          </optgroup>
+          <optgroup label="Alquenos (Enlace Doble σ+π, sp²)">
+            <option value="eteno">Eteno / Etileno (C₂H₄)</option>
+          </optgroup>
+          <optgroup label="Alquinos (Enlace Triple σ+2π, sp)">
+            <option value="etino">Etino / Acetileno (C₂H₂)</option>
+          </optgroup>
+          <optgroup label="Cíclicos Alifáticos">
+            <option value="ciclohexano">Ciclohexano (C₆H₁₂ - Silla)</option>
+          </optgroup>
+          <optgroup label="Aromáticos (Resonancia π)">
+            <option value="benceno">Benceno (C₆H₆)</option>
+          </optgroup>
+          <optgroup label="Isomería Estructural y Geométrica">
+            <option value="butano">n-Butano (C₄H₁₀)</option>
+            <option value="isobutano">Isobutano / 2-Metilpropano (C₄H₁₀)</option>
+            <option value="cis_2_buteno">cis-2-Buteno (C₄H₈)</option>
+            <option value="trans_2_buteno">trans-2-Buteno (C₄H₈)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="select-group">
+        <label>Visualización:</label>
+        <div class="segmented-controls">
+          <button class="seg-btn active" data-mode="ball_stick" title="Esferas y Varillas">Bolas y Varillas</button>
+          <button class="seg-btn" data-mode="space_fill" title="Espacio Lleno CPK">Espacio Lleno</button>
+          <button class="seg-btn" data-mode="stick" title="Varillas / Esqueleto">Varillas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ficha Educativa Flotante -->
+    <div id="info-card">
+      <div class="card-header">
+        <span id="card-category-badge" class="card-category-badge cat-alcanos">ALCANOS</span>
+        <div class="card-title-row">
+          <h2 id="card-title" class="card-title">Metano</h2>
+          <span id="card-formula" class="card-formula">CH₄</span>
+        </div>
+        <p id="card-iupac" class="card-iupac">IUPAC: Metano</p>
+      </div>
+
+      <p id="card-desc" class="card-desc">
+        El metano es la molécula orgánica fundamental...
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Hibridación</span>
+          <span id="spec-hybrid" class="spec-val">sp³ (Tetraédrica)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Ángulo de Enlace</span>
+          <span id="spec-angle" class="spec-val">109.5°</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Masa Molar</span>
+          <span id="spec-mass" class="spec-val">16.04 g/mol</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Longitud C-C</span>
+          <span id="spec-length" class="spec-val">N/A</span>
+        </div>
+      </div>
+
+      <ul id="card-props-list" class="card-props-list">
+        <!-- Rellenado dinámico -->
+      </ul>
+
+      <!-- Panel de Átomo Seleccionado por Clic -->
+      <div id="atom-details-panel">
+        <div class="atom-title">
+          <span id="atom-panel-title">Carbono (C)</span>
+          <span id="atom-panel-elem">Z=6</span>
+        </div>
+        <p id="atom-panel-desc" class="atom-desc"></p>
+      </div>
+    </div>
+
+    <!-- Barra Inferior de Acciones -->
+    <footer id="footer-hud">
+      <div class="control-btn-group">
+        <button id="btn-toggle-rotate" class="action-btn active" title="Alternar Rotación Automática">
+           <span>Rotación: ON</span>
+        </button>
+        <button id="btn-toggle-labels" class="action-btn active" title="Alternar Etiquetas de Elementos">
+           <span>Etiquetas: ON</span>
+        </button>
+        <button id="btn-toggle-isomer" class="action-btn" title="Comparar Isómeros de Cadena / Geométricos">
+           <span>Comparar Isómeros</span>
+        </button>
+      </div>
+      <div class="control-btn-group">
+        <button id="btn-reset-view" class="action-btn" title="Centrar Cámara">
+           <span>Centrar</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/hydrocarbons_data.js"></script>
+  <script src="js/hydrocarbons_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

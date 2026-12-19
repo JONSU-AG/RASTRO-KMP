@@ -337,8 +337,8 @@ object MnemotecniasRepository {
                 MnemotecniaBreakdown("MUCHO/A/S", "Admite MUCHO", "Es Sustantivo", "mucho frío, mucha paciencia")
             ),
             triangulo = null,
-            explicacion = "Los sustantivos nunca admiten 'MUY' (*muy dinero* ❌, *muy perro* ❌). Solo admiten cuantificadores variables: mucho/mucha/muchos/muchas.",
-            fijaExamen = "¿Dudas si 'inteligencia' es adjetivo o sustantivo? ¿'Mucha inteligencia' (✔) o 'Muy inteligencia' (❌)? Es SUSTANTIVO.",
+            explicacion = "Los sustantivos nunca admiten 'MUY' (*muy dinero* y *muy perro* son incorrectos). Solo admiten cuantificadores variables: mucho/mucha/muchos/muchas.",
+            fijaExamen = "¿Dudas si 'inteligencia' es adjetivo o sustantivo? ¿'Mucha inteligencia' (correcto) o 'Muy inteligencia' (incorrecto)? Es SUSTANTIVO.",
             ejemplo = "'Mucho temor' (✔) -> 'Temor' es SUSTANTIVO. 'Muy temeroso' (✔) -> 'Temeroso' es ADJETIVO.",
             tags = listOf("Sustantivo", "Adjetivo", "Gramática", "RAE", "Hack")
         ),
@@ -353,12 +353,12 @@ object MnemotecniasRepository {
             summary = "El adverbio no se casa con nadie: jamás flexiona a femenino ni plural cuando modifica a un adjetivo o verbo.",
             breakdown = listOf(
                 MnemotecniaBreakdown("CORRECTO ✔", "Medio molesta", "'Medio' es adverbio modificando adjetivo", "Invariable"),
-                MnemotecniaBreakdown("INCORRECTO ❌", "Media molesta", "Error grave sancionado en admisión", "Trampa fija")
+                MnemotecniaBreakdown("INCORRECTO", "Media molesta", "Error grave sancionado en admisión", "Trampa fija")
             ),
             triangulo = null,
             explicacion = "Si una palabra significa 'un poco' o 'parcialmente' (como 'medio'), actúa como adverbio y DEBE permanecer en masculino singular siempre.",
             fijaExamen = "Solo se dice 'media' cuando es fraccionario: 'media naranja'. Pero ante adjetivos: 'Ella está MEDIO distraída', 'Llegaron MEDIO cansados'.",
-            ejemplo = "Incorrecto: 'Ellas son medias tímidas' ❌ -> Correcto: 'Ellas son MEDIO tímidas' ✔.",
+            ejemplo = "Incorrecto: 'Ellas son medias tímidas' -> Correcto: 'Ellas son MEDIO tímidas'.",
             tags = listOf("Adverbio", "Concordancia", "Medio", "Ortografía")
         ),
         MnemotecniaItem(
@@ -440,7 +440,7 @@ object MnemotecniasRepository {
             ejemplo = "6 campanadas en 10 s -> 5 intervalos = 10 s -> 1 intervalo = 2 s. ¿11 campanadas? 10 intervalos × 2 s = 20 s.",
             tags = listOf("Campanadas", "Intervalos", "RM", "Trampa")
         )
-    ) + additionalMnemotecnias
+    ) + additionalMnemotecnias + libraryMnemotecnias
 
     fun getBySubject(subject: String): List<MnemotecniaItem> {
         if (subject.isBlank() || subject.equals("Todas", ignoreCase = true)) return items

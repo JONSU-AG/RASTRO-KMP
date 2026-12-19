@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Colisiones Unidimensionales 1D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- Capa de Interfaz HUD -->
+  <div id="app-ui">
+    <!-- Header Superior -->
+    <header id="header-hud">
+      <div class="brand-block">
+        <h1> Colisiones Unidimensionales 3D</h1>
+        <p class="subtitle">Conservación del Momento Lineal, Coeficiente de Restitución y Balance de Energía Cinética</p>
+      </div>
+
+      <div class="hud-stats-group">
+        <div class="hud-stat-pill" title="Momento lineal total p = m1*v1 + m2*v2">
+          <span>p (Total):</span>
+          <span id="hud-p-total" class="stat-val-bold">4.50 kg·m/s</span>
+        </div>
+        <div class="hud-stat-pill" title="Energía cinética total Ek = 1/2 m1 v1² + 1/2 m2 v2²">
+          <span>Ek (Total):</span>
+          <span id="hud-ek-total" class="stat-val-bold">10.12 J</span>
+        </div>
+        <div class="hud-stat-pill">
+          <span id="hud-status" class="status-badge">⏳ APROXIMÁNDOSE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel de Variables y Configuración (Izquierda) -->
+    <aside id="sidebar-controls">
+      <div class="section-label">Casos Emblemáticos</div>
+      <div class="preset-grid">
+        <button class="preset-btn active" data-preset="equal_mass">
+           Masas Iguales (m₁=m₂)
+        </button>
+        <button class="preset-btn" data-preset="heavy_light">
+           Pesada choca Ligera
+        </button>
+        <button class="preset-btn" data-preset="light_heavy">
+           Ligera rebota Pesada
+        </button>
+        <button class="preset-btn" data-preset="perfect_inelastic">
+           Choque Inelástico (e=0)
+        </button>
+      </div>
+
+      <div class="section-label">Tipo de Choque (Restitución e)</div>
+      <div class="segmented-group">
+        <button class="seg-btn active" data-e="1.0">Elástica (e=1.0)</button>
+        <button class="seg-btn" data-e="0.5">Parcial (e=0.5)</button>
+        <button class="seg-btn" data-e="0.0">Inelástica (e=0.0)</button>
+      </div>
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Coeficiente de Restitución (e):</span>
+          <strong id="lbl-restitution">1.00</strong>
+        </div>
+        <input id="range-restitution" type="range" min="0.0" max="1.0" step="0.05" value="1.0" class="custom-range">
+      </div>
+
+      <!-- Carro 1 (Azul) -->
+      <div class="cart-control-card">
+        <div class="section-label" style="color: #38bdf8;"> Carro 1 (Izquierdo)</div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Masa (m₁):</span>
+            <strong id="lbl-m1">2.0 kg</strong>
+          </div>
+          <input id="range-m1" type="range" min="0.5" max="6.0" step="0.1" value="2.0" class="custom-range">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Velocidad Inicial (v₁):</span>
+            <strong id="lbl-v1">+3.0 m/s</strong>
+          </div>
+          <input id="range-v1" type="range" min="-5.0" max="5.0" step="0.5" value="3.0" class="custom-range">
+        </div>
+      </div>
+
+      <!-- Carro 2 (Rojo) -->
+      <div class="cart-control-card card-cart2">
+        <div class="section-label" style="color: #f43f5e;"> Carro 2 (Derecho)</div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Masa (m₂):</span>
+            <strong id="lbl-m2">1.0 kg</strong>
+          </div>
+          <input id="range-m2" type="range" min="0.5" max="6.0" step="0.1" value="1.0" class="custom-range">
+        </div>
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Velocidad Inicial (v₂):</span>
+            <strong id="lbl-v2">-1.5 m/s</strong>
+          </div>
+          <input id="range-v2" type="range" min="-5.0" max="5.0" step="0.5" value="-1.5" class="custom-range">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Panel de Balance y Resultados (Derecha) -->
+    <aside id="balance-card">
+      <div class="section-label">Momento Lineal p = m·v (kg·m/s)</div>
+      <table class="balance-table">
+        <thead>
+          <tr>
+            <th>Cuerpo</th>
+            <th>Inicial</th>
+            <th>Actual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label"> Carro 1</td>
+            <td id="p-init-c1" class="td-c1">6.00</td>
+            <td id="p-now-c1" class="td-c1">6.00</td>
+          </tr>
+          <tr>
+            <td class="td-label"> Carro 2</td>
+            <td id="p-init-c2" class="td-c2">-1.50</td>
+            <td id="p-now-c2" class="td-c2">-1.50</td>
+          </tr>
+          <tr>
+            <td class="td-label" style="font-weight: 700;">Σ Total</td>
+            <td id="p-init-tot" class="td-total">4.50</td>
+            <td id="p-now-tot" class="td-total">4.50</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">Energía Cinética Ek = ½ m·v² (Joule)</div>
+      <table class="balance-table">
+        <thead>
+          <tr>
+            <th>Cuerpo</th>
+            <th>Inicial</th>
+            <th>Actual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label"> Carro 1</td>
+            <td id="ek-init-c1" class="td-c1">9.00</td>
+            <td id="ek-now-c1" class="td-c1">9.00</td>
+          </tr>
+          <tr>
+            <td class="td-label"> Carro 2</td>
+            <td id="ek-init-c2" class="td-c2">1.12</td>
+            <td id="ek-now-c2" class="td-c2">1.12</td>
+          </tr>
+          <tr>
+            <td class="td-label" style="font-weight: 700;">Σ Total</td>
+            <td id="ek-init-tot" class="td-total">10.12</td>
+            <td id="ek-now-tot" class="td-total">10.12</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Disipación de Energía Cinética -->
+      <div class="ek-loss-box">
+        <div class="loss-header">
+          <span>Energía Cinética Disipada (ΔEk):</span>
+          <strong id="val-ek-loss">0.00 J (0.0%)</strong>
+        </div>
+        <div class="loss-bar-track">
+          <div id="bar-ek-loss" class="loss-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Ficha de Rigor Científico -->
+      <div class="theory-block">
+        <strong> Ley de Conservación Universal:</strong><br>
+        En cualquier sistema aislado sin fuerzas externas netas, el <strong>momento lineal total p se conserva siempre</strong>, sin importar si el choque es elástico o inelástico.<br><br>
+        En cambio, la <strong>energía cinética</strong> sólo se conserva si <code>e = 1.0</code>; si <code>e &lt; 1.0</code>, la fracción <code>ΔEk</code> se disipa irreversiblemente en deformación molecular y calor.
+      </div>
+    </aside>
+
+    <!-- Footer HUD -->
+    <footer id="footer-hud">
+      <button id="btn-play" class="hud-btn primary" title="Iniciar o Pausar">
+        ⏸ <span>Pausar</span>
+      </button>
+      <button id="btn-step" class="hud-btn" title="Avanzar un fotograma">
+        ⏭ <span>Paso</span>
+      </button>
+      <button id="btn-slow" class="hud-btn" title="Alternar Cámara Lenta">
+         <span>1.0x</span>
+      </button>
+      <button id="btn-reset" class="hud-btn" title="Reiniciar Posiciones Iniciales">
+         <span>Repetir</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/collision_physics.js"></script>
+  <script src="js/collision_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

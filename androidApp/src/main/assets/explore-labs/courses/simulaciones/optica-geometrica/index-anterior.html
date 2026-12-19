@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de óptica geométrica: reflexión, refracción, ley de Snell, espejos y lentes con formación de imágenes en tiempo real.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Óptica Geométrica · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <path d="M6 22 L22 6 L38 22" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22" cy="22" r="3.5" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Óptica geométrica</span>
+          </span>
+        </div>
+        <span class="hero__badge">Luz · Reflexión · Refracción</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Óptica geométrica · Trazado de rayos</p>
+          <h1>Óptica Geométrica</h1>
+          <p class="hero__lead">Analiza reflexión, refracción y formación de imágenes con espejos y lentes. Ajusta parámetros y observa los rayos principales, la distancia focal y el tamaño de la imagen en tiempo real.</p>
+        </div>
+        <div class="hero__law" aria-label="Ley de Snell">
+          <span class="hero__law-label">Ley de Snell</span>
+          <span class="hero__law-formula">n₁·sen θ₁ = n₂·sen θ₂</span>
+          <span class="hero__law-note">Reflexión: θᵢ = θᵣ</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Trazado de rayos ópticos</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="900" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Selecciona el elemento óptico y ajusta los parámetros para trazar los rayos.</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnRayType" class="btn btn--primary" aria-pressed="true">
+                  <span id="rayTypeLabel">Rayo único</span>
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Información del rayo">
+                <div class="readout">
+                  <span class="readout__label" id="incLabel">θ incidente</span>
+                  <span class="readout__value"><span id="incValue">0,0</span> <small>°</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="refrLabel">θ refract.</span>
+                  <span class="readout__value"><span id="refrValue">0,0</span> <small>°</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta el elemento óptico</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="element">Elemento óptico</label>
+                  <output class="control__value" id="elementOut" for="element">Espejo plano</output>
+                </div>
+                <div style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <button type="button" class="elem-btn" data-type="plane-mirror" aria-pressed="true">Espejo plano</button>
+                  <button type="button" class="elem-btn" data-type="concave-mirror" aria-pressed="false">Espejo cóncavo</button>
+                  <button type="button" class="elem-btn" data-type="convex-mirror" aria-pressed="false">Espejo convexo</button>
+                  <button type="button" class="elem-btn" data-type="convex-lens" aria-pressed="false">Lente convergente</button>
+                  <button type="button" class="elem-btn" data-type="concave-lens" aria-pressed="false">Lente divergente</button>
+                  <button type="button" class="elem-btn" data-type="interface" aria-pressed="false">Interfaz refractiva</button>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlFocal" style="display:none;">
+                <div class="control__head">
+                  <label for="focal">Distancia focal <span class="control__symbol">f</span></label>
+                  <output class="control__value" id="focalOut" for="focal">10,0 cm</output>
+                </div>
+                <input class="range" id="focal" type="range" min="2" max="50" step="1" value="10">
+                <div class="control__meta">
+                  <span>2 cm</span>
+                  <span class="control__hint">Positiva: convergente · Negativa: divergente</span>
+                  <span>50 cm</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlObject">
+                <div class="control__head">
+                  <label for="object">Posición del objeto <span class="control__symbol">u</span></label>
+                  <output class="control__value" id="objectOut" for="object">30,0 cm</output>
+                </div>
+                <input class="range" id="object" type="range" min="5" max="80" step="1" value="30">
+                <div class="control__meta">
+                  <span>5 cm</span>
+                  <span class="control__hint">Distancia al elemento óptico</span>
+                  <span>80 cm</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlObjectH">
+                <div class="control__head">
+                  <label for="objH">Tamaño del objeto <span class="control__symbol">h</span></label>
+                  <output class="control__value" id="objHOut" for="objH">5,0 cm</output>
+                </div>
+                <input class="range" id="objH" type="range" min="1" max="20" step="0.5" value="5">
+                <div class="control__meta">
+                  <span>1 cm</span>
+                  <span class="control__hint">Altura del objeto</span>
+                  <span>20 cm</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlIndex1">
+                <div class="control__head">
+                  <label for="n1">Índice refractivo medio 1 <span class="control__symbol">n₁</span></label>
+                  <output class="control__value" id="n1Out" for="n1">1,00</output>
+                </div>
+                <input class="range" id="n1" type="range" min="1.00" max="2.50" step="0.01" value="1.00">
+                <div class="control__meta">
+                  <span>1,00</span>
+                  <span class="control__hint">Vacío/aire: 1,00 · Agua: 1,33 · Vidrio: 1,50</span>
+                  <span>2,50</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlIndex2">
+                <div class="control__head">
+                  <label for="n2">Índice refractivo medio 2 <span class="control__symbol">n₂</span></label>
+                  <output class="control__value" id="n2Out" for="n2">1,33</output>
+                </div>
+                <input class="range" id="n2" type="range" min="1.00" max="2.50" step="0.01" value="1.33">
+                <div class="control__meta">
+                  <span>1,00</span>
+                  <span class="control__hint">Índice del segundo medio</span>
+                  <span>2,50</span>
+                </div>
+              </div>
+
+              <div class="control" id="ctrlAngle">
+                <div class="control__head">
+                  <label for="incAngle">Ángulo de incidencia <span class="control__symbol">θᵢ</span></label>
+                  <output class="control__value" id="incAngleOut" for="incAngle">30°</output>
+                </div>
+                <input class="range" id="incAngle" type="range" min="0" max="80" step="1" value="30">
+                <div class="control__meta">
+                  <span>0°</span>
+                  <span class="control__hint">Respecto a la normal</span>
+                  <span>80°</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Espejos: f > 0 cóncavo, f < 0 convexo. Lentes: f > 0 convergente, f < 0 divergente. Imagen real si v > 0, virtual si v < 0.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Imagen formada</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--imageDist">
+                <span class="metric__label">Distancia imagen <em>v</em></span>
+                <span class="metric__value"><span id="mImageDist">—</span><small>cm</small></span>
+              </article>
+              <article class="metric metric--imageSize">
+                <span class="metric__label">Tamaño imagen <em>h'</em></span>
+                <span class="metric__value"><span id="mImageSize">—</span><small>cm</small></span>
+              </article>
+              <article class="metric metric--magnif">
+                <span class="metric__label">Aumento <em>M</em></span>
+                <span class="metric__value"><span id="mMagnif">—</span><small>×</small></span>
+              </article>
+              <article class="metric metric--imageType">
+                <span class="metric__label">Tipo de imagen</span>
+                <span class="metric__value"><span id="mImageType">—</span></span>
+              </article>
+              <article class="metric metric--angleR">
+                <span class="metric__label">Ángulo refract. <em>θᵣ</em></span>
+                <span class="metric__value"><span id="mAngleR">—</span><small>°</small></span>
+              </article>
+              <article class="metric metric--critical">
+                <span class="metric__label">Ángulo crítico <em>θc</em></span>
+                <span class="metric__value"><span id="mCritical">—</span><small>°</small></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Selecciona un elemento óptico y ajusta sus parámetros para observar el trazado de rayos.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">En este instante</span>
+              <p class="equation" id="equationMain">n₁·sen θ₁ = n₂·sen θ₂</p>
+              <p class="equation-note" id="equationNote">Ley de Snell para refracción.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> óptica geométrica (rayos rectales), elementos delgados, reflexión especular, ley de Snell sin dispersión cromática. Imagen real si los rayos convergen, virtual si divergen.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Convenio: distancias positivas en el lado de salida de la luz para lentes/espejos cóncavos. Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    <p class="stage-hint">Modelo paraxial ideal: lentes delgadas y espejos esquemáticos. No representa aberraciones ni intensidades luminosas.</p></main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar los rayos ópticos.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

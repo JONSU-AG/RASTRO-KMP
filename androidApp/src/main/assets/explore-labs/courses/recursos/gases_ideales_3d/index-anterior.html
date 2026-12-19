@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gases Ideales 3D - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <div class="logo-badge">
+        <h1>Gases Ideales 3D</h1>
+        <span class="tag">Termodinámica y Modelo Cinético</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button id="btn-assumptions" class="btn-header"> Postulados Cinéticos</button>
+      <button id="btn-toggle-labels" class="btn-header active"> Etiquetas</button>
+      <button id="btn-pause" class="btn-header">⏸ Pausar</button>
+      <button id="btn-reset" class="btn-header"> Vista Inicial</button>
+    </div>
+  </header>
+
+  <!-- Panel Izquierdo: Controles -->
+  <div id="left-panel">
+    <div class="panel-title">Leyes Termodinámicas</div>
+    <div class="mode-selector">
+      <button class="mode-chip active" data-mode="ideal_general">PV = nRT (General)</button>
+      <button class="mode-chip" data-mode="boyle">Ley de Boyle (T cte)</button>
+      <button class="mode-chip" data-mode="charles">Ley de Charles (P cte)</button>
+      <button class="mode-chip" data-mode="gay_lussac">Gay-Lussac (V cte)</button>
+    </div>
+
+    <div class="panel-title">Variables de Estado</div>
+
+    <!-- Temperatura (T) -->
+    <div class="control-group" id="control-group-t">
+      <div class="control-label-row">
+        <span class="control-label">Temperatura (T)</span>
+        <span class="control-val" id="val-temp">300 K (27 °C)</span>
+      </div>
+      <input type="range" id="slider-temp" min="100" max="800" step="5" value="300">
+    </div>
+
+    <!-- Volumen (V) -->
+    <div class="control-group" id="control-group-v">
+      <div class="control-label-row">
+        <span class="control-label">Volumen (V)</span>
+        <span class="control-val" id="val-vol">24.6 L</span>
+      </div>
+      <input type="range" id="slider-vol" min="10.0" max="50.0" step="0.5" value="24.6">
+    </div>
+
+    <!-- Cantidad de Sustancia (n) -->
+    <div class="control-group" id="control-group-n">
+      <div class="control-label-row">
+        <span class="control-label">Cantidad (n)</span>
+        <span class="control-val" id="val-moles">1.00 mol</span>
+      </div>
+      <input type="range" id="slider-moles" min="0.50" max="3.00" step="0.1" value="1.00">
+    </div>
+
+    <div class="panel-title">Telemetría de Estado</div>
+    <div class="telemetry-grid">
+      <div class="hud-item">
+        <div class="hud-label">Presión Calculada (P)</div>
+        <div class="hud-value" id="hud-p">1.00 atm</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Volumen Efectivo (V)</div>
+        <div class="hud-value" id="hud-v">24.6 L</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Temperatura (T)</div>
+        <div class="hud-value" id="hud-t">300 K</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Cantidad Molar (n)</div>
+        <div class="hud-value" id="hud-n">1.00 mol</div>
+      </div>
+      <div class="hud-item" style="grid-column: span 2;">
+        <div class="hud-label">Velocidad Cuadrática Media (v_rms)</div>
+        <div class="hud-value" id="hud-vrms">475 m/s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Derecho: Gráfico y Educación -->
+  <div id="right-panel">
+    <div class="graph-card">
+      <div class="panel-title" style="margin-bottom: 8px;">Diagrama de Estado en Tiempo Real</div>
+      <canvas id="thermo-canvas" width="310" height="180"></canvas>
+    </div>
+
+    <div class="education-card">
+      <div id="education-card"></div>
+      <button id="btn-tts" class="btn-tts-action"> Escuchar explicación</button>
+    </div>
+  </div>
+
+  <!-- Modal de Postulados de la Teoría Cinético-Molecular -->
+  <div id="assumptions-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Postulados del Modelo de Gas Ideal</h2>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="assumptions-list">
+        <div class="assumption-card">
+          <div class="assumption-num">1</div>
+          <div class="assumption-info">
+            <h4>Partículas Puntuales</h4>
+            <p>El gas está formado por un número astronómico de partículas cuyo volumen propio es infinitamente despreciable comparado con el volumen total del contenedor.</p>
+          </div>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-num">2</div>
+          <div class="assumption-info">
+            <h4>Movimiento Rectilíneo Caótico</h4>
+            <p>Las partículas se desplazan continuamente en trayectorias rectilíneas y en direcciones completamente aleatorias a velocidades distribuidas según Maxwell-Boltzmann.</p>
+          </div>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-num">3</div>
+          <div class="assumption-info">
+            <h4>Fuerzas Intermoleculares Nulas</h4>
+            <p>No existen fuerzas atractivas ni repulsivas entre las partículas ni a distancia con las paredes; solo interactúan en el momento de un choque directo.</p>
+          </div>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-num">4</div>
+          <div class="assumption-info">
+            <h4>Colisiones Perfectamente Elásticas</h4>
+            <p>Los choques entre partículas y contra el pistón conservan totalmente el momento lineal y la energía cinética sin degradación térmica.</p>
+          </div>
+        </div>
+        <div class="assumption-card">
+          <div class="assumption-num">5</div>
+          <div class="assumption-info">
+            <h4>Energía Cinética Proporcional a la Temperatura</h4>
+            <p>La energía cinética promedio de las moléculas depende exclusivamente de la temperatura absoluta: &lang;Ek&rang; = (3/2) kB T.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/gas-data.js"></script>
+  <script src="js/models/gas-simulation.js"></script>
+  <script src="js/ui/gas-graph.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

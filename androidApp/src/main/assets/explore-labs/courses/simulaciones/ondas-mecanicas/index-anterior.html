@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de ondas mecánicas: ajusta amplitud, frecuencia y velocidad para visualizar ondas transversales y longitudinales, distinguiendo el movimiento del medio de la propagación de la perturbación.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Ondas mecánicas · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <path d="M6 20 Q22 4 38 20 T6 20" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M14 20 Q22 30 30 20" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Física interactiva</span>
+          </span>
+        </div>
+        <span class="hero__badge">Ondas · Mecánica</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Ondas mecánicas</p>
+          <h1>Ondas mecánicas</h1>
+          <p class="hero__lead">Visualiza ondas transversales y longitudinales en tiempo real. Ajusta amplitud, frecuencia y velocidad de propagación para observar longitud de onda, periodo y la diferencia entre el movimiento del medio y el avance de la perturbación.</p>
+        </div>
+        <div class="hero__law" aria-label="Ecuaciones del onda">
+          <span class="hero__law-label">Ecuaciones de onda</span>
+          <span class="hero__law-formula">v = λ·f = ω/k &nbsp;&nbsp;·&nbsp;&nbsp; y(x,t) = A·sen(kx − ωt)</span>
+          <span class="hero__law-note">λ = longitud de onda · f = frecuencia</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Propagación de onda</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="900" height="500"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Selecciona el tipo de onda, ajusta los parámetros y pulsa «Generar onda».</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnPlay" class="btn btn--primary">
+                  <span class="btn__icon" id="playIcon" aria-hidden="true">▶</span>
+                  <span id="playLabel">Generar onda</span>
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Tiempo y avance de fase">
+                <div class="readout">
+                  <span class="readout__label" id="timeLabel">t</span>
+                  <span class="readout__value"><span id="timeValue">0,00</span> <small>s</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="frontLabel">fase</span>
+                  <span class="readout__value"><span id="frontValue">0,00</span><small>m</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta la onda</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="amplitude">Amplitud <span class="control__symbol">A</span></label>
+                  <output class="control__value" id="amplitudeOut" for="amplitude">1,0 m</output>
+                </div>
+                <input class="range" id="amplitude" type="range" min="0.1" max="5" step="0.1" value="1">
+                <div class="control__meta">
+                  <span>0,1 m</span>
+                  <span class="control__hint">Desplazamiento máximo del medio</span>
+                  <span>5 m</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="frequency">Frecuencia <span class="control__symbol">f</span></label>
+                  <output class="control__value" id="frequencyOut" for="frequency">1,0 Hz</output>
+                </div>
+                <input class="range" id="frequency" type="range" min="0.1" max="5" step="0.1" value="1">
+                <div class="control__meta">
+                  <span>0,1 Hz</span>
+                  <span class="control__hint">Ciclos por segundo</span>
+                  <span>5 Hz</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="velocity">Velocidad de propagación <span class="control__symbol">v</span></label>
+                  <output class="control__value" id="velocityOut" for="velocity">2,0 m/s</output>
+                </div>
+                <input class="range" id="velocity" type="range" min="0.5" max="10" step="0.1" value="2">
+                <div class="control__meta">
+                  <span>0,5 m/s</span>
+                  <span class="control__hint">Rapidez de la perturbación</span>
+                  <span>10 m/s</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="waveType">Tipo de onda</label>
+                  <output class="control__value" id="waveTypeOut" for="waveType">Transversal</output>
+                </div>
+                <div style="margin: 8px 0 0; display: flex; gap: 10px;">
+                  <button type="button" class="wave-type-btn" data-type="transverse" aria-pressed="true">Transversal</button>
+                  <button type="button" class="wave-type-btn" data-type="longitudinal" aria-pressed="false">Longitudinal</button>
+                </div>
+                <div class="control__meta">
+                  <span></span>
+                  <span class="control__hint">Transversal: medio ⊥ propagación · Longitudinal: medio ∥ propagación</span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">En la onda transversal las partículas se mueven perpendicular a la dirección de propagación. En la onda longitudinal se mueven paralelo (compresiones y rarefacciones). El medio no viaja con la onda: solo oscila alrededor de su posición de equilibrio.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Parámetros de la onda</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--wavelength">
+                <span class="metric__label">Longitud de onda <em>λ</em></span>
+                <span class="metric__value"><span id="mWavelength">2,00</span><small>m</small></span>
+              </article>
+              <article class="metric metric--period">
+                <span class="metric__label">Periodo <em>T</em></span>
+                <span class="metric__value"><span id="mPeriod">1,00</span><small>s</small></span>
+              </article>
+              <article class="metric metric--k">
+                <span class="metric__label">Número de onda <em>k</em></span>
+                <span class="metric__value"><span id="mK">3,14</span><small>rad/m</small></span>
+              </article>
+              <article class="metric metric--omega">
+                <span class="metric__label">Frecuencia angular <em>ω</em></span>
+                <span class="metric__value"><span id="mOmega">6,28</span><small>rad/s</small></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Selecciona tipo de onda y pulsa «Generar onda» para comenzar el análisis.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">Ecuación de onda</span>
+              <p class="equation" id="equationMain">y(x,t) = A·sen(kx − ωt)</p>
+              <p class="equation-note" id="equationNote">Desplazamiento del medio en posición x e instante t.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> onda armónica senoidal, medio elástico homogéneo, sin amortiguación ni dispersión. La velocidad de propagación depende del medio, no de la amplitud ni la frecuencia.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Convención: la onda se propaga hacia la derecha (+x). Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    <p class="stage-hint">Modelo armónico ideal. En la vista longitudinal se limita la amplitud del dibujo para evitar que las partículas se crucen; los valores numéricos mantienen la amplitud elegida.</p></main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar las ondas.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

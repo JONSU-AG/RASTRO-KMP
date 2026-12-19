@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de movimiento circular uniforme: ajusta radio y velocidad angular para observar la velocidad tangencial, la aceleración centrípeta, el periodo y la frecuencia con vectores dinámicos.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Movimiento circular · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M22 4 L22 22 M4 22 L22 22" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3.5" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Física interactiva</span>
+          </span>
+        </div>
+        <span class="hero__badge">Cinemática · Movimiento circular</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Cinemática · Trayectoria circular</p>
+          <h1>Movimiento circular</h1>
+          <p class="hero__lead">Observa una partícula girando sobre una circunferencia. Ajusta el radio y la velocidad angular para analizar la velocidad tangencial, la aceleración centrípeta, el periodo y la frecuencia con vectores en tiempo real.</p>
+        </div>
+        <div class="hero__law" aria-label="Ecuaciones del movimiento circular">
+          <span class="hero__law-label">Ecuaciones del MCUV</span>
+          <span class="hero__law-formula">ω = 2π/T = 2πf &nbsp;&nbsp;·&nbsp;&nbsp; v = ω·r &nbsp;&nbsp;·&nbsp;&nbsp; a_c = v²/r = ω²·r</span>
+          <span class="hero__law-note">Movimiento Circular Uniforme (MCUV)</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Movimiento Circular Uniforme</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Ajusta radio y velocidad angular, luego pulsa «Iniciar giro».</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnPlay" class="btn btn--primary">
+                  <span class="btn__icon" id="playIcon" aria-hidden="true">▶</span>
+                  <span id="playLabel">Iniciar giro</span>
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Tiempo y vueltas">
+                <div class="readout">
+                  <span class="readout__label" id="timeLabel">t</span>
+                  <span class="readout__value"><span id="timeValue">0,00</span> <small>s</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="revLabel">vueltas</span>
+                  <span class="readout__value"><span id="revValue">0</span> <small>vueltas</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta el movimiento</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="radius">Radio <span class="control__symbol">r</span></label>
+                  <output class="control__value" id="radiusOut" for="radius">2,0 m</output>
+                </div>
+                <input class="range" id="radius" type="range" min="0.5" max="10" step="0.1" value="2">
+                <div class="control__meta">
+                  <span>0,5 m</span>
+                  <span class="control__hint">Radio de la circunferencia</span>
+                  <span>10 m</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="omega">Velocidad angular <span class="control__symbol">ω</span></label>
+                  <output class="control__value" id="omegaOut" for="omega">1,5 rad/s</output>
+                </div>
+                <input class="range" id="omega" type="range" min="0.1" max="8" step="0.1" value="1.5">
+                <div class="control__meta">
+                  <span>0,1 rad/s</span>
+                  <span class="control__hint">Rapidez de giro</span>
+                  <span>8 rad/s</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="phase">Fase inicial <span class="control__symbol">φ</span></label>
+                  <output class="control__value" id="phaseOut" for="phase">0°</output>
+                </div>
+                <input class="range" id="phase" type="range" min="0" max="360" step="15" value="0">
+                <div class="control__meta">
+                  <span>0°</span>
+                  <span class="control__hint">Posición angular inicial</span>
+                  <span>360°</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Movimiento Circular Uniforme (MCUV): la magnitud de la velocidad es constante, pero su dirección cambia continuamente. La aceleración centrípeta apunta siempre al centro.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Magnitudes cinemáticas</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--omega">
+                <span class="metric__label">Velocidad angular <em>ω</em></span>
+                <span class="metric__value"><span id="mOmega">1,50</span><small>rad/s</small></span>
+              </article>
+              <article class="metric metric--period">
+                <span class="metric__label">Periodo <em>T</em></span>
+                <span class="metric__value"><span id="mPeriod">4,19</span><small>s</small></span>
+              </article>
+              <article class="metric metric--freq">
+                <span class="metric__label">Frecuencia <em>f</em></span>
+                <span class="metric__value"><span id="mFreq">0,24</span><small>Hz</small></span>
+              </article>
+              <article class="metric metric--vtang">
+                <span class="metric__label">Vel. tangencial <em>v</em></span>
+                <span class="metric__value"><span id="mVtan">3,00</span><small>m/s</small></span>
+              </article>
+              <article class="metric metric--acent">
+                <span class="metric__label">Acel. centrípeta <em>a<sub>c</sub></em></span>
+                <span class="metric__value"><span id="mAcent">4,50</span><small>m/s²</small></span>
+              </article>
+              <article class="metric metric--vactual">
+                <span class="metric__label">Velocidad actual <em>|v|</em></span>
+                <span class="metric__value"><span id="mVactual">3,00</span><small>m/s</small></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Pulsa «Iniciar giro» para comenzar el análisis.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">En este instante</span>
+              <p class="equation" id="equationMain">v = ω · r</p>
+              <p class="equation-note" id="equationNote">Velocidad tangencial.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> partícula en MCUV (velocidad angular constante), sin rozamiento del aire, radio fijo. La aceleración es puramente centrípeta (no hay aceleración tangencial).</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Convención: ángulo medido en sentido antihorario desde el eje x positivo. Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    <p class="stage-hint">Los vectores de velocidad y aceleración usan escalas gráficas distintas y se limitan para encajar en la vista; consulta las magnitudes numéricas.</p></main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar el movimiento circular.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

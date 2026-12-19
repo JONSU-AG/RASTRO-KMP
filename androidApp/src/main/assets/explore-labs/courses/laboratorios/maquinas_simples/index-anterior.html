@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Máquinas Simples 3D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- Capa de Interfaz HUD -->
+  <div id="app-ui">
+    <!-- Header Superior -->
+    <header id="header-hud">
+      <div class="brand-block">
+        <h1> Máquinas Simples 3D</h1>
+        <p class="subtitle">Palancas (1°, 2°, 3° Género), Poleas (Fijas, Móviles, Polipasto) y Plano Inclinado</p>
+      </div>
+
+      <div class="hud-stats-group">
+        <div class="hud-stat-pill" title="Ventaja Mecánica Ideal VMI = dp / dr = 1 / sen(α)">
+          <span>VMI:</span>
+          <span id="hud-vmi" class="stat-val-bold">2.00</span>
+        </div>
+        <div class="hud-stat-pill" title="Ventaja Mecánica Real VMR = R / P">
+          <span>VMR:</span>
+          <span id="hud-vmr" class="stat-val-bold">2.00</span>
+        </div>
+        <div class="hud-stat-pill" title="Eficiencia Mecánica η = VMR / VMI × 100%">
+          <span>Eficiencia (η):</span>
+          <span id="hud-eff" class="stat-val-bold">100.0%</span>
+        </div>
+        <div class="hud-stat-pill" title="Fuerza requerida para equilibrio o elevación">
+          <span>Esfuerzo (P):</span>
+          <span id="hud-effort" class="stat-val-bold">98.1 N</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel de Selección de Máquina y Parámetros (Izquierda) -->
+    <aside id="sidebar-controls">
+      <div class="section-label">Tipo de Máquina Simple</div>
+      <div class="machine-tabs">
+        <button class="tab-btn active" data-mode="palanca"> Palanca</button>
+        <button class="tab-btn" data-mode="polea"> Poleas</button>
+        <button class="tab-btn" data-mode="plano_inclinado"> Plano Inc.</button>
+      </div>
+
+      <!-- SECCIÓN PALANCA -->
+      <div id="sec-lever-controls">
+        <div class="slider-group">
+          <span class="section-label">Género de Palanca</span>
+          <select id="select-lever-type" class="sub-select">
+            <option value="primer_genero">1er Género: Interapoyo (Fulcro Central)</option>
+            <option value="segundo_genero">2do Género: Interresistencia (Carga Central)</option>
+            <option value="tercer_genero">3er Género: Interpotencia (Fuerza Central)</option>
+          </select>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Brazo de Potencia (dP):</span>
+            <strong id="lbl-dp">2.0 m</strong>
+          </div>
+          <input id="range-dp" type="range" min="0.5" max="5.0" step="0.1" value="2.0" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Brazo de Resistencia (dR):</span>
+            <strong id="lbl-dr">1.0 m</strong>
+          </div>
+          <input id="range-dr" type="range" min="0.5" max="5.0" step="0.1" value="1.0" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Carga / Resistencia (R):</span>
+            <strong id="lbl-load-mass">20 kg (196 N)</strong>
+          </div>
+          <input id="range-load-mass" type="range" min="5" max="60" step="1" value="20" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Fuerza Aplicada (P):</span>
+            <strong id="lbl-effort">98 N</strong>
+          </div>
+          <input id="range-effort" type="range" min="10" max="400" step="5" value="98" class="custom-range">
+        </div>
+
+        <button id="btn-auto-equilibrium" class="action-btn" style="margin-top: 6px;">
+           Equilibrar Torques
+        </button>
+      </div>
+
+      <!-- SECCIÓN POLEA -->
+      <div id="sec-pulley-controls" style="display: none;">
+        <div class="slider-group">
+          <span class="section-label">Configuración del Aparejo</span>
+          <select id="select-pulley-type" class="sub-select">
+            <option value="fija">Polea Fija Simple (VMI = 1)</option>
+            <option value="movil">Polea Móvil (VMI = 2)</option>
+            <option value="polipasto">Polipasto / Aparejo de 4 Poleas (VMI = 4)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECCIÓN PLANO INCLINADO -->
+      <div id="sec-ramp-controls" style="display: none;">
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Ángulo de Inclinación (α):</span>
+            <strong id="lbl-angle">30°</strong>
+          </div>
+          <input id="range-angle" type="range" min="10" max="60" step="1" value="30" class="custom-range">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Coeficiente de Rozamiento (μ):</span>
+            <strong id="lbl-friction">0.15</strong>
+          </div>
+          <input id="range-friction" type="range" min="0.0" max="0.6" step="0.05" value="0.15" class="custom-range">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Panel de Balance Mecánico e Información (Derecha) -->
+    <aside id="info-card">
+      <div>
+        <h2 id="card-title" class="card-title">Palanca de Primer Género (Interapoyo)</h2>
+        <p id="card-example" class="card-example">Ejemplos: Balancín, alicates, tijeras</p>
+      </div>
+
+      <p id="card-desc" class="card-desc">
+        El punto de apoyo (fulcro) se sitúa entre la fuerza aplicada y la carga.
+      </p>
+
+      <div class="section-label">Balance de Fuerzas y Torques</div>
+      <table class="balance-table">
+        <tbody>
+          <tr>
+            <td id="row1-label">Brazo Potencia (dP):</td>
+            <td id="row1-val" class="val-strong">2.00 m</td>
+          </tr>
+          <tr>
+            <td id="row2-label">Brazo Resistencia (dR):</td>
+            <td id="row2-val" class="val-strong">1.00 m</td>
+          </tr>
+          <tr>
+            <td id="row3-label">Torque Potencia (τP):</td>
+            <td id="row3-val" class="val-strong">196.2 N·m</td>
+          </tr>
+          <tr>
+            <td id="row4-label">Torque Resistencia (τR):</td>
+            <td id="row4-val" class="val-strong">196.2 N·m</td>
+          </tr>
+          <tr>
+            <td id="row5-label">Estado de Torques:</td>
+            <td id="row5-val" class="val-strong"> EQUILIBRIO ESTÁTICO</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Ficha de Rigor Científico -->
+      <div class="theory-block">
+        <strong> Ley de Oro de la Mecánica:</strong><br>
+        Ninguna máquina simple crea energía de la nada: <code>W = F · d = constante</code>.<br>
+        Lo que se gana multiplicando la fuerza (VMI &gt; 1) se paga exactamente en mayor distancia de desplazamiento.<br><br>
+        <strong>Modelos Reales vs Ideales:</strong> Si <code>μ &gt; 0</code>, la fricción disipa trabajo útil en calor, haciendo que <code>VMR &lt; VMI</code> y <code>η &lt; 100%</code>.
+      </div>
+    </aside>
+
+    <!-- Footer HUD -->
+    <footer id="footer-hud">
+      <button id="btn-center-view" class="hud-btn" title="Centrar cámara">
+         <span>Centrar Vista</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/machines_data.js"></script>
+  <script src="js/machines_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

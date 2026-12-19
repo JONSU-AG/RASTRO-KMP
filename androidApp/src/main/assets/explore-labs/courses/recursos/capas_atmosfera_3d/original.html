@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capas de la Atmósfera 3D - Recurso Educativo de Ciencias Atmosféricas</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Escenario 3D y Capas de Marcadores -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior de Navegación y HUD -->
+  <div class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Capas de la Atmósfera 3D</h1>
+        <span>Estructura Térmica y Fenómenos</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Mostrar/Ocultar Etiquetas"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar Cámara"> Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Fila de Navegación por Capas Atmosféricas -->
+    <div class="controls-row">
+      <button id="btn-view-all" class="btn-secondary"> Ver Todo</button>
+      <div id="layers-bar" class="layers-scroll"></div>
+    </div>
+
+    <!-- HUD de Parámetros Físicos -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Capa Atmosférica</span>
+        <span id="hud-val-name" class="hud-value">Troposfera</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Rango de Altitud</span>
+        <span id="hud-val-alt" class="hud-value">0 a 12 km</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Gradiente de Temperatura</span>
+        <span id="hud-val-temp" class="hud-value">+15 °C a -56.5 °C</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Presión Barométrica</span>
+        <span id="hud-val-pressure" class="hud-value">1,013 hPa a ~200 hPa</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarjeta Flotante con el Gráfico del Perfil Térmico T(z) -->
+  <div class="temp-graph-card">
+    <canvas id="temp-graph-canvas" width="340" height="360"></canvas>
+  </div>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Troposfera</h2>
+        <p id="panel-subtitle">Capa de Vida y Meteorología (0 a 12 km)</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel"></button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Descripción Física</h3>
+      <p id="panel-desc">Capa en contacto con la superficie donde se concentra el 75-80% de la masa de la atmósfera y el 99% del vapor de agua.</p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Fenómenos Característicos</h3>
+      <ul id="panel-functions"></ul>
+    </div>
+
+    <div class="panel-section">
+      <h3>Parámetros Cuantitativos</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-primary"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Bibliotecas y Módulos -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/atmosphere-data.js"></script>
+  <script src="js/models/atmosphere-builder.js"></script>
+  <script src="js/ui/temperature-graph.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

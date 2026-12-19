@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campo Magnético 3D e Interacciones Electromagnéticas - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor WebGL Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- SVG para líneas conectoras de etiquetas -->
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+
+  <!-- Contenedor de etiquetas 3D -->
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior y Controles -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Campo Magnético 3D</h1>
+        <span>Imán, Biot-Savart y Solenoide • JOHJNA</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-faraday-lines" class="btn-faraday" title="Comprender la naturaleza matemática de las líneas de Faraday"> Naturaleza de Líneas</button>
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Alternar visibilidad de etiquetas 3D"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar cámara"> Centrar</button>
+      </div>
+    </div>
+
+    <!-- Navegación de Configuraciones y Sliders de la Brújula -->
+    <div class="controls-row">
+      <div id="configs-bar" class="configs-scroll"></div>
+      <div class="slider-group">
+        <span>Brújula X:</span>
+        <input id="slider-compass-x" type="range" min="-5.5" max="5.5" step="0.1" value="2.5">
+      </div>
+      <div class="slider-group">
+        <span>Brújula Z:</span>
+        <input id="slider-compass-z" type="range" min="-4.5" max="4.5" step="0.1" value="1.5">
+      </div>
+    </div>
+
+    <!-- HUD Magnético -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Configuración</span>
+        <span id="hud-val-config" class="hud-value">Imán de Barra</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Intensidad |B|</span>
+        <span id="hud-val-magnitude" class="hud-value">12.5 mT</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Orientación Brújula</span>
+        <span id="hud-val-angle" class="hud-value">142° (SE)</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Ley Física / Ecuación</span>
+        <span id="hud-val-law" class="hud-value">B(r) ∝ 1/r³</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Campo Magnético</h2>
+        <div id="panel-subtitle" class="panel-subtitle">Modelo Vectorial B</div>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel">&times;</button>
+    </div>
+
+    <div class="panel-body">
+      <p id="panel-desc" class="panel-desc"></p>
+
+      <div class="panel-section">
+        <h3>Propiedades Fundamentales</h3>
+        <ul id="panel-functions" class="panel-list"></ul>
+      </div>
+
+      <div class="panel-section">
+        <h3>Parámetros Cuantitativos</h3>
+        <div id="panel-details" class="details-grid"></div>
+      </div>
+
+      <div class="panel-section">
+        <div id="panel-key-fact" class="key-fact-box"></div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-tts"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/magnetic-data.js"></script>
+  <script src="js/models/magnetic-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

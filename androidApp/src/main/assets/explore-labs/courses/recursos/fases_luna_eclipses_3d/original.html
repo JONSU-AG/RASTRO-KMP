@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fases de la Luna y Eclipses 3D - Recurso Educativo Interactivo</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Escenario 3D y Capas de Marcadores -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior de Navegación y HUD -->
+  <div class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Fases de la Luna y Eclipses 3D</h1>
+        <span>Mecánica Celeste y Órbita Lunar</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Mostrar/Ocultar Etiquetas"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar Cámara"> Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Selector de Fases Lunares y Eclipses -->
+    <div class="controls-row">
+      <div class="phase-chips-group">
+        <button class="phase-chip active" data-angle="0"> Luna Nueva</button>
+        <button class="phase-chip" data-angle="45"> Creciente</button>
+        <button class="phase-chip" data-angle="90"> Cuarto Creciente</button>
+        <button class="phase-chip" data-angle="135"> Gibosa Creciente</button>
+        <button class="phase-chip" data-angle="180"> Luna Llena</button>
+        <button class="phase-chip" data-angle="225"> Gibosa Menguante</button>
+        <button class="phase-chip" data-angle="270"> Cuarto Menguante</button>
+        <button class="phase-chip" data-angle="315"> Menguante</button>
+      </div>
+
+      <button id="btn-eclipse-solar" class="eclipse-btn"> Eclipse Solar</button>
+      <button id="btn-eclipse-lunar" class="eclipse-btn"> Eclipse Lunar</button>
+      <button id="btn-toggle-tilt" class="btn-secondary active"> Inclinación 5.14° (Activa)</button>
+    </div>
+
+    <!-- HUD de Parámetros Astronómicos -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Fase Lunar</span>
+        <span id="hud-val-phase" class="hud-value">Luna Nueva</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Iluminación Visible</span>
+        <span id="hud-val-illum" class="hud-value">0%</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Edad del Mes Sinódico</span>
+        <span id="hud-val-day" class="hud-value">Día 0.0 / 29.5d</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Elongación Orbital</span>
+        <span id="hud-val-elong" class="hud-value">0°</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor Geocéntrico Flotante (Vista de la Luna desde la Tierra) -->
+  <div class="geocentric-card">
+    <div class="geocentric-title">Vista desde la Tierra</div>
+    <canvas id="geocentric-canvas" width="220" height="220"></canvas>
+    <div class="geocentric-caption">Fase Geocéntrica</div>
+  </div>
+
+  <!-- Control Deslizante de Posición Orbital -->
+  <div class="orbit-slider-card">
+    <button id="btn-play-pause" class="btn-secondary">▶ Reproducir</button>
+    <label for="slider-orbit-angle">Posición Orbital:</label>
+    <input type="range" id="slider-orbit-angle" min="0" max="359.9" step="0.5" value="0">
+    <span id="slider-val-angle" class="slider-val-badge">0.0°</span>
+  </div>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Luna Nueva (Novilunio)</h2>
+        <p id="panel-subtitle">Conjunción Sol-Luna-Tierra</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel"></button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Descripción Astronómica</h3>
+      <p id="panel-desc">La Luna se sitúa entre el Sol y la Tierra, presentando hacia nosotros su hemisferio nocturno.</p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Características y Visibilidad</h3>
+      <ul id="panel-functions"></ul>
+    </div>
+
+    <div class="panel-section">
+      <h3>Parámetros Cuantitativos</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-primary"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Bibliotecas y Módulos -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/moon-data.js"></script>
+  <script src="js/models/moon-builder.js"></script>
+  <script src="js/ui/geocentric-view.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de probabilidad y estadística: lanzamientos de moneda y dados, distribuciones, histogramas.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Probabilidad y Estadística - Simulador</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M10 22 L22 32 L34 22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Probabilidad y estadística</span>
+          </span>
+        </div>
+        <span class="hero__badge">Estadística descriptiva</span>
+      </div>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Probabilidad</p>
+          <h1>Probabilidad y Estadística</h1>
+          <p class="hero__lead">Lanza monedas y dados, observa frecuencias absolutas y relativas, y compara con la probabilidad teórica.</p>
+        </div>
+        <div class="hero__law" aria-label="Probabilidad">
+          <span class="hero__law-label">Probabilidad</span>
+          <span class="hero__law-formula">P(A) = n(A) / n(Ω)</span>
+          <span class="hero__law-note">Frecuencia relativa → probabilidad</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Histograma de frecuencias</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Selecciona el experimento y el número de lanzamientos.</p>
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnRun" class="btn btn--primary"><span id="btnRunLabel">Ejecutar</span></button>
+                <button type="button" id="btnReset" class="btn btn--ghost"><span aria-hidden="true">↺</span> Reiniciar</button>
+              </div>
+              <div class="readouts">
+                <div class="readout">
+                  <span class="readout__label">Lanzamientos</span>
+                  <span class="readout__value"><span id="totalValue">0</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label">Experimento</span>
+                  <span class="readout__value"><span id="expValue">Moneda</span></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Configurar experimento</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="expType">Tipo de experimento</label>
+                  <output class="control__value" id="expTypeOut">Moneda</output>
+                </div>
+                <div style="margin: 8px 0 0; display: flex; gap: 8px;">
+                  <button type="button" class="func-btn" data-type="coin" aria-pressed="true">Moneda</button>
+                  <button type="button" class="func-btn" data-type="dice" aria-pressed="false">Dado</button>
+                </div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="nTrials">Número de lanzamientos</label>
+                  <output class="control__value" id="nTrialsOut">100</output>
+                </div>
+                <input class="range" id="nTrials" type="range" min="10" max="10000" step="10" value="100">
+                <div class="control__meta"><span>10</span><span class="control__hint">Número de lanzamientos</span><span>10000</span></div>
+              </div>
+            </div>
+            <p class="helper-note">Aumenta el número de lanzamientos para observar la convergencia a la probabilidad teórica.</p>
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+        <aside class="workspace__side">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div><p class="section-kicker">En vivo</p><h2 id="metricsTitle">Resultados</h2></div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric metric--trials"><span class="metric__label">Lanzamientos</span><span class="metric__value"><span id="mTrials">0</span></span></article>
+              <article class="metric metric--p1"><span class="metric__label">P(1)</span><span class="metric__value"><span id="mP1">—</span></span></article>
+              <article class="metric metric--p2"><span class="metric__label">P(2)</span><span class="metric__value"><span id="mP2">—</span></span></article>
+              <article class="metric metric--p3"><span class="metric__label">P(3)</span><span class="metric__value"><span id="mP3">—</span></span></article>
+              <article class="metric metric--p4"><span class="metric__label">P(4)</span><span class="metric__value"><span id="mP4">—</span></span></article>
+              <article class="metric metric--p5"><span class="metric__label">P(5)</span><span class="metric__value"><span id="mP5">—</span></span></article>
+              <article class="metric metric--p6"><span class="metric__label">P(6)</span><span class="metric__value"><span id="mP6">—</span></span></article>
+            </div>
+          </section>
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <div class="explain-text" id="explainText"><p>Selecciona el tipo de experimento y el número de lanzamientos.</p></div>
+            <div class="equation-box">
+              <span class="equation-box__label">Probabilidad</span>
+              <p class="equation" id="equationMain">P(A) = n(A) / n(Ω)</p>
+              <p class="equation-note" id="equationNote">Frecuencia relativa → probabilidad teórica</p>
+            </div>
+          </section>
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+          <section class="model-note"><span class="model-note__icon" aria-hidden="true">i</span><p><strong>Condiciones del modelo:</strong> Experimentos aleatorios independientes. Cada lanzamiento es independiente del anterior.</p></section>
+        </aside>
+      </div>
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary><span><span class="section-kicker">Paso a paso</span><span class="calc-title" id="calcTitle">Cálculos</span></span><span class="summary-hint" aria-hidden="true"></span></summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 3 decimales.</p>
+        </details>
+      </section>
+    </main>
+    <footer class="footer"><span>Simulaciones educativas · Probabilidad y estadística</span><span>Recurso independiente · Canvas + JavaScript</span></footer>
+  </div>
+  <noscript><div class="noscript">Este simulador necesita JavaScript activado.</div></noscript>
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

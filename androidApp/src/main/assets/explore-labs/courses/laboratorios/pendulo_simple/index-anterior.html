@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Péndulo Simple No Lineal 3D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor WebGL Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- Capa de Interfaz HUD -->
+  <div id="app-ui">
+    <!-- Header Superior -->
+    <header id="header-hud">
+      <div class="brand-block">
+        <h1>⏱ Péndulo Simple 3D</h1>
+        <p class="subtitle">Dinámica No Lineal, Periodo Real vs Lineal y Conservación de Energía</p>
+      </div>
+
+      <div class="hud-stats-group">
+        <div class="hud-stat-pill" title="Periodo real considerando amplitud">
+          <span>T (Real):</span>
+          <span id="hud-period-real" class="stat-val-bold">2.724 s</span>
+          <span id="hud-discrepancy" class="badge-discrepancy">Δ +1.9%</span>
+        </div>
+        <div class="hud-stat-pill" title="Periodo armónico simple para pequeñas oscilaciones T0 = 2π√(L/g)">
+          <span>T₀ (Lineal):</span>
+          <span id="hud-period-linear" class="stat-val-bold">2.691 s</span>
+        </div>
+        <div class="hud-stat-pill">
+          <span>f:</span>
+          <span id="hud-freq" class="stat-val-bold">0.367 Hz</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel de Variables y Configuración (Izquierda) -->
+    <aside id="sidebar-controls">
+      <div class="section-label">Parámetros Físicos</div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Longitud del Hilo (L):</span>
+          <strong id="lbl-length">1.80 m</strong>
+        </div>
+        <input id="range-length" type="range" min="0.4" max="3.5" step="0.05" value="1.8" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Masa de la Esfera (m):</span>
+          <strong id="lbl-mass">1.0 kg</strong>
+        </div>
+        <input id="range-mass" type="range" min="0.2" max="6.0" step="0.1" value="1.0" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Ángulo Inicial (θ₀):</span>
+          <strong id="lbl-angle">35°</strong>
+        </div>
+        <input id="range-angle" type="range" min="5" max="80" step="1" value="35" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Aceleración Gravitatoria (g):</span>
+          <strong id="lbl-gravity">9.81 m/s²</strong>
+        </div>
+        <input id="range-gravity" type="range" min="1.0" max="25.0" step="0.1" value="9.81" class="custom-range">
+      </div>
+
+      <div>
+        <div class="section-label">Presets Gravitatorios</div>
+        <div class="preset-grid">
+          <button class="preset-btn active" data-g="9.81"> Tierra</button>
+          <button class="preset-btn" data-g="1.62"> Luna</button>
+          <button class="preset-btn" data-g="3.71"> Marte</button>
+          <button class="preset-btn" data-g="24.79"> Júpiter</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Amortiguamiento Viscoso (γ):</span>
+          <strong id="lbl-damping">0.00</strong>
+        </div>
+        <input id="range-damping" type="range" min="0.0" max="0.15" step="0.01" value="0.0" class="custom-range">
+      </div>
+
+      <div class="toggle-row">
+        <span>Mostrar Vectores de Fuerza y Velocidad</span>
+        <input id="toggle-vectors" type="checkbox" checked style="accent-color: var(--accent-cyan); cursor: pointer;">
+      </div>
+    </aside>
+
+    <!-- Panel de Energías y Gráfica (Derecha) -->
+    <aside id="energy-card">
+      <div class="section-label">Balance Energético (Joule)</div>
+
+      <div class="energy-bar-group">
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Cinética (Ek):</span>
+            <span id="val-ek" class="energy-val" style="color: var(--accent-emerald);">0.00 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-ek" class="bar-fill fill-cinetica"></div></div>
+        </div>
+
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Potencial (Ep):</span>
+            <span id="val-ep" class="energy-val" style="color: var(--accent-cyan);">3.20 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-ep" class="bar-fill fill-potencial"></div></div>
+        </div>
+
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Mecánica (Em = Ek + Ep):</span>
+            <span id="val-em" class="energy-val" style="color: var(--accent-amber);">3.20 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-em" class="bar-fill fill-mecanica"></div></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: #94a3b8;">
+        <span>Velocidad: <strong id="val-v" style="color: #fff;">0.00 m/s</strong></span>
+        <span>Tensión Hilo: <strong id="val-tension" style="color: #fff;">8.0 N</strong></span>
+      </div>
+
+      <!-- Gráfica Temporal de Desplazamiento Angular θ(t) -->
+      <div class="chart-box">
+        <div class="section-label">Movimiento Angular θ(t) en Tiempo Real</div>
+        <canvas id="oscillation-chart"></canvas>
+        <div class="chart-caption">Eje horizontal: Tiempo | Eje vertical: Ángulo θ</div>
+      </div>
+
+      <!-- Ficha de Rigor Científico: Lineal vs No Lineal -->
+      <div class="theory-block">
+        <strong> Pequeñas Oscilaciones vs Realidad:</strong><br>
+        La fórmula escolar <code>T₀ = 2π√(L/g)</code> asume <code>sen(θ) ≈ θ</code>, válida sólo para <code>θ ≤ 15°</code>.<br>
+        A ángulos mayores, la fuerza restauradora es menor que la lineal y el periodo real crece según:<br>
+        <code>T ≈ T₀ · (1 + θ₀²/16 + 11θ₀⁴/3072)</code>.
+      </div>
+    </aside>
+
+    <!-- Footer HUD: Controles de Reproducción -->
+    <footer id="footer-hud">
+      <button id="btn-play" class="hud-btn primary" title="Iniciar o Pausar">
+        ⏸ <span>Pausar</span>
+      </button>
+      <button id="btn-step" class="hud-btn" title="Avanzar un fotograma">
+        ⏭ <span>Paso</span>
+      </button>
+      <button id="btn-slow" class="hud-btn" title="Alternar Cámara Lenta">
+         <span>1.0x</span>
+      </button>
+      <button id="btn-reset" class="hud-btn" title="Reiniciar Condiciones Iniciales">
+         <span>Reiniciar</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/pendulum_physics.js"></script>
+  <script src="js/pendulum_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

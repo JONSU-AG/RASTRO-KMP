@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de estática y equilibrio: fuerzas, momentos, equilibrio traslacional y rotacional.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Estática y Equilibrio - Simulador</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M6 22 L22 6 L38 22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Estática y equilibrio</span>
+          </span>
+        </div>
+        <span class="hero__badge">Mecánica de sólidos rígidos</span>
+      </div>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Mecánica clásica</p>
+          <h1>Estática y Equilibrio</h1>
+          <p class="hero__lead">Analiza fuerzas, momentos, equilibrio traslacional y rotacional en un sistema de partículas rígidas.</p>
+        </div>
+        <div class="hero__law" aria-label="Condiciones de equilibrio">
+          <span class="hero__law-label">Equilibrio estático</span>
+          <span class="hero__law-formula">ΣF = 0 &nbsp;&nbsp;·&nbsp;&nbsp; Στ = 0</span>
+          <span class="hero__law-note">Suma de fuerzas y momentos iguales a cero</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Diagrama de cuerpo libre</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Arrastra las flechas de fuerza para modificar su magnitud y dirección.</p>
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnReset" class="btn btn--ghost"><span aria-hidden="true">↺</span> Reiniciar</button>
+                <button type="button" id="btnEquilibrio" class="btn btn--primary"><span id="btnLabel">Quitar fuerza</span></button>
+              </div>
+              <div class="readouts">
+                <div class="readout">
+                  <span class="readout__label">ΣFx</span>
+                  <span class="readout__value"><span id="fxValue">0,00</span> N</span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label">ΣFy</span>
+                  <span class="readout__value"><span id="fyValue">0,00</span> N</span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label">Στ</span>
+                  <span class="readout__value"><span id="tauValue">0,00</span> N·m</span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Fuerzas aplicadas</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="f1">Fuerza 1 <span class="control__symbol">F₁</span></label>
+                  <output class="control__value" id="v1xOut">10,0 N</output>
+                </div>
+                <input class="range" id="v1x" type="range" min="-20" max="20" step="0.5" value="10">
+                <div class="control__meta"><span>-20 N</span><span class="control__hint">Componente x</span><span>20 N</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="v1y">v₁ᵧ</label>
+                  <output class="control__value" id="v1yOut">0,0</output>
+                </div>
+                <input class="range" id="v1y" type="range" min="-10" max="10" step="0.1" value="0">
+                <div class="control__meta"><span>-10</span><span class="control__hint">Componente y</span><span>10</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="xPos">Posición x</label>
+                  <output class="control__value" id="xPosOut">-2,0 m</output>
+                </div>
+                <input class="range" id="xPos" type="range" min="-5" max="5" step="0.1" value="-2">
+                <div class="control__meta"><span>-5 m</span><span class="control__hint">Posición horizontal</span><span>5 m</span></div>
+              </div>
+              <div class="control">
+                <div class="control__head">
+                  <label for="yPos">Posición y</label>
+                  <output class="control__value" id="yPosOut">0,0 m</output>
+                </div>
+                <input class="range" id="yPos" type="range" min="-5" max="5" step="0.1" value="0">
+                <div class="control__meta"><span>-5 m</span><span class="control__hint">Posición vertical</span><span>5 m</span></div>
+              </div>
+            </div>
+            <p class="helper-note">Arrastra las flechas de fuerza en el plano para modificar su posición y dirección.</p>
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+        <aside class="workspace__side">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div><p class="section-kicker">En vivo</p><h2 id="metricsTitle">Estado del equilibrio</h2></div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric metric--fx"><span class="metric__label">ΣFx</span><span class="metric__value"><span id="mFx">0,00</span> N</span></article>
+              <article class="metric metric--fy"><span class="metric__label">ΣFy</span><span class="metric__value"><span id="mFy">0,00</span> N</span></article>
+              <article class="metric metric--torque"><span class="metric__label">Στ (Torque neto)</span><span class="metric__value"><span id="mTau">0,00</span> N·m</span></article>
+              <article class="metric metric--estado"><span class="metric__label">Estado</span><span class="metric__value"><span id="mEstado">No equilibrado</span></span></article>
+              <article class="metric metric--cmx"><span class="metric__label">Centro de masa X</span><span class="metric__value"><span id="mCMx">0,00</span> m</span></article>
+              <article class="metric metric--cmy"><span class="metric__label">Centro de masa Y</span><span class="metric__value"><span id="mCMy">0,00</span> m</span></article>
+            </div>
+          </section>
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <div class="explain-text" id="explainText"><p>Ajusta las fuerzas y posiciones para analizar el equilibrio del sistema.</p></div>
+            <div class="equation-box">
+              <span class="equation-box__label">Condiciones de equilibrio</span>
+              <p class="equation" id="equationMain">ΣF = 0 &nbsp;&nbsp;·&nbsp;&nbsp; Στ = 0</p>
+              <p class="equation-note" id="equationNote">Condiciones de equilibrio estático</p>
+            </div>
+          </section>
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+          <section class="model-note"><span class="model-note__icon" aria-hidden="true">i</span><p><strong>Condiciones del modelo:</strong> Sólidos rígidos en 2D, fuerzas concentradas, sin rozamiento.</p></section>
+        </aside>
+      </div>
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary><span><span class="section-kicker">Paso a paso</span><span class="calc-title" id="calcTitle">Cálculos</span></span><span class="summary-hint" aria-hidden="true"></span></summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    </main>
+    <footer class="footer"><span>Simulaciones educativas · Física</span><span>Recurso independiente · Canvas + JavaScript</span></footer>
+  </div>
+  <noscript><div class="noscript">Este simulador necesita JavaScript activado.</div></noscript>
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

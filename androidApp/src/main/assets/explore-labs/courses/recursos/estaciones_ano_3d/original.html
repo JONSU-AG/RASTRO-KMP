@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estaciones del Año 3D — Simulación Astronómica Interactiva</title>
+  <meta name="description" content="Simulación astronómica 3D del sistema Sol-Tierra: oblicuidad axial de 23.44°, traslación orbital, solsticios, equinoccios y desmitificación de la distancia al Sol.">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <span style="font-size: 1.5rem;"></span>
+      <h1>Estaciones del Año 3D</h1>
+      <span class="header-tag">Astronomía y Geofísica</span>
+    </div>
+    <div class="header-info">
+      <span style="font-size: 0.8rem; color: #94a3b8;">Oblicuidad de la Eclíptica: <strong>23.44°</strong></span>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <section class="viewport-section">
+      <div id="canvas-container"></div>
+      <div id="controls-container"></div>
+    </section>
+
+    <aside class="education-section">
+      <div id="education-container"></div>
+    </aside>
+  </main>
+
+  <!-- Bibliotecas externas vendoreadas -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Datos y módulos de la aplicación -->
+  <script src="js/data/seasons-data.js"></script>
+  <script src="js/models/seasons-scene.js"></script>
+  <script src="js/ui/seasons-controls.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

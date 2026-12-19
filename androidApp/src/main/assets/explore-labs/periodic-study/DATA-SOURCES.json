@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-06",
+  "sources": [
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
+    "https://github.com/Bowserinator/Periodic-Table-JSON"
+  ],
+  "license": "CC BY-SA 3.0 for adapted Bowserinator/Wikipedia dataset",
+  "adaptation": "Spanish element names from RASTRO; selected numeric fields; gas density normalized by source density_g_cm3; molar volume=mass/density and specific heat=molar_heat/(atomic_mass * molecularity), molecularity=2 for H2,N2,O2,F2,Cl2,Br2,I2 and 1 otherwise. Molar volume is per mole of atoms. Missing values stay null. No remote images embedded.",
+  "rawSha256": {
+    "bowser.json": "05e478cb1192c5bbfad8d9600fd3b4c7902c0966ad5d0408bfcc4d5092424c0d",
+    "pubchem.json": "ff0f75976583b8a6493b18d0b42e83e1b68bd6e112b45d33578d98494ed5d321"
+  }
+}

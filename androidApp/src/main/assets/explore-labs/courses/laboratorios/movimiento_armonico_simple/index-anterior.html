@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Movimiento Armónico Simple (MAS) 3D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- Capa de Interfaz HUD -->
+  <div id="app-ui">
+    <!-- Header Superior -->
+    <header id="header-hud">
+      <div class="brand-block">
+        <h1>〰 Movimiento Armónico Simple 3D</h1>
+        <p class="subtitle">Oscilador Masa-Resorte: Ecuaciones Cinemáticas, Desfase y Conservación de Energía</p>
+      </div>
+
+      <div class="hud-stats-group">
+        <div class="hud-stat-pill" title="Periodo T = 2π√(m/k)">
+          <span>T:</span>
+          <span id="hud-period" class="stat-val-bold">1.257 s</span>
+        </div>
+        <div class="hud-stat-pill" title="Frecuencia angular ω = √(k/m)">
+          <span>ω:</span>
+          <span id="hud-omega" class="stat-val-bold">5.00 rad/s</span>
+        </div>
+        <div class="hud-stat-pill" title="Frecuencia f = 1/T">
+          <span>f:</span>
+          <span id="hud-freq" class="stat-val-bold">0.796 Hz</span>
+        </div>
+        <div class="hud-stat-pill" title="Energía Mecánica Total Em = 1/2 k A²">
+          <span>Em:</span>
+          <span id="hud-em" class="stat-val-bold">28.12 J</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel de Variables y Configuración (Izquierda) -->
+    <aside id="sidebar-controls">
+      <div class="section-label">Parámetros del Oscilador</div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Masa del Bloque (m):</span>
+          <strong id="lbl-m">1.00 kg</strong>
+        </div>
+        <input id="range-m" type="range" min="0.2" max="5.0" step="0.1" value="1.0" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Constante Elástica (k):</span>
+          <strong id="lbl-k">25 N/m</strong>
+        </div>
+        <input id="range-k" type="range" min="5" max="100" step="5" value="25" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Amplitud de Elongación (A):</span>
+          <strong id="lbl-a">1.50 m</strong>
+        </div>
+        <input id="range-a" type="range" min="0.3" max="2.4" step="0.1" value="1.5" class="custom-range">
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Amortiguamiento Viscoso (γ):</span>
+          <strong id="lbl-damping">0.00</strong>
+        </div>
+        <input id="range-damping" type="range" min="0.0" max="0.15" step="0.01" value="0.0" class="custom-range">
+      </div>
+
+      <div class="toggle-row">
+        <span>Mostrar Vectores de Fuerza y Velocidad</span>
+        <input id="toggle-vectors" type="checkbox" checked style="accent-color: var(--accent-cyan); cursor: pointer;">
+      </div>
+    </aside>
+
+    <!-- Panel de Cinemática y Energías (Derecha) -->
+    <aside id="kinematics-card">
+      <div class="section-label">Magnitudes Cinemáticas Instantáneas</div>
+      <div class="kinematic-grid">
+        <div class="kinematic-item">
+          <span style="color: var(--accent-cyan);">Posición x(t):</span>
+          <span id="kin-pos" class="kinematic-val" style="color: var(--accent-cyan);">+1.50 m</span>
+        </div>
+        <div class="kinematic-item">
+          <span style="color: var(--accent-emerald);">Velocidad v(t):</span>
+          <span id="kin-vel" class="kinematic-val" style="color: var(--accent-emerald);">0.00 m/s</span>
+        </div>
+        <div class="kinematic-item">
+          <span style="color: var(--accent-rose);">Aceleración a(t):</span>
+          <span id="kin-acc" class="kinematic-val" style="color: var(--accent-rose);">-37.50 m/s²</span>
+        </div>
+        <div class="kinematic-item">
+          <span style="color: #cbd5e1;">Fuerza Elástica F:</span>
+          <span id="kin-force" class="kinematic-val" style="color: #cbd5e1;">-37.5 N</span>
+        </div>
+      </div>
+
+      <div class="section-label">Balance Energético (Joule)</div>
+      <div class="energy-bar-group">
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Potencial Elástica (Epe):</span>
+            <span id="val-e-pot" class="energy-val" style="color: var(--accent-cyan);">28.12 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-pot" class="bar-fill fill-potencial"></div></div>
+        </div>
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Cinética (Ek):</span>
+            <span id="val-e-kin" class="energy-val" style="color: var(--accent-emerald);">0.00 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-kin" class="bar-fill fill-cinetica"></div></div>
+        </div>
+        <div class="energy-item">
+          <div class="energy-header">
+            <span>Energía Mecánica (Em = Epe + Ek):</span>
+            <span id="val-e-tot" class="energy-val" style="color: var(--accent-amber);">28.12 J</span>
+          </div>
+          <div class="bar-track"><div id="bar-tot" class="bar-fill fill-mecanica"></div></div>
+        </div>
+      </div>
+
+      <!-- Gráfica de Ondas Temporales (x, v, a) -->
+      <div class="chart-box">
+        <div class="section-label">Ondas Cinemáticas Sincronizadas</div>
+        <canvas id="shm-waves-chart"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="legend-dot dot-x"></span> x(t)</div>
+          <div class="legend-item"><span class="legend-dot dot-v"></span> v(t) [Δφ=90°]</div>
+          <div class="legend-item"><span class="legend-dot dot-a"></span> a(t) [Δφ=180°]</div>
+        </div>
+      </div>
+
+      <!-- Ficha de Rigor Científico -->
+      <div class="theory-block">
+        <strong> Relaciones de Desfase en el MAS:</strong><br>
+        • La velocidad <code>v(t)</code> adelanta a la posición <code>x(t)</code> en <strong>90° (π/2 rad)</strong>: es máxima en el punto de equilibrio (<code>x=0</code>) y nula en los extremos.<br>
+        • La aceleración <code>a(t)</code> está en <strong>oposición de fase (180° o π rad)</strong> con <code>x(t)</code>: <code>a = -ω² x</code> (apunta siempre hacia el origen).
+      </div>
+    </aside>
+
+    <!-- Footer HUD -->
+    <footer id="footer-hud">
+      <button id="btn-play" class="hud-btn primary" title="Iniciar o Pausar">
+        ⏸ <span>Pausar</span>
+      </button>
+      <button id="btn-step" class="hud-btn" title="Avanzar un fotograma">
+        ⏭ <span>Paso</span>
+      </button>
+      <button id="btn-slow" class="hud-btn" title="Alternar Cámara Lenta">
+         <span>1.0x</span>
+      </button>
+      <button id="btn-reset" class="hud-btn" title="Reiniciar Condiciones Iniciales">
+         <span>Reiniciar</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/shm_physics.js"></script>
+  <script src="js/shm_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

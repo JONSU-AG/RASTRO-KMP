@@ -18,6 +18,12 @@ data class MnemotecniaTriangulo(
     val regla: String
 )
 
+/** De dónde viene el truco: así no se presenta como "clásico" algo que es una asociación propia. */
+@Serializable
+enum class MnemonicOrigin(val label: String) {
+    KNOWN("Truco conocido"), ORIGINAL("Asociación propia de RASTRO"), UNSPECIFIED("Truco de estudio")
+}
+
 @Serializable
 data class MnemotecniaItem(
     val id: String,
@@ -34,7 +40,8 @@ data class MnemotecniaItem(
     val fijaExamen: String,
     val ejemplo: String,
     val tags: List<String> = emptyList(),
-    val isFavorito: Boolean = false
+    val isFavorito: Boolean = false,
+    val origin: MnemonicOrigin = MnemonicOrigin.UNSPECIFIED
 )
 
 @Serializable

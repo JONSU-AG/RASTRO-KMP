@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometría Molecular 3D y Teoría RPECV - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- SVG para líneas conectoras de etiquetas -->
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+
+  <!-- Contenedor de insignias de etiquetas 3D -->
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior y Controles -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Geometría Molecular 3D</h1>
+        <span>Teoría RPECV (VSEPR) • JOHJNA</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-vsepr-theory" class="btn-vsepr" title="Consultar fundamentos de la Teoría de Repulsión de Pares de Electrones"> Teoría RPECV</button>
+        <button id="btn-toggle-lone-pairs" class="btn-secondary active" title="Alternar visibilidad de lóbulos de pares de electrones solitarios"> Pares Solitarios (On)</button>
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Alternar etiquetas 3D"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar cámara"> Centrar</button>
+      </div>
+    </div>
+
+    <!-- Selector de Geometrías Moleculares -->
+    <div class="controls-row">
+      <div id="geometries-bar" class="geometries-scroll"></div>
+    </div>
+
+    <!-- HUD Molecular -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Geometría</span>
+        <span id="hud-val-name" class="hud-value">Cargando...</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Fórmula Tipo</span>
+        <span id="hud-val-formula" class="hud-value">AX₂</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Ángulo de Enlace</span>
+        <span id="hud-val-angle" class="hud-value">180°</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Hibridación (NE)</span>
+        <span id="hud-val-hybrid" class="hud-value">sp (NE = 2)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Geometría Molecular</h2>
+        <div id="panel-subtitle" class="panel-subtitle">Notación VSEPR</div>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel">&times;</button>
+    </div>
+
+    <div class="panel-body">
+      <p id="panel-desc" class="panel-desc"></p>
+
+      <div class="panel-section">
+        <h3>Propiedades Clave</h3>
+        <ul id="panel-functions" class="panel-list"></ul>
+      </div>
+
+      <div class="panel-section">
+        <h3>Parámetros Cuantitativos</h3>
+        <div id="panel-details" class="details-grid"></div>
+      </div>
+
+      <div class="panel-section">
+        <div id="panel-key-fact" class="key-fact-box"></div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-tts"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/molecular-data.js"></script>
+  <script src="js/models/molecular-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

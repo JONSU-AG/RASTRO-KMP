@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equilibrio Químico y Principio de Le Châtelier 3D - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="app-container">
+    <!-- Viewport 3D de la Cámara de Reacción -->
+    <div id="canvas-container">
+      <div id="labels-container"></div>
+
+      <!-- Barra superior informativa -->
+      <div class="top-bar">
+        <div class="app-title-card">
+          <h1> Equilibrio Químico Dinámico 3D</h1>
+          <p>N₂O₄ (g, incoloro) ⇌ 2 NO₂ (g, marrón-rojizo) · Principio de Le Châtelier y Cinética vd = vi > 0</p>
+        </div>
+        <div class="toolbar-controls">
+          <button id="btn-toggle-labels" class="tool-btn active" title="Alternar etiquetas 3D"> Etiquetas</button>
+          <button id="btn-reset-cam" class="tool-btn" title="Restablecer posición de cámara"> Vista Inicial</button>
+        </div>
+      </div>
+
+      <!-- Dashboard digital de variables termodinámicas sobre el visor -->
+      <div class="viewport-dashboard-overlay">
+        <div class="dash-item">
+          <span class="dash-lbl">[N₂O₄] Reactivo</span>
+          <span class="dash-val val-blue" id="disp-conc-n2o4">0.60 M</span>
+        </div>
+        <div class="dash-item">
+          <span class="dash-lbl">[NO₂] Producto</span>
+          <span class="dash-val val-orange" id="disp-conc-no2">0.27 M</span>
+        </div>
+        <div class="dash-item">
+          <span class="dash-lbl">Presión Interna</span>
+          <span class="dash-val val-white" id="disp-pressure">1.00 atm</span>
+        </div>
+      </div>
+
+      <!-- Controles inferiores de perturbación según Le Châtelier -->
+      <div class="bottom-controls-overlay">
+        <!-- Sliders de Volumen y Temperatura -->
+        <div class="chatelier-sliders-card">
+          <div class="slider-group">
+            <div class="slider-lbl-row">
+              <span>Volumen del Reactor (V):</span>
+              <span class="slider-val-badge" id="val-volume-display">5.0 L</span>
+            </div>
+            <input type="range" id="slider-volume" class="range-input" min="2.0" max="10.0" step="0.2" value="5.0">
+          </div>
+          <div class="slider-group">
+            <div class="slider-lbl-row">
+              <span>Temperatura del Sistema (T):</span>
+              <span class="slider-val-badge" id="val-temp-display">298 K (25 °C)</span>
+            </div>
+            <input type="range" id="slider-temp" class="range-input" min="250" max="400" step="1" value="298">
+          </div>
+        </div>
+
+        <!-- Botones de perturbación rápida de concentración y temperatura -->
+        <div class="perturbations-card">
+          <span class="perturbations-title">Perturbaciones Químicas:</span>
+          <div class="perturbation-buttons">
+            <button id="btn-add-n2o4" class="btn-perturb" title="Inyectar reactivo tetróxido">+ Inyectar N₂O₄</button>
+            <button id="btn-add-no2" class="btn-perturb" title="Inyectar producto dióxido">+ Inyectar NO₂</button>
+            <button id="btn-heat" class="btn-perturb" title="Elevar temperatura a 365 K"> Calentar (365 K)</button>
+            <button id="btn-cool" class="btn-perturb" title="Bajar temperatura a 260 K"> Enfriar (260 K)</button>
+            <button id="btn-reset" class="btn-perturb" title="Restablecer condiciones iniciales"> Restablecer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra lateral derecha: Gráficos de cinética y panel educativo -->
+    <div id="sidebar">
+      <div class="sidebar-section">
+        <h3>Cinética y Concentraciones en Vivo</h3>
+        <div class="graphs-wrapper">
+          <canvas id="graphs-canvas" height="210"></canvas>
+        </div>
+      </div>
+
+      <div id="education-container"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/equilibrium-data.js"></script>
+  <script src="js/models/reaction-chamber.js"></script>
+  <script src="js/ui/equilibrium-graphs.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

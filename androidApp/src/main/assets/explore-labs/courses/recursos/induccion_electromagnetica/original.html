@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inducción Electromagnética 3D (Leyes de Faraday y Lenz) - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor WebGL Three.js -->
+  <div id="canvas-container"></div>
+
+  <!-- SVG para líneas conectoras de etiquetas -->
+  <svg id="indicator-svg">
+    <g id="lines-group"></g>
+  </svg>
+
+  <!-- Contenedor de etiquetas 3D -->
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior y Controles -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Inducción Electromagnética 3D</h1>
+        <span>Leyes de Faraday y Lenz • JOHJNA</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-fem-vs-current" class="btn-highlight" title="Diferencia esencial entre FEM inducida y corriente"> FEM vs. Corriente</button>
+        <button id="btn-faraday-lenz" class="btn-secondary active" title="Fundamentos físicos y ley de Lenz"> Faraday y Lenz</button>
+        <button id="btn-toggle-labels" class="btn-secondary active" title="Alternar visibilidad de etiquetas 3D"> Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary" title="Centrar cámara"> Centrar</button>
+      </div>
+    </div>
+
+    <!-- Controles Físicos Interactivos -->
+    <div class="controls-row">
+      <div class="control-pill">
+        <span>Posición Imán:</span>
+        <input id="slider-magnet-x" type="range" min="-6.0" max="6.0" step="0.05" value="-4.5">
+      </div>
+      <div class="control-pill">
+        <span>Espiras N:</span>
+        <input id="slider-turns" type="range" min="2" max="16" step="1" value="8">
+        <strong id="val-turns">8 espiras</strong>
+      </div>
+      <button id="btn-flip-polarity" class="btn-action"> Polaridad: [ S | N ]</button>
+      <button id="btn-toggle-circuit" class="btn-action"> Circuito: Cerrado (I ≠ 0)</button>
+      <button id="btn-toggle-oscillate" class="btn-action">▶ Oscilación Automática</button>
+    </div>
+
+    <!-- HUD de Inducción -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Flujo Magnético (Φ_B)</span>
+        <span id="hud-val-flux" class="hud-value">0.00 mWb</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Variación de Flujo (dΦ/dt)</span>
+        <span id="hud-val-dflux" class="hud-value">0.00 mWb/s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">FEM Inducida (ℰ = -N dΦ/dt)</span>
+        <span id="hud-val-emf" class="hud-value">0.00 V</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Corriente Inducida (I = ℰ / R)</span>
+        <span id="hud-val-current" class="hud-value">0.0 mA (Cerrado)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel Educativo Desplegable -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Inducción Electromagnética</h2>
+        <div id="panel-subtitle" class="panel-subtitle">Leyes de Faraday y Lenz</div>
+      </div>
+      <button id="btn-close-panel" class="btn-close" aria-label="Cerrar panel">&times;</button>
+    </div>
+
+    <div class="panel-body">
+      <p id="panel-desc" class="panel-desc"></p>
+
+      <div class="panel-section">
+        <h3>Principios Físicos</h3>
+        <ul id="panel-functions" class="panel-list"></ul>
+      </div>
+
+      <div class="panel-section">
+        <h3>Relaciones Cuantitativas</h3>
+        <div id="panel-details" class="details-grid"></div>
+      </div>
+
+      <div class="panel-section">
+        <div id="panel-key-fact" class="key-fact-box"></div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-tts"> Escuchar Resumen</button>
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/induction-data.js"></script>
+  <script src="js/models/induction-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

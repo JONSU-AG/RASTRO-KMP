@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tabla Periódica Interactiva de los 118 Elementos - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Barra de Navegación Superior -->
+  <header class="top-nav">
+    <div class="brand-section">
+      <h1>Tabla Periódica Interactiva</h1>
+      <span>118 Elementos IUPAC</span>
+    </div>
+    <div class="search-box">
+      <input type="text" id="search-input" class="search-input" placeholder="Buscar por nombre, símbolo o Z (ej. C, Oxígeno, 79)...">
+    </div>
+  </header>
+
+  <!-- Barra de Filtros Científicos -->
+  <section class="filters-bar">
+    <button id="btn-reset-filters" class="filter-btn active">Mostrar Todos</button>
+
+    <!-- Filtro por Familia Química -->
+    <div class="filter-group">
+      <span class="filter-group-label">Familias:</span>
+      <button class="filter-btn cat-filter-btn" data-category="alcalino" style="border-left: 3px solid #ff3b30;">Alcalinos</button>
+      <button class="filter-btn cat-filter-btn" data-category="alcalinoterreo" style="border-left: 3px solid #ff9500;">Alcalinotérreos</button>
+      <button class="filter-btn cat-filter-btn" data-category="transicion" style="border-left: 3px solid #ffd60a;">Transición</button>
+      <button class="filter-btn cat-filter-btn" data-category="post-transicion" style="border-left: 3px solid #30d158;">Post-transición</button>
+      <button class="filter-btn cat-filter-btn" data-category="metaloide" style="border-left: 3px solid #64d2ff;">Metaloides</button>
+      <button class="filter-btn cat-filter-btn" data-category="no-metal" style="border-left: 3px solid #0a84ff;">No Metales</button>
+      <button class="filter-btn cat-filter-btn" data-category="halogeno" style="border-left: 3px solid #bf5af2;">Halógenos</button>
+      <button class="filter-btn cat-filter-btn" data-category="gas-noble" style="border-left: 3px solid #ff2d55;">Gases Nobles</button>
+      <button class="filter-btn cat-filter-btn" data-category="lantanido" style="border-left: 3px solid #ac8e68;">Lantánidos</button>
+      <button class="filter-btn cat-filter-btn" data-category="actinido" style="border-left: 3px solid #d0a85c;">Actínidos</button>
+    </div>
+
+    <!-- Filtro por Estado de Agregación -->
+    <div class="filter-group">
+      <span class="filter-group-label">Estado (20°C):</span>
+      <button class="filter-btn state-filter-btn" data-state="solido">Sólido</button>
+      <button class="filter-btn state-filter-btn" data-state="liquido">Líquido</button>
+      <button class="filter-btn state-filter-btn" data-state="gas">Gas</button>
+      <button class="filter-btn state-filter-btn" data-state="sintetico">Sintético</button>
+    </div>
+
+    <!-- Filtro por Bloque Orbital -->
+    <div class="filter-group">
+      <span class="filter-group-label">Bloque:</span>
+      <button class="filter-btn block-filter-btn" data-block="s">s</button>
+      <button class="filter-btn block-filter-btn" data-block="p">p</button>
+      <button class="filter-btn block-filter-btn" data-block="d">d</button>
+      <button class="filter-btn block-filter-btn" data-block="f">f</button>
+    </div>
+  </section>
+
+  <!-- Área Principal: Cuadrícula y Panel Educativo -->
+  <main class="main-layout">
+    <div class="table-scroll-container">
+      <div id="periodic-table-grid" class="periodic-grid"></div>
+    </div>
+
+    <!-- Panel Educativo Lateral -->
+    <aside id="element-education-panel" class="education-panel hidden">
+      <div class="panel-header">
+        <h2 style="font-size: 15px; font-weight: 600;">Ficha del Elemento</h2>
+        <button id="btn-close-element-panel" style="background: none; border: none; color: #8e8e93; font-size: 20px; cursor: pointer;">&times;</button>
+      </div>
+
+      <div class="elem-hero-card">
+        <div class="hero-symbol-box">
+          <span id="hero-elem-z" class="hero-z">6</span>
+          <span id="hero-elem-symbol" class="hero-symbol">C</span>
+        </div>
+        <div class="hero-info-box">
+          <span id="hero-elem-name" class="hero-name">Carbono</span>
+          <span id="hero-elem-mass" class="hero-mass">Masa: 12.011 u</span>
+          <span id="hero-elem-category" class="hero-category-tag">No Metal</span>
+        </div>
+      </div>
+
+      <!-- Tabla de Propiedades -->
+      <div class="prop-table">
+        <div class="prop-cell">
+          <span class="prop-label">Configuración</span>
+          <div id="detail-config" class="prop-val">1s² 2s² 2p²</div>
+        </div>
+        <div class="prop-cell">
+          <span class="prop-label">Electronegatividad</span>
+          <div id="detail-en" class="prop-val">2.55 (Pauling)</div>
+        </div>
+        <div class="prop-cell">
+          <span class="prop-label">Estado a 20°C</span>
+          <div id="detail-state" class="prop-val">Sólido</div>
+        </div>
+        <div class="prop-cell">
+          <span class="prop-label">Grupo</span>
+          <div id="detail-group" class="prop-val">Grupo 14</div>
+        </div>
+        <div class="prop-cell">
+          <span class="prop-label">Periodo</span>
+          <div id="detail-period" class="prop-val">Periodo 2</div>
+        </div>
+        <div class="prop-cell">
+          <span class="prop-label">Bloque</span>
+          <div id="detail-block" class="prop-val">Bloque P</div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Descripción Científica</h3>
+        <p id="element-summary"></p>
+      </div>
+
+      <div class="panel-block">
+        <h3>Aplicación en el Mundo Real</h3>
+        <div id="element-application" class="app-box"></div>
+      </div>
+
+      <button id="btn-element-tts" class="btn-tts"> Escuchar</button>
+    </aside>
+  </main>
+
+  <!-- Datos y Lógica de la Aplicación -->
+  <script src="js/data/elements-data.js"></script>
+  <script src="js/ui/periodic-table.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

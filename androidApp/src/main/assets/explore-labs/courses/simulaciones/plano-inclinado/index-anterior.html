@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de plano inclinado: ajusta ángulo, masa y rozamiento para visualizar el peso, sus componentes, la normal, la fricción y la aceleración.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Plano inclinado · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <path d="M6 34 L25 10 L38 34 Z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.65)" stroke-width="1.6"/>
+              <circle cx="21.5" cy="24.5" r="4.2" fill="#fbbf24"/>
+              <path d="M6 34 H38" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Física interactiva</span>
+          </span>
+        </div>
+        <span class="hero__badge">Práctica guiada</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Dinámica · Fuerzas y rozamiento</p>
+          <h1>Plano inclinado</h1>
+          <p class="hero__lead">Ajusta el ángulo, la masa y el rozamiento para ver cómo cambian las fuerzas, la aceleración y el movimiento del bloque.</p>
+        </div>
+        <div class="hero__law" aria-label="Segunda ley de Newton y valor de la gravedad">
+          <span class="hero__law-label">Segunda ley de Newton</span>
+          <span class="hero__law-formula">ΣF = m · a</span>
+          <span class="hero__law-note">g = 9,8 m/s²</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Diagrama de fuerzas</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <svg id="scene" viewBox="0 0 960 620" role="img" aria-labelledby="sceneTitle sceneDesc">
+                <title id="sceneTitle">Plano inclinado con bloque y vectores de fuerza</title>
+                <desc id="sceneDesc">Un bloque sobre una rampa inclinada. Las flechas representan el peso, sus componentes paralela y perpendicular, la fuerza normal, el rozamiento y la velocidad.</desc>
+                <defs>
+                  <linearGradient id="rampFill" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e8f6f3"/>
+                    <stop offset="1" stop-color="#c8e6e0"/>
+                  </linearGradient>
+                  <linearGradient id="blockFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#14958b"/>
+                    <stop offset="1" stop-color="#0b4f52"/>
+                  </linearGradient>
+                  <filter id="blockShadow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#062a33" flood-opacity="0.28"/>
+                  </filter>
+                  <marker id="arrowWeight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#e11d48"/>
+                  </marker>
+                  <marker id="arrowComponent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/>
+                  </marker>
+                  <marker id="arrowNormal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+                  </marker>
+                  <marker id="arrowFriction" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/>
+                  </marker>
+                  <marker id="arrowVelocity" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 Z" fill="#059669"/>
+                  </marker>
+                </defs>
+                <g id="rampLayer"></g>
+                <g id="blockLayer"></g>
+                <g id="vectorLayer" pointer-events="none"></g>
+              </svg>
+              <p class="stage-hint" id="stageHint">Ajusta los controles y pulsa «Soltar bloque».</p>
+            </div>
+
+            <div class="vector-bar" aria-label="Mostrar u ocultar vectores">
+              <span class="vector-bar__label">Vectores</span>
+              <button type="button" class="vector-toggle" data-vector="weight" aria-pressed="true">
+                <span class="vector-dot vector-dot--weight" aria-hidden="true"></span>Peso
+              </button>
+              <button type="button" class="vector-toggle" data-vector="components" aria-pressed="true">
+                <span class="vector-dot vector-dot--component" aria-hidden="true"></span>Componentes
+              </button>
+              <button type="button" class="vector-toggle" data-vector="normal" aria-pressed="true">
+                <span class="vector-dot vector-dot--normal" aria-hidden="true"></span>Normal
+              </button>
+              <button type="button" class="vector-toggle" data-vector="friction" aria-pressed="true">
+                <span class="vector-dot vector-dot--friction" aria-hidden="true"></span>Rozamiento
+              </button>
+              <button type="button" class="vector-toggle" data-vector="velocity" aria-pressed="true">
+                <span class="vector-dot vector-dot--velocity" aria-hidden="true"></span>Velocidad
+              </button>
+            </div>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnPlay" class="btn btn--primary">
+                  <span class="btn__icon" id="playIcon" aria-hidden="true">▶</span>
+                  <span id="playLabel">Soltar bloque</span>
+                </button>
+                <button type="button" id="btnImpulse" class="btn btn--secondary" title="Aplica una velocidad inicial de 3 m/s hacia arriba del plano" disabled>
+                  Impulso ↑
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Tiempo y rapidez">
+                <div class="readout">
+                  <span class="readout__label" id="timeLabel">t</span>
+                  <span class="readout__value"><span id="timeValue">0,00</span> <small>s</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="speedLabel">v</span>
+                  <span class="readout__value"><span id="speedValue">0,00</span> <small>m/s</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta el experimento</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="angle">Ángulo de inclinación <span class="control__symbol">θ</span></label>
+                  <output class="control__value" id="angleOut" for="angle">30°</output>
+                </div>
+                <input class="range" id="angle" type="range" min="0" max="60" step="1" value="30">
+                <div class="control__meta">
+                  <span>0°</span>
+                  <span class="control__hint">Respecto a la horizontal</span>
+                  <span>60°</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="mass">Masa del bloque <span class="control__symbol">m</span></label>
+                  <output class="control__value" id="massOut" for="mass">5,0 kg</output>
+                </div>
+                <input class="range" id="mass" type="range" min="1" max="20" step="0.5" value="5">
+                <div class="control__meta">
+                  <span>1 kg</span>
+                  <span class="control__hint">Cambia el peso, no la aceleración</span>
+                  <span>20 kg</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="muS">Rozamiento estático <span class="control__symbol">μ<sub>s</sub></span></label>
+                  <output class="control__value" id="muSOut" for="muS">0,50</output>
+                </div>
+                <input class="range range--friction" id="muS" type="range" min="0" max="1" step="0.01" value="0.5">
+                <div class="control__meta">
+                  <span>0</span>
+                  <span class="control__hint">Máximo cuando está quieto</span>
+                  <span>1,00</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="muK">Rozamiento cinético <span class="control__symbol">μ<sub>k</sub></span></label>
+                  <output class="control__value" id="muKOut" for="muK">0,35</output>
+                </div>
+                <input class="range range--friction" id="muK" type="range" min="0" max="1" step="0.01" value="0.35">
+                <div class="control__meta">
+                  <span>0</span>
+                  <span class="control__hint">Actúa durante el deslizamiento</span>
+                  <span>1,00</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Por coherencia física, el simulador mantiene siempre <strong>μ<sub>k</sub> ≤ μ<sub>s</sub></strong>. Si subes μ<sub>k</sub> por encima de μ<sub>s</sub>, se ajustará automáticamente.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Fuerzas y movimiento</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--weight">
+                <span class="metric__label">Peso <em>P</em></span>
+                <span class="metric__value"><span id="mWeight">49,0</span><small>N</small></span>
+              </article>
+              <article class="metric metric--parallel">
+                <span class="metric__label">Componente <em>P∥</em></span>
+                <span class="metric__value"><span id="mParallel">24,5</span><small>N</small></span>
+              </article>
+              <article class="metric metric--perpendicular">
+                <span class="metric__label">Componente <em>P⊥</em></span>
+                <span class="metric__value"><span id="mPerp">42,4</span><small>N</small></span>
+              </article>
+              <article class="metric metric--normal">
+                <span class="metric__label">Normal <em>N</em></span>
+                <span class="metric__value"><span id="mNormal">42,4</span><small>N</small></span>
+              </article>
+              <article class="metric metric--friction">
+                <span class="metric__label">Rozamiento <em>f</em> <span class="metric__tag" id="frictionTag" data-kind="predicted">previsto</span></span>
+                <span class="metric__value"><span id="mFriction">14,9</span><small>N</small></span>
+              </article>
+              <article class="metric metric--accel">
+                <span class="metric__label">Aceleración <em>a</em></span>
+                <span class="metric__value"><span id="mAccel">1,93</span><small>m/s²</small></span>
+                <span class="metric__note" id="accelNote">al soltar</span>
+              </article>
+            </div>
+
+            <div class="metric-extra">
+              <div>
+                <span>f<sub>s,máx</sub></span>
+                <strong id="mFsMax">21,2 N</strong>
+              </div>
+              <div>
+                <span>f<sub>k</sub></span>
+                <strong id="mFk">14,9 N</strong>
+              </div>
+              <div>
+                <span>θ crítico</span>
+                <strong id="mCritical">26,6°</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Pulsa «Soltar bloque» para comenzar el análisis.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">En este instante</span>
+              <p class="equation" id="equationMain">a = 0</p>
+              <p class="equation-note" id="equationNote">Condición de equilibrio.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> bloque puntual, plano fijo y rígido, sin resistencia del aire ni deformaciones. Se usa g = 9,8 m/s².</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Convenio: sentido positivo hacia abajo del plano. Los resultados se redondean a 1 o 2 decimales.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · SVG + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar las fuerzas.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

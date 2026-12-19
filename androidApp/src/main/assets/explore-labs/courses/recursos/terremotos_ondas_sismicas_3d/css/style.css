@@ -1,0 +1,707 @@
+/**
+ * style.css
+ * Estilos modernos para Terremotos y Ondas Sísmicas 3D.
+ */
+
+:root {
+  --bg-primary: #080d16;
+  --bg-secondary: #0d1524;
+  --bg-card: #131e33;
+  --border-color: #1e3052;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent-p: #ffd54f;
+  --accent-s: #ff3d00;
+  --accent-surf: #00e5ff;
+  --accent-red: #ef4444;
+  --accent-green: #22c55e;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-header {
+  background: linear-gradient(180deg, #0e1726 0%, rgba(14, 23, 38, 0.9) 100%);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-brand h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.header-tag {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  height: calc(100vh - 61px);
+}
+
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.viewport-section {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #070c14;
+  height: 100%;
+}
+
+#canvas-container {
+  flex: 1;
+  width: 100%;
+  min-height: 380px;
+  position: relative;
+}
+
+/* Sismógrafo en vivo debajo del 3D */
+.seismogram-wrapper {
+  background: #090e17;
+  border-top: 1px solid var(--border-color);
+  padding: 8px 18px;
+}
+
+.seismo-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.seismo-live-badge {
+  color: #ff3b30;
+  font-weight: 700;
+}
+
+#seismogram-canvas {
+  width: 100%;
+  height: 100px;
+  display: block;
+}
+
+#controls-container {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 12px 18px;
+}
+
+.controls-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.trigger-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.4);
+  transition: all 0.2s;
+}
+
+.trigger-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.6);
+}
+
+.depth-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  max-width: 240px;
+}
+
+.depth-slider-box label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.depth-slider-box span {
+  color: #fff;
+  font-weight: 700;
+}
+
+.seismic-slider {
+  width: 100%;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  accent-color: #ef4444;
+}
+
+.selectors-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sel-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.wave-btn-group, .fault-btn-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wave-btn, .fault-btn {
+  background: #131e33;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.wave-btn:hover, .fault-btn:hover {
+  background: #1e3052;
+  color: #fff;
+}
+
+.wave-btn.active, .fault-btn.active {
+  background: #0284c7;
+  color: #fff;
+  border-color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Panel Educativo Lateral */
+.education-section {
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.panel-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.panel-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.panel-tabs {
+  display: flex;
+  background: #080d16;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  padding: 11px 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.tab-btn:hover {
+  color: #fff;
+}
+
+.tab-btn.active {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.panel-body {
+  padding: 18px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Ondas Ficha */
+.wave-detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.wave-cat {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.wave-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.metric-card {
+  background: #0a111e;
+  border: 1px solid #1a2a44;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.m-val {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.m-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.motion-desc-box {
+  background: #0a111e;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+.box-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-p);
+  margin-bottom: 3px;
+}
+
+.box-p {
+  font-size: 0.76rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.waves-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sec-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.mini-wave-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mini-wave-card:hover {
+  background: #172844;
+}
+
+.mini-wave-card.selected {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.mw-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.mw-spd {
+  color: var(--accent-p);
+  font-weight: 600;
+}
+
+.mw-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Foco y Epicentro */
+.focal-duo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.focal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.focal-card.hypo { border-left: 4px solid var(--accent-red); }
+.focal-card.epi { border-left: 4px solid var(--accent-p); }
+
+.fc-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.fc-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 2px 0 6px 0;
+}
+
+.fc-p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.fc-types {
+  font-size: 0.7rem;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.faults-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sec-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.fault-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.fault-item-card.selected {
+  border-color: #38bdf8;
+}
+
+.fit-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.fit-stress {
+  color: #ffd54f;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.fit-p {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Magnitud vs Intensidad */
+.comp-banner {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #bae6fd;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.mag-int-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.scale-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.scale-card.mag { border-left: 4px solid #ef4444; }
+.scale-card.int { border-left: 4px solid #f59e0b; }
+
+.sc-badge {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.scale-card.mag .sc-badge { color: #ef4444; }
+.scale-card.int .sc-badge { color: #f59e0b; }
+
+.sc-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.sc-type, .sc-prop, .sc-val {
+  font-size: 0.75rem;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.sc-desc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 6px 0;
+}
+
+.sc-inst {
+  font-size: 0.74rem;
+  color: #38bdf8;
+}
+
+.analogy-box {
+  background: #0a111e;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.76rem;
+  color: var(--text-main);
+  line-height: 1.45;
+  margin-top: 10px;
+}
+
+/* Sismograma */
+.desc-p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.phases-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.tl-badge {
+  background: #0284c7;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+/* Cuestionario */
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quiz-intro {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.quiz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.q-num {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #38bdf8;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.q-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-opt-btn {
+  background: #0f192b;
+  color: var(--text-main);
+  border: 1px solid #1e3052;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background: #172844;
+  border-color: #38bdf8;
+}
+
+.quiz-opt-btn.correct {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: #22c55e;
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.quiz-opt-btn.incorrect {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.quiz-explanation {
+  margin-top: 10px;
+  padding: 10px;
+  background: #070c14;
+  border-left: 3px solid #38bdf8;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}

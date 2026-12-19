@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformaciones Geométricas - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-badge">
+      <h1>Transformaciones Geométricas</h1>
+      <span class="tag">Plano Cartesiano, Isometrías y Homotecia</span>
+    </div>
+    <div>
+      <button id="btn-reset" class="btn-header"> Restablecer Figura</button>
+    </div>
+  </header>
+
+  <!-- Layout de tres columnas -->
+  <div id="app-layout">
+    <!-- Columna Izquierda: Controles -->
+    <div class="panel-card">
+      <div class="panel-title">Figura Base</div>
+      <select id="select-figure" style="margin-bottom: 12px;">
+        <option value="triangle">Triángulo Escaleno ABC</option>
+        <option value="quad">Cuadrilátero ABCD</option>
+      </select>
+
+      <div class="panel-title">Transformaciones</div>
+      <div class="trans-selector-grid">
+        <button class="trans-chip active" data-trans="translation">1. Traslación (Vector v)</button>
+        <button class="trans-chip" data-trans="rotation">2. Rotación (Ángulo θ y Centro)</button>
+        <button class="trans-chip" data-trans="reflection">3. Reflexión (Simetría Axial)</button>
+        <button class="trans-chip" data-trans="homothety">4. Homotecia (Razón k y Centro)</button>
+        <button class="trans-chip" data-trans="composition">5. Composición (Traslación + Giro)</button>
+      </div>
+
+      <div class="panel-title" style="margin-top: 10px;">Parámetros</div>
+
+      <!-- 1. Parámetros Traslación -->
+      <div id="controls-translation" class="controls-subgroup">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Desplazamiento X (tx)</span>
+            <span class="control-val" id="val-tx">3.0</span>
+          </div>
+          <input type="range" id="slider-tx" min="-6" max="6" step="0.5" value="3">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Desplazamiento Y (ty)</span>
+            <span class="control-val" id="val-ty">2.0</span>
+          </div>
+          <input type="range" id="slider-ty" min="-6" max="6" step="0.5" value="2">
+        </div>
+      </div>
+
+      <!-- 2. Parámetros Rotación -->
+      <div id="controls-rotation" class="controls-subgroup" style="display: none;">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Ángulo de Giro (θ)</span>
+            <span class="control-val" id="val-angle">90°</span>
+          </div>
+          <input type="range" id="slider-angle" min="0" max="360" step="5" value="90">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Centro X (x₀)</span>
+            <span class="control-val" id="val-rot-cx">0.0</span>
+          </div>
+          <input type="range" id="slider-rot-cx" min="-5" max="5" step="0.5" value="0">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Centro Y (y₀)</span>
+            <span class="control-val" id="val-rot-cy">0.0</span>
+          </div>
+          <input type="range" id="slider-rot-cy" min="-5" max="5" step="0.5" value="0">
+        </div>
+      </div>
+
+      <!-- 3. Parámetros Reflexión -->
+      <div id="controls-reflection" class="controls-subgroup" style="display: none;">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Eje de Simetría</span>
+          </div>
+          <select id="select-axis">
+            <option value="y_axis">Eje Y (x = 0)</option>
+            <option value="x_axis">Eje X (y = 0)</option>
+            <option value="diag_pos">Recta y = x (Diagonal +45°)</option>
+            <option value="diag_neg">Recta y = -x (Diagonal -45°)</option>
+            <option value="origin">Origen (0, 0) - Simetría Central</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4. Parámetros Homotecia -->
+      <div id="controls-homothety" class="controls-subgroup" style="display: none;">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Razón de Homotecia (k)</span>
+            <span class="control-val" id="val-k">1.5</span>
+          </div>
+          <input type="range" id="slider-k" min="-2.5" max="2.5" step="0.1" value="1.5">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Centro X (x₀)</span>
+            <span class="control-val" id="val-hom-cx">0.0</span>
+          </div>
+          <input type="range" id="slider-hom-cx" min="-5" max="5" step="0.5" value="0">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">Centro Y (y₀)</span>
+            <span class="control-val" id="val-hom-cy">0.0</span>
+          </div>
+          <input type="range" id="slider-hom-cy" min="-5" max="5" step="0.5" value="0">
+        </div>
+      </div>
+
+      <!-- 5. Parámetros Composición -->
+      <div id="controls-composition" class="controls-subgroup" style="display: none;">
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">1° Traslación tx</span>
+            <span class="control-val" id="val-comp-tx">2.0</span>
+          </div>
+          <input type="range" id="slider-comp-tx" min="-5" max="5" step="0.5" value="2">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">1° Traslación ty</span>
+            <span class="control-val" id="val-comp-ty">1.0</span>
+          </div>
+          <input type="range" id="slider-comp-ty" min="-5" max="5" step="0.5" value="1">
+        </div>
+        <div class="control-group">
+          <div class="control-label-row">
+            <span class="control-label">2° Rotación (θ)</span>
+            <span class="control-val" id="val-comp-angle">45°</span>
+          </div>
+          <input type="range" id="slider-comp-angle" min="0" max="360" step="5" value="45">
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna Central: Plano Cartesiano -->
+    <div id="center-column">
+      <div class="canvas-card">
+        <canvas id="cartesian-canvas" width="560" height="520"></canvas>
+        <span class="canvas-hint"> Puedes arrastrar con el cursor los vértices de la figura original azul</span>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Tabla y Teoría -->
+    <div id="right-column">
+      <div class="panel-card">
+        <div id="education-card"></div>
+
+        <div class="coords-table-box">
+          <div class="panel-title" style="margin-bottom: 6px;">Coordenadas de Vértices</div>
+          <table class="coords-table">
+            <thead>
+              <tr>
+                <th>Vértice</th>
+                <th>Original</th>
+                <th></th>
+                <th>Imagen</th>
+                <th>Transformada</th>
+              </tr>
+            </thead>
+            <tbody id="coords-tbody"></tbody>
+          </table>
+        </div>
+
+        <button id="btn-tts" class="btn-tts-action"> Escuchar explicación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data/transform-data.js"></script>
+  <script src="js/ui/cartesian-canvas.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

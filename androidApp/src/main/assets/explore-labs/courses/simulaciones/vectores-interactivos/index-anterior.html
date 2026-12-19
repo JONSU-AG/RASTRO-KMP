@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de vectores: magnitud, dirección, componentes, suma, resta, producto escalar y producto vectorial.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Vectores Interactivos - Simulador</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"><link rel="stylesheet" href="../../runtime/math-teaching.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M8 22 L22 10 L36 22" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="22" cy="22" r="3" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Vectores interactivos</span>
+          </span>
+        </div>
+        <span class="hero__badge">Álgebra vectorial</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Álgebra lineal</p>
+          <h1>Vectores Interactivos</h1>
+          <p class="hero__lead">Una flecha representa un desplazamiento: indica cuánto avanzas y hacia dónde. Explora primero sus componentes y después combina dos vectores.</p>
+        </div>
+        <div class="hero__law" aria-label="Fórmula de magnitud">
+          <span class="hero__law-label">Magnitud de un vector</span>
+          <span class="hero__law-formula">|v| = √(vₓ² + vᵧ²)</span>
+          <span class="hero__law-note">Producto escalar: A · B = |A||B|cos θ</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Plano vectorial</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="study-modes" role="group" aria-label="Qué quieres aprender">
+<button class="study-mode" data-mode="components" aria-pressed="true">Componentes</button>
+<button class="study-mode" data-mode="sum" aria-pressed="false">Sumar</button>
+<button class="study-mode" data-mode="products" aria-pressed="false">Productos</button></div>
+<div id="studyExplanation" class="study-explanation" aria-live="polite"></div>
+<div class="vector-key"><span style="--vector-color:#087b5b">Vector A</span><span id="keyB" style="--vector-color:#c33c65">Vector B</span><span id="keyR" style="--vector-color:#6750ad">Resultado</span></div>
+<div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-label="Plano de vectores. Arrastra una punta para cambiar sus componentes; también puedes usar los controles numéricos." width="800" height="520"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Arrastra las puntas de los vectores para modificarlos. Los vectores parten del origen.</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+                <button type="button" id="btnClear" class="btn btn--ghost">
+                  Limpiar todo
+                </button>
+              </div>
+              <div class="readouts" aria-label="Información del vector">
+                <div class="readout">
+                  <span class="readout__label" id="magLabel">|A|</span>
+                  <span class="readout__value"><span id="magValue">0,00</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="angLabel">θ</span>
+                  <span class="readout__value"><span id="angValue">0,00</span> <span class="unit">°</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="dotLabel">A · B</span>
+                  <span class="readout__value"><span id="dotValue">0,00</span></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="crossLabel">|A × B|</span>
+                  <span class="readout__value"><span id="crossValue">0,00</span></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Configurar vectores</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="v1x">Aₓ</label>
+                  <output class="control__value" id="v1xOut">3,0</output>
+                </div>
+                <input class="range" id="v1x" type="range" min="-10" max="10" step="0.1" value="3">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Recorrido horizontal de A</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="v1y">Aᵧ</label>
+                  <output class="control__value" id="v1yOut">2,0</output>
+                </div>
+                <input class="range" id="v1y" type="range" min="-10" max="10" step="0.1" value="2">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Recorrido vertical de A</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="v2x">Bₓ</label>
+                  <output class="control__value" id="v2xOut">-1,0</output>
+                </div>
+                <input class="range" id="v2x" type="range" min="-10" max="10" step="0.1" value="-1">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Recorrido horizontal de B</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="v2y">Bᵧ</label>
+                  <output class="control__value" id="v2yOut">4,0</output>
+                </div>
+                <input class="range" id="v2y" type="range" min="-10" max="10" step="0.1" value="4">
+                <div class="control__meta">
+                  <span>-10</span>
+                  <span class="control__hint">Recorrido vertical de B</span>
+                  <span>10</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="scale">Escala del plano</label>
+                  <output class="control__value" id="scaleOut">1,0</output>
+                </div>
+                <input class="range" id="scale" type="range" min="0.5" max="5" step="0.1" value="1">
+                <div class="control__meta">
+                  <span>0,5</span>
+                  <span class="control__hint">Zoom del plano cartesiano</span>
+                  <span>5</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Arrastra las puntas de los vectores directamente en el plano para modificar sus componentes en tiempo real.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-labelledby="metricsTitle">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Propiedades de los vectores</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--v1mag">
+                <span class="metric__label">|A|</span>
+                <span class="metric__value"><span id="mV1mag">3,61</span></span>
+              </article>
+              <article class="metric metric--v1ang">
+                <span class="metric__label">θ₁</span>
+                <span class="metric__value"><span id="mV1ang">33,69</span> <span class="unit">°</span></span>
+              </article>
+              <article class="metric metric--v2mag">
+                <span class="metric__label">|B|</span>
+                <span class="metric__value"><span id="mV2mag">4,12</span></span>
+              </article>
+              <article class="metric metric--v2ang">
+                <span class="metric__label">θ₂</span>
+                <span class="metric__value"><span id="mV2ang">104,04</span> <span class="unit">°</span></span>
+              </article>
+              <article class="metric metric--angle">
+                <span class="metric__label">Ángulo entre vectores</span>
+                <span class="metric__value"><span id="mAngle">70,34</span> <span class="unit">°</span></span>
+              </article>
+              <article class="metric metric--dot">
+                <span class="metric__label">Producto escalar</span>
+                <span class="metric__value"><span id="mDot">5,00</span></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Arrastra las puntas de los vectores para ver cómo cambian sus componentes y propiedades en tiempo real.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">Fórmulas</span>
+              <p class="equation" id="equationMain">|v| = √(vₓ² + vᵧ²)</p>
+              <p class="equation-note" id="equationNote">Magnitud de un vector</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> Vectores libres en el plano cartesiano 2D. Las unidades son arbitrarias. Se muestra la magnitud del producto vectorial: |AₓBᵧ − AᵧBₓ|. Con un vector nulo no se define el ángulo entre vectores.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails">
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Los resultados se redondean a 2 decimales.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Matemáticas</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para funcionar.</div>
+  </noscript>
+
+  <script src="../../runtime/math-teaching.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

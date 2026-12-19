@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Biomoléculas Interactivas 3D - Recursos Educativos RASTRO</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="app-container">
+    <!-- Contenedor WebGL Three.js -->
+    <div id="canvas-container"></div>
+
+    <!-- Encabezado HUD -->
+    <header id="header-hud">
+      <div class="title-pill">
+        <h1> Biomoléculas Interactivas 3D</h1>
+        <p>Carbohidratos, Lípidos, Proteínas, Aminoácidos, Enlaces Peptídicos, Polisacáridos y Fosfolípidos</p>
+      </div>
+      <div class="header-badges">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Bioquímica Molecular</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de Selección de Biomoléculas y Modos -->
+    <div id="selection-bar">
+      <div class="select-group">
+        <label for="select-biomolecule">Biomolécula:</label>
+        <select id="select-biomolecule" class="custom-select">
+          <optgroup label="Carbohidratos (Glúcidos)">
+            <option value="glucosa" selected>α-D-Glucosa (Monosacárido)</option>
+            <option value="polisacarido">Polisacárido (Amilosa / Almidón)</option>
+          </optgroup>
+          <optgroup label="Proteínas y Aminoácidos">
+            <option value="aminoacido">L-Alanina (Aminoácido)</option>
+            <option value="enlace_peptidico">Dipéptido: Enlace Peptídico (-CO-NH-)</option>
+            <option value="proteina_helice">Alfa-Hélice (Estructura Secundaria)</option>
+          </optgroup>
+          <optgroup label="Lípidos (Grasas y Membranas)">
+            <option value="fosfolipido">Fosfolípido (Bicapa de Membrana)</option>
+            <option value="triglicerido">Triglicérido (Grasa de Reserva)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="select-group">
+        <label>Visualización:</label>
+        <div class="segmented-controls">
+          <button class="seg-btn active" data-mode="ball_stick" title="Esferas y Varillas">Bolas y Varillas</button>
+          <button class="seg-btn" data-mode="space_fill" title="Espacio Lleno CPK">Espacio Lleno</button>
+          <button class="seg-btn" data-mode="stick" title="Varillas / Esqueleto">Varillas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ficha Educativa Flotante -->
+    <div id="info-card">
+      <div class="card-header">
+        <span id="card-class-badge" class="card-class-badge cls-carbohidratos">CARBOHIDRATOS</span>
+        <div class="card-title-row">
+          <h2 id="card-title" class="card-title">α-D-Glucosa</h2>
+          <span id="card-formula" class="card-formula">C₆H₁₂O₆</span>
+        </div>
+        <p id="card-subclass" class="card-subclass">Monosacárido (Aldohexosa)</p>
+      </div>
+
+      <div id="card-bio-function" class="card-bio-function">
+        Función biológica: Combustible metabólico celular primario...
+      </div>
+
+      <p id="card-desc" class="card-desc">
+        La D-glucosa adopta en solución acuosa una estructura cíclica...
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Masa Molar</span>
+          <span id="spec-mass" class="spec-val">180.16 g/mol</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Enlace / Grupo Clave</span>
+          <span id="spec-link" class="spec-val">Carbono Anomérico C1</span>
+        </div>
+      </div>
+
+      <ul id="card-props-list" class="card-props-list">
+        <!-- Rellenado dinámico -->
+      </ul>
+
+      <!-- Panel de Átomo Seleccionado por Clic -->
+      <div id="atom-details-panel">
+        <div class="atom-title">
+          <span id="atom-panel-title">Oxígeno (O)</span>
+          <span id="atom-panel-elem">Oxígeno</span>
+        </div>
+        <p id="atom-panel-desc" class="atom-desc"></p>
+      </div>
+    </div>
+
+    <!-- Barra Inferior de Acciones -->
+    <footer id="footer-hud">
+      <div class="control-btn-group">
+        <button id="btn-toggle-rotate" class="action-btn active" title="Alternar Rotación Automática">
+           <span>Rotación: ON</span>
+        </button>
+        <button id="btn-toggle-labels" class="action-btn active" title="Alternar Etiquetas de Elementos">
+           <span>Etiquetas: ON</span>
+        </button>
+      </div>
+      <div class="control-btn-group">
+        <button id="btn-reset-view" class="action-btn" title="Centrar Cámara">
+           <span>Centrar</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Librerías Three.js Locales -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Módulos de la Aplicación -->
+  <script src="js/biomolecules_data.js"></script>
+  <script src="js/biomolecules_builder.js"></script>
+  <script src="js/app.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>
+

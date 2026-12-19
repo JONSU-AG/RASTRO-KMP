@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titulación Ácido-Base Virtual 3D - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="app-container">
+    <!-- Viewport 3D del Laboratorio -->
+    <div id="canvas-container">
+      <div id="labels-container"></div>
+
+      <!-- Barra superior informativa -->
+      <div class="top-bar">
+        <div class="app-title-card">
+          <h1> Titulación Ácido-Base 3D</h1>
+          <p>Laboratorio virtual estequiométrico con bureta, matraz, curvas de titulación y viraje</p>
+        </div>
+        <div class="toolbar-controls">
+          <button id="btn-toggle-labels" class="tool-btn active" title="Alternar etiquetas explicativas"> Etiquetas</button>
+          <button id="btn-reset-cam" class="tool-btn" title="Restablecer posición de cámara"> Vista Inicial</button>
+        </div>
+      </div>
+
+      <!-- Medidor digital flotante de pH y volumen dispensado -->
+      <div class="digital-meter-overlay">
+        <div class="meter-block">
+          <span class="meter-lbl">pH Solución</span>
+          <span class="meter-val" id="display-ph-val">1.00</span>
+        </div>
+        <div class="meter-block">
+          <span class="meter-lbl">Volumen NaOH (Vb)</span>
+          <span class="meter-val" id="display-vb-val">0.00 mL</span>
+        </div>
+      </div>
+
+      <!-- Panel inferior de dosificación de reactivo valorante -->
+      <div class="bottom-controls-overlay">
+        <div class="dosing-panel-card">
+          <div class="dosing-title">Dosificación de NaOH (0.10 M):</div>
+          <div class="dosing-buttons-group">
+            <button id="btn-add-drop" class="btn-dose" title="Añadir una sola gota">+0.05 mL (Gota)</button>
+            <button id="btn-add-half" class="btn-dose" title="Añadir 0.5 mL">+0.50 mL</button>
+            <button id="btn-add-one" class="btn-dose" title="Añadir 1.0 mL">+1.00 mL</button>
+            <button id="btn-add-five" class="btn-dose" title="Añadir 5.0 mL">+5.00 mL</button>
+            <button id="btn-auto-titrate" class="btn-dose btn-auto" title="Iniciar o pausar titulación continua">▶ Titulación Continua</button>
+            <button id="btn-reset-titration" class="btn-dose btn-reset" title="Reiniciar titulación a 0 mL"> Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra lateral derecha: Curva analítica y pedagogía -->
+    <div id="sidebar">
+      <!-- Selección de sistema químico -->
+      <div class="sidebar-section">
+        <h3>Sistema de Titulación</h3>
+        <select id="system-select" class="select-system">
+          <option value="strong_strong" selected>Ácido Fuerte (HCl) + Base Fuerte (NaOH)</option>
+          <option value="weak_strong">Ácido Débil (CH₃COOH) + Base Fuerte (NaOH)</option>
+        </select>
+      </div>
+
+      <!-- Selección de indicador químico -->
+      <div class="sidebar-section">
+        <h3>Indicador Químico Ácido-Base</h3>
+        <div class="indicator-selector-group">
+          <button class="btn-indicator active" data-id="phenolphthalein">Fenolftaleína</button>
+          <button class="btn-indicator" data-id="bromothymol_blue">Azul Bromotimol</button>
+          <button class="btn-indicator" data-id="methyl_orange">Naranja de Metilo</button>
+        </div>
+      </div>
+
+      <!-- Curva de Titulación Sigmoide en Canvas 2D -->
+      <div class="sidebar-section">
+        <h3>Curva de Titulación (pH vs Vb)</h3>
+        <div class="curve-wrapper">
+          <canvas id="curve-canvas" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Panel de estado educativo y estequiometría -->
+      <div id="education-container"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/titration-data.js"></script>
+  <script src="js/models/lab-equipment.js"></script>
+  <script src="js/ui/titration-curve.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador interactivo de movimiento parabólico (tiro oblicuo): ajusta velocidad, ángulo, gravedad y altura inicial para analizar la trayectoria, altura máxima, tiempo de vuelo y alcance.">
+  <meta name="theme-color" content="#0b2239">
+  <title>Movimiento parabólico · Simulador interactivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <a class="skip-link" href="#controles">Saltar a los controles</a>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="44" height="44">
+              <path d="M8 12 L22 38 L36 14" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22" cy="25" r="4" fill="#fbbf24"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__eyebrow">Simulaciones educativas</span>
+            <span class="brand__subject">Física interactiva</span>
+          </span>
+        </div>
+        <span class="hero__badge">Cinemática · Tiro parabólico</span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow">Cinemática · Tiro oblicuo</p>
+          <h1>Movimiento parabólico</h1>
+          <p class="hero__lead">Lanza un proyectil y observa su trayectoria parabólica. Ajusta la velocidad inicial, el ángulo, la gravedad y la altura inicial para analizar altura máxima, tiempo de vuelo y alcance horizontal.</p>
+        </div>
+        <div class="hero__law" aria-label="Ecuaciones del tiro parabólico">
+          <span class="hero__law-label">Ecuaciones del movimiento</span>
+          <span class="hero__law-formula">x = v₀·cos θ · t &nbsp;&nbsp;·&nbsp;&nbsp; y = y₀ + v₀·sen θ · t − ½·g·t²</span>
+          <span class="hero__law-note">g = 9,8 m/s² · sin resistencia del aire</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="workspace">
+        <div class="workspace__main">
+          <section class="card stage-card" aria-labelledby="stageTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Simulación</p>
+                <h2 id="stageTitle">Trayectoria del proyectil</h2>
+              </div>
+              <div class="status" id="statusPill" data-tone="ready" role="status" aria-live="polite">
+                <span class="status__dot" aria-hidden="true"></span>
+                <span id="statusText">Listo</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage">
+              <canvas id="scene" role="img" aria-labelledby="sceneTitle sceneDesc" width="960" height="560"></canvas>
+            </div>
+            <p class="stage-hint" id="stageHint">Ajusta los controles y pulsa «Lanzar proyectil».</p>
+
+            <div class="transport">
+              <div class="transport__buttons">
+                <button type="button" id="btnPlay" class="btn btn--primary">
+                  <span class="btn__icon" id="playIcon" aria-hidden="true">▶</span>
+                  <span id="playLabel">Lanzar proyectil</span>
+                </button>
+                <button type="button" id="btnReset" class="btn btn--ghost">
+                  <span aria-hidden="true">↺</span> Reiniciar
+                </button>
+              </div>
+              <div class="readouts" aria-label="Tiempo y posición">
+                <div class="readout">
+                  <span class="readout__label" id="timeLabel">t</span>
+                  <span class="readout__value"><span id="timeValue">0,00</span> <small>s</small></span>
+                </div>
+                <div class="readout">
+                  <span class="readout__label" id="speedLabel">v</span>
+                  <span class="readout__value"><span id="speedValue">0,00</span> <small>m/s</small></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card controls-card" id="controles" aria-labelledby="controlsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Variables</p>
+                <h2 id="controlsTitle">Ajusta el lanzamiento</h2>
+              </div>
+              <button type="button" class="link-button" id="btnDefaults">Valores iniciales</button>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control">
+                <div class="control__head">
+                  <label for="v0">Velocidad inicial <span class="control__symbol">v₀</span></label>
+                  <output class="control__value" id="v0Out" for="v0">15,0 m/s</output>
+                </div>
+                <input class="range" id="v0" type="range" min="1" max="40" step="0.5" value="15">
+                <div class="control__meta">
+                  <span>1 m/s</span>
+                  <span class="control__hint">Mayor velocidad, mayor alcance</span>
+                  <span>40 m/s</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="angle">Ángulo de lanzamiento <span class="control__symbol">θ</span></label>
+                  <output class="control__value" id="angleOut" for="angle">45°</output>
+                </div>
+                <input class="range" id="angle" type="range" min="0" max="90" step="1" value="45">
+                <div class="control__meta">
+                  <span>0°</span>
+                  <span class="control__hint">45° da el alcance máximo en suelo plano</span>
+                  <span>90°</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="gravity">Gravedad <span class="control__symbol">g</span></label>
+                  <output class="control__value" id="gravityOut" for="gravity">9,8 m/s²</output>
+                </div>
+                <input class="range" id="gravity" type="range" min="0.5" max="25" step="0.1" value="9.8">
+                <div class="control__meta">
+                  <span>0,5 m/s²</span>
+                  <span class="control__hint">Tierra: 9,8 · Luna: 1,6 · Júpiter: 24,8</span>
+                  <span>25 m/s²</span>
+                </div>
+              </div>
+
+              <div class="control">
+                <div class="control__head">
+                  <label for="y0">Altura inicial <span class="control__symbol">y₀</span></label>
+                  <output class="control__value" id="y0Out" for="y0">0,0 m</output>
+                </div>
+                <input class="range" id="y0" type="range" min="0" max="30" step="0.5" value="0">
+                <div class="control__meta">
+                  <span>0 m</span>
+                  <span class="control__hint">Altura desde la que se lanza</span>
+                  <span>30 m</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="helper-note">Modelo: tiro obliculo sin resistencia del aire. La aceleración de gravedad actúa solo en el eje vertical; la velocidad horizontal es constante.</p>
+
+            <div class="presets">
+              <span class="presets__label">Ejemplos rápidos</span>
+              <div class="presets__list" id="presetList"></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="workspace__side" aria-label="Resultados y explicación">
+          <section class="card metrics-card" aria-labelledby="metricsTitle">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">En vivo</p>
+                <h2 id="metricsTitle">Parámetros del tiro</h2>
+              </div>
+              <span class="live-badge"><span aria-hidden="true"></span> Actualizado</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric metric--vx">
+                <span class="metric__label">Velocidad horizontal <em>vₓ</em></span>
+                <span class="metric__value"><span id="mVx">10,6</span><small>m/s</small></span>
+              </article>
+              <article class="metric metric--vy">
+                <span class="metric__label">Velocidad vertical inicial <em>vᵧ₀</em></span>
+                <span class="metric__value"><span id="mVy0">10,6</span><small>m/s</small></span>
+              </article>
+              <article class="metric metric--hmax">
+                <span class="metric__label">Altura máxima <em>h<sub>máx</sub></em></span>
+                <span class="metric__value"><span id="mHmax">5,7</span><small>m</small></span>
+              </article>
+              <article class="metric metric--tflight">
+                <span class="metric__label">Tiempo de vuelo <em>t<sub>vuelo</sub></em></span>
+                <span class="metric__value"><span id="mTflight">2,17</span><small>s</small></span>
+              </article>
+              <article class="metric metric--range">
+                <span class="metric__label">Alcance horizontal <em>R</em></span>
+                <span class="metric__value"><span id="mRange">23,0</span><small>m</small></span>
+              </article>
+              <article class="metric metric--vyfinal">
+                <span class="metric__label">Velocidad vertical final <em>vᵧf</em></span>
+                <span class="metric__value"><span id="mVyf">-10,6</span><small>m/s</small></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="card explain-card" aria-labelledby="explainTitle">
+            <p class="section-kicker">Interpretación</p>
+            <h2 id="explainTitle">¿Qué está pasando?</h2>
+            <div class="explain-text" id="explainText">
+              <p>Pulsa «Lanzar proyectil» para comenzar el análisis.</p>
+            </div>
+            <div class="equation-box">
+              <span class="equation-box__label">En este instante</span>
+              <p class="equation" id="equationMain">x = v₀·cos θ · t</p>
+              <p class="equation-note" id="equationNote">Posición horizontal en función del tiempo.</p>
+            </div>
+          </section>
+
+          <section class="card theory-card" aria-labelledby="theoryTitle">
+            <p class="section-kicker">Fundamentos</p>
+            <h2 id="theoryTitle">Para entender el fenómeno</h2>
+            <div class="theory-list" id="theoryList"></div>
+          </section>
+
+          <section class="model-note">
+            <span class="model-note__icon" aria-hidden="true">i</span>
+            <p><strong>Condiciones del modelo:</strong> punto material, sin resistencia del aire, gravedad constante y uniforme, terreno plano y sin rotación de la Tierra. Se descompone el movimiento en dos rectas independientes: horizontal (MRU) y vertical (MRUA).</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card calc-card calc-card--wide" aria-labelledby="calcTitle">
+        <details id="calcDetails" open>
+          <summary>
+            <span>
+              <span class="section-kicker">Paso a paso</span>
+              <span class="calc-title" id="calcTitle">Cálculos</span>
+            </span>
+            <span class="summary-hint" aria-hidden="true"></span>
+          </summary>
+          <ol class="calc-list" id="calcList"></ol>
+          <p class="calc-note">Convenio: origen en el punto de lanzamiento, eje x hacia la derecha y eje y hacia arriba. Los resultados se redondean a 1 o 2 decimales.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Simulaciones educativas · Física</span>
+      <span>Recurso independiente · Canvas + JavaScript</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">Este simulador necesita JavaScript activado para calcular y dibujar la trayectoria.</div>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/physics.js" defer></script>
+  <script src="js/app.js" defer></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

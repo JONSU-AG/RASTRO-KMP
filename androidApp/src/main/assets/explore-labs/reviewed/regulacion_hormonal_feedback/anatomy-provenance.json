@@ -1,0 +1,23 @@
+{
+  "modelSource": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "meshMirror": "https://github.com/olivercase/body_parts_3d_api/tree/fd527e6f4daf732fd814314d9257df5877b844bc/meshes",
+  "reference": "https://commons.wikimedia.org/wiki/File:1811_The_Thyroid_Gland.jpg",
+  "changes": "OBJ coordinates rotated Z-up to Y-up; each view centered and uniformly scaled. No anatomical reshaping. Normals recomputed. Illustrative colors and Spanish labels. Guide PNG rendered from same meshes.",
+  "files": {
+    "FJ1760.obj": "c905d57330e86bcbc62f1494346fe25d77579bd3c10faa38c6cde4216288028c",
+    "FJ1796.obj": "545f63719b069a73dedff8c54dc716546726ddbc837d818a6c77dda1a966e93c",
+    "FJ1808.obj": "677133923905d836da89e3641e006e35565412a6e8f8b22966ad1c807164dcd0",
+    "FJ1895.obj": "bf9a56c2b1012be4b95c33a9b2acafeda92db56a1515ea7f37677449f8bb4793",
+    "FJ2440.obj": "4621d2c2d7d804fc4c7becedadf5d3507ac344888a00ef69573c50841402e877",
+    "FJ2541.obj": "a070da7f54750cdeb3d169f13f0f2f0c0c420c253aba9c3ce42fecc36cb4c799",
+    "FJ2629.obj": "dcdfe54c3deb35afb33f5c0e5ffba79dd39c249c8c7f2608f109603e5b5515c5",
+    "FJ2808.obj": "7ee325a7e90428925aa6885abb683d9e06df2fe13f8f35f398a2ae6de1ec2a21",
+    "FJ3670.obj": "798a3b54f78eb3cc20f118b914202855e003b252a7e479f022fe1c2d6b9b14c0",
+    "FJ3671.obj": "2a137c718b0f7f6150978730c78f9003db6dce5324e31ba5cb368d6ce7f57c58",
+    "FJ3672.obj": "579d28267ec22b2536878fe2c78947f812d60e3ce3b9e5621f1faab7ce6f63f2",
+    "FJ3848.obj": "092a965e9d2e9e53b5d6f26e8c54adc4b093addb6a6dceb66da4118b3f5702ca"
+  },
+  "licenseEvidence": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+}

@@ -1,0 +1,3 @@
+Mendeleyev 1871: Public Domain Mark 1.0. Courtesy of Science History Institute, Roy G. Neville Historical Chemical Library. Original unchanged. https://digital.sciencehistory.org/works/9c67wp122
+Meyer 1864: Kawarayaki, reproduction of p.137 of Die modernen Theorien der Chemie (1864). Original unchanged, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Periodic_table_Meyer_1864.png https://creativecommons.org/licenses/by-sa/4.0/
+Three.js r128 and OrbitControls: MIT, same authors and license retained in ../runtime/THREE-LICENSE.txt.

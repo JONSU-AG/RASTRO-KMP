@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala de pH 3D e Indicadores Químicos - RASTRO</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <div id="app-container">
+    <!-- Contenedor del Visor 3D -->
+    <div id="canvas-container">
+      <div id="labels-container"></div>
+
+      <!-- Barra superior informativa -->
+      <div class="top-bar">
+        <div class="app-title-card">
+          <h1> Escala de pH e Indicadores 3D</h1>
+          <p>Visualización logarítmica de [H₃O⁺] y [OH⁻], viraje de indicadores y equilibrio iónico</p>
+        </div>
+        <div class="toolbar-controls">
+          <button id="btn-toggle-labels" class="tool-btn active" title="Alternar visualización de etiquetas"> Etiquetas</button>
+          <button id="btn-reset-cam" class="tool-btn" title="Restablecer posición de cámara"> Restablecer Vista</button>
+        </div>
+      </div>
+
+      <!-- Controles inferiores: Slider de pH y soluciones comunes -->
+      <div class="bottom-controls-overlay">
+        <!-- Tarjeta del Slider de pH -->
+        <div class="ph-slider-card">
+          <div class="slider-header">
+            <span class="slider-label">Potencial de Hidrógeno (pH):</span>
+            <span class="ph-badge" id="ph-display-val">7.0</span>
+          </div>
+          <div class="slider-wrapper">
+            <input type="range" id="ph-slider" class="ph-range" min="0" max="14" step="0.1" value="7.0">
+            <div class="scale-ticks">
+              <span>0 (Ácido Fuerte)</span>
+              <span>3</span>
+              <span>7 (Neutro)</span>
+              <span>11</span>
+              <span>14 (Base Fuerte)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chips de soluciones de la vida cotidiana y laboratorio -->
+        <div class="solutions-chips-wrapper">
+          <div class="chips-title">Soluciones de Referencia:</div>
+          <div class="chips-list" id="solution-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra lateral derecha -->
+    <div id="sidebar">
+      <div id="indicators-container"></div>
+      <div id="education-container"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+  <script src="js/data/ph-data.js"></script>
+  <script src="js/models/ph-beaker.js"></script>
+  <script src="js/ui/indicators-panel.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

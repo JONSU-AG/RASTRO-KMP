@@ -1,0 +1,362 @@
+/**
+ * RECURSOS EDUCATIVOS RASTRO (KMP)
+ * Estilos: Laboratorio de Movimiento Armónico Simple (MAS)
+ */
+
+:root {
+  --bg-primary: #0a0f1d;
+  --bg-card: rgba(15, 23, 42, 0.88);
+  --bg-card-border: rgba(56, 189, 248, 0.22);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  --accent-amber: #f59e0b;
+  --panel-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#app-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#header-hud, #sidebar-controls, #kinematics-card, #footer-hud {
+  pointer-events: auto;
+}
+
+/* Header HUD */
+#header-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(180deg, rgba(10, 15, 29, 0.95) 0%, rgba(10, 15, 29, 0) 100%);
+}
+
+.brand-block h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-block .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hud-stats-group {
+  display: flex;
+  gap: 12px;
+}
+
+.hud-stat-pill {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.stat-val-bold {
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+/* Sidebar Controles (Izquierda) */
+#sidebar-controls {
+  position: absolute;
+  top: 75px;
+  left: 20px;
+  width: 320px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--panel-radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-cyan);
+  margin-bottom: 2px;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.slider-header strong {
+  color: #fff;
+}
+
+.custom-range {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+/* Panel Derecho: Cinemática, Energías y Gráficas */
+#kinematics-card {
+  position: absolute;
+  top: 75px;
+  right: 20px;
+  width: 330px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--panel-radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+/* Indicadores Cinemáticos */
+.kinematic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: rgba(10, 15, 29, 0.6);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+}
+
+.kinematic-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kinematic-val {
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+/* Barras de Energía */
+.energy-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.energy-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.energy-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.bar-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  transition: width 0.05s linear;
+}
+.fill-cinetica { background: var(--accent-emerald); }
+.fill-potencial { background: var(--accent-cyan); }
+.fill-mecanica { background: var(--accent-amber); }
+
+/* Canvas de Ondas Cinemáticas Temporales (x, v, a) */
+.chart-box {
+  background: rgba(10, 15, 29, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#shm-waves-chart {
+  width: 100%;
+  height: 95px;
+  background: #020617;
+  border-radius: 4px;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-x { background-color: #38bdf8; }
+.dot-v { background-color: #10b981; }
+.dot-a { background-color: #ef4444; }
+
+/* Ficha Teórica */
+.theory-block {
+  font-size: 0.73rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.4);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.theory-block strong {
+  color: #fff;
+}
+
+/* Footer HUD */
+#footer-hud {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 12px;
+  background: linear-gradient(0deg, rgba(10, 15, 29, 0.95) 0%, rgba(10, 15, 29, 0) 100%);
+}
+
+.hud-btn {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--bg-card-border);
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-cyan);
+}
+
+.hud-btn.primary {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #38bdf8;
+}
+
+.hud-btn.active {
+  background: var(--accent-emerald);
+  color: #064e3b;
+  border-color: #34d399;
+}
+
+/* Mobile */
+@media (max-width: 840px) {
+  #sidebar-controls {
+    width: 270px;
+    top: 60px;
+    left: 10px;
+    max-height: calc(100vh - 140px);
+  }
+
+  #kinematics-card {
+    display: none;
+  }
+
+  #footer-hud {
+    padding: 8px;
+    gap: 6px;
+  }
+}
+

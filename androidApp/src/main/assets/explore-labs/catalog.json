@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 1,
+  "resources": [
+    {
+      "id": "human-heart",
+      "title": "Corazón humano",
+      "subject": "Biología",
+      "topic": "Sistema cardiovascular",
+      "description": "Recorre la circulación y selecciona las estructuras del corazón en su anatomía 3D.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/human-heart/index.html",
+      "sourceUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "attribution": "BodyParts3D, © The Database Center for Life Science · CC BY-SA 2.1 Japan. Conversión GLB por RASTRO; modelo fuente 4.0 con reducción geométrica del archivo original.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t08_s03"
+        ]
+      }
+    },
+    {
+      "id": "ciclo_calvin_interactivo",
+      "title": "Ciclo de Calvin",
+      "subject": "Biología",
+      "topic": "Fotosíntesis",
+      "description": "Observa la fijación de carbono y la organización esquemática de la RuBisCO.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/ciclo_calvin_interactivo/index.html",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t06_s02"
+        ]
+      }
+    },
+    {
+      "id": "fermentacion_celular_interactiva",
+      "title": "Fermentación celular",
+      "subject": "Biología",
+      "topic": "Metabolismo",
+      "description": "Compara las rutas láctica y alcohólica. La fermentación permite regenerar NAD⁺.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/fermentacion_celular_interactiva/index.html",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/7-5-metabolism-without-oxygen",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t06_s03"
+        ]
+      }
+    },
+    {
+      "id": "ciclo_nitrogeno_microbiano",
+      "title": "Ciclo del nitrógeno",
+      "subject": "Biología",
+      "topic": "Ecología",
+      "description": "Explora la participación de microorganismos en las transformaciones del nitrógeno.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/ciclo_nitrogeno_microbiano/index.html",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t13_s02"
+        ]
+      }
+    },
+    {
+      "id": "regulacion_hormonal_feedback",
+      "title": "Sistema endocrino",
+      "subject": "Biología",
+      "topic": "Regulación hormonal",
+      "description": "Ubica órganos endocrinos y observa sus circuitos de retroalimentación.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/regulacion_hormonal_feedback/index.html",
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology/pages/17-4-the-thyroid-gland",
+      "attribution": "JOHJNA · adaptación RASTRO; código MIT y diagramas CC BY 4.0; Three.js MIT",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s04"
+        ]
+      }
+    },
+    {
+      "id": "potencial_accion_neuronal",
+      "title": "Potencial de acción",
+      "subject": "Biología",
+      "topic": "Sistema nervioso",
+      "description": "Observa la membrana, el axón y una curva ilustrativa de sus cambios de voltaje.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/potencial_accion_neuronal/index.html",
+      "sourceUrl": "https://neurotext.library.stonybrook.edu/C2/C2_4/C2_4.html",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s02"
+        ]
+      }
+    },
+    {
+      "id": "sistema_nervioso_autonomo",
+      "title": "Sistema nervioso autónomo",
+      "subject": "Biología",
+      "topic": "Sistema nervioso",
+      "description": "Compara la organización simpática y parasimpática y sus órganos de destino.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/sistema_nervioso_autonomo/index.html",
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s03"
+        ]
+      }
+    },
+    {
+      "id": "homeostasis_termorregulacion",
+      "title": "Termorregulación",
+      "subject": "Biología",
+      "topic": "Homeostasis",
+      "description": "Relaciona los mecanismos de pérdida y conservación de calor.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/homeostasis_termorregulacion/index.html",
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t02_s02"
+        ]
+      }
+    },
+    {
+      "id": "formacion_orina_nefrona",
+      "title": "Nefrona",
+      "subject": "Biología",
+      "topic": "Sistema urinario",
+      "description": "Recorre la estructura esquemática de la nefrona y su gradiente osmótico.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/formacion_orina_nefrona/index.html",
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s01"
+        ]
+      }
+    },
+    {
+      "id": "digestion_absorcion_nutrientes",
+      "title": "Absorción intestinal",
+      "subject": "Biología",
+      "topic": "Sistema digestivo",
+      "description": "Observa una vellosidad y las rutas de absorción hacia sangre y linfa.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/digestion_absorcion_nutrientes/index.html",
+      "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t08_s01"
+        ]
+      }
+    },
+    {
+      "id": "ciclos_vida_parasitos",
+      "title": "Ciclos de parásitos",
+      "subject": "Biología",
+      "topic": "Parasitología",
+      "description": "Compara formas esquemáticas y ciclos de transmisión.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/ciclos_vida_parasitos/index.html",
+      "sourceUrl": "https://www.cdc.gov/dpdx/taeniasis/",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t13_s03"
+        ]
+      }
+    },
+    {
+      "id": "clasificacion_seres_vivos",
+      "title": "Diversidad celular",
+      "subject": "Biología",
+      "topic": "Tipos celulares",
+      "description": "Compara representaciones de células y organismos. La imagen no representa una escala evolutiva.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/clasificacion_seres_vivos/index.html",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t12_s04"
+        ]
+      }
+    },
+    {
+      "id": "biotecnologia_edicion_genetica",
+      "title": "Biotecnología",
+      "subject": "Biología",
+      "topic": "ADN y técnicas",
+      "description": "Explora representaciones de plásmidos, PCR, electroforesis y CRISPR-Cas9.",
+      "engine": "web-reviewed",
+      "asset": "reviewed/biotecnologia_edicion_genetica/index.html",
+      "sourceUrl": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology",
+      "attribution": "Fuente y condiciones de la ilustración conservadas en el propio visor y reference-source.json.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t04_s04"
+        ]
+      }
+    },
+    {
+      "id": "celula_animal_3d",
+      "title": "Célula animal",
+      "subject": "Biología",
+      "topic": "Célula eucariota animal",
+      "description": "Ilustración rotulada y modelo 3D en corte con los mismos organelos: núcleo, retículos, Golgi, mitocondrias y más.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/celula_animal_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Ilustración y modelo 3D procedimentales creados por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t05_s03",
+          "bio_t05_s04"
+        ]
+      }
+    },
+    {
+      "id": "celula_vegetal_rotulada",
+      "title": "Célula vegetal",
+      "subject": "Biología",
+      "topic": "Célula eucariota vegetal",
+      "description": "Ilustración y modelo 3D de la célula vegetal: pared celular, plasmodesmos, vacuola central, cloroplastos, núcleo y demás organelos.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/celula_vegetal_rotulada/index.html",
+      "sourceUrl": "",
+      "attribution": "Ilustración y modelo 3D procedimentales creados por RASTRO (licencia MIT); motor 3D three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t05_s04"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/ciclo_celular.png",
+      "id": "ciclo_celular",
+      "title": "Ciclo celular",
+      "subject": "Biología",
+      "topic": "Ciclo celular",
+      "description": "Rueda G1, S, G2 y M con la cantidad de ADN y los tres puntos de control; prueba ADN dañado, sin p53 o con colchicina. Con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/ciclo_celular/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t10_s01",
+          "bio_t10_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/meiosis.png",
+      "id": "meiosis",
+      "title": "Meiosis paso a paso",
+      "subject": "Biología",
+      "topic": "Meiosis",
+      "description": "Sinapsis, crossing over, meiosis I que separa homólogos y meiosis II que separa hermanas; incluye la no disyunción. Con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/meiosis/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t10_s03",
+          "bio_t10_s04"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/herencia_mendeliana.png",
+      "id": "herencia_mendeliana",
+      "title": "Herencia y cuadro de Punnett",
+      "subject": "Biología",
+      "topic": "Genética mendeliana",
+      "description": "Elige los padres y mira cómo se forman los gametos y se llena el cuadro: monohíbrido, dihíbrido, dominancia incompleta, grupos ABO y daltonismo. Con 5 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/herencia_mendeliana/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t11_s01",
+          "bio_t11_s02",
+          "bio_t11_s03"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/piramide_energia.png",
+      "id": "piramide_energia",
+      "title": "Pirámide de energía",
+      "subject": "Biología",
+      "topic": "Ecosistema y redes tróficas",
+      "description": "La energía sube por la cadena y en cada salto solo pasa el 10 %; el resto se pierde como calor. Puna, pradera y lago andino, con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/piramide_energia/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t13_s01"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/mutaciones.png",
+      "id": "mutaciones",
+      "title": "Mutaciones paso a paso",
+      "subject": "Biología",
+      "topic": "Mutaciones",
+      "description": "Cambia una letra del gen de la beta-globina y mira la proteína (falciforme, nonsense, corrimiento del marco) o el cariotipo de Down, Turner, Klinefelter y más. Con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/mutaciones/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t11_s04"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/origen_vida.png",
+      "id": "origen_vida",
+      "title": "Origen de la vida",
+      "subject": "Biología",
+      "topic": "Origen de la vida",
+      "description": "Experimentos de Redi, Spallanzani, Pasteur y Miller-Urey dibujados paso a paso, y su línea del tiempo.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/origen_vida/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t12_s01"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/seleccion_natural.png",
+      "id": "seleccion_natural",
+      "title": "Selección natural",
+      "subject": "Biología",
+      "topic": "Evolución",
+      "description": "Polillas sobre corteza clara o con hollín, bacterias frente a un antibiótico y órganos homólogos y análogos. Con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/seleccion_natural/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t12_s02",
+          "bio_t12_s03"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/eutrofizacion.png",
+      "id": "eutrofizacion",
+      "title": "Eutrofización de un lago",
+      "subject": "Biología",
+      "topic": "Contaminación ambiental",
+      "description": "Nitratos y fosfatos que llegan a un lago: floración de algas, bloqueo de luz, anoxia y muerte de peces. Con 4 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/eutrofizacion/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t13_s04"
+        ]
+      }
+    },
+    {
+      "id": "celula_procariota_3d",
+      "title": "Célula procariota (bacteria)",
+      "subject": "Biología",
+      "topic": "Célula procariota",
+      "description": "Bacteria en corte: pared, membrana, nucleoide, plásmidos, ribosomas y flagelo.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/celula_procariota_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t05_s01"
+        ]
+      }
+    },
+    {
+      "id": "membrana_plasmatica_3d",
+      "title": "Membrana plasmática",
+      "subject": "Biología",
+      "topic": "Membrana plasmática",
+      "description": "Mosaico fluido: fosfolípidos, proteínas, colesterol, glucocálix y transporte por un canal.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/membrana_plasmatica_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t05_s02"
+        ]
+      }
+    },
+    {
+      "id": "mitocondria_3d",
+      "title": "Mitocondria",
+      "subject": "Biología",
+      "topic": "Respiración celular",
+      "description": "Mitocondria en corte: membranas, crestas, matriz y ATP sintasa.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/mitocondria_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t06_s03",
+          "bio_t06_s04"
+        ]
+      }
+    },
+    {
+      "id": "cloroplasto_3d",
+      "title": "Cloroplasto",
+      "subject": "Biología",
+      "topic": "Fotosíntesis",
+      "description": "Cloroplasto en corte: tilacoides, granas, estroma y ADN propio.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/cloroplasto_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t06_s01",
+          "bio_t06_s02"
+        ]
+      }
+    },
+    {
+      "id": "adn_3d",
+      "title": "ADN: la doble hélice",
+      "subject": "Biología",
+      "topic": "Ácidos nucleicos",
+      "description": "Doble hélice con pares A-T y G-C, puentes de hidrógeno y esqueleto azúcar-fosfato.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/adn_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t04_s04"
+        ]
+      }
+    },
+    {
+      "id": "neurona_3d",
+      "title": "Neurona",
+      "subject": "Biología",
+      "topic": "Tejido nervioso",
+      "description": "Neurona con mielina y nodos de Ranvier; mira avanzar el impulso nervioso.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/neurona_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t07_s04",
+          "bio_t09_s02"
+        ]
+      }
+    },
+    {
+      "id": "encefalo_3d",
+      "title": "Encéfalo humano",
+      "subject": "Biología",
+      "topic": "Sistema nervioso central",
+      "description": "Lóbulos del cerebro, cerebelo, tronco encefálico y médula espinal.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/encefalo_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s02"
+        ]
+      }
+    },
+    {
+      "id": "ojo_3d",
+      "title": "El ojo humano",
+      "subject": "Biología",
+      "topic": "Órganos de los sentidos: vista",
+      "description": "Corte del ojo: córnea, cristalino, retina y el camino de la luz.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/ojo_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s02"
+        ]
+      }
+    },
+    {
+      "id": "oido_3d",
+      "title": "El oído humano",
+      "subject": "Biología",
+      "topic": "Órganos de los sentidos: oído",
+      "description": "Oído externo, medio e interno: huesecillos, cóclea y conductos semicirculares.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/oido_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s02"
+        ]
+      }
+    },
+    {
+      "id": "respiratorio_3d",
+      "title": "Aparato respiratorio",
+      "subject": "Biología",
+      "topic": "Sistema respiratorio",
+      "description": "Tráquea, bronquios, pulmones, alvéolos y diafragma con la respiración animada.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/respiratorio_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t08_s02"
+        ]
+      }
+    },
+    {
+      "id": "digestivo_3d",
+      "title": "Aparato digestivo",
+      "subject": "Biología",
+      "topic": "Sistema digestivo",
+      "description": "Tubo digestivo y glándulas anexas; sigue el recorrido del bolo alimenticio.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/digestivo_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t08_s01"
+        ]
+      }
+    },
+    {
+      "id": "urinario_3d",
+      "title": "Aparato urinario y riñón",
+      "subject": "Biología",
+      "topic": "Sistema excretor",
+      "description": "Riñones (uno en corte), uréteres, vejiga y uretra con sus vasos.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/urinario_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t09_s01"
+        ]
+      }
+    },
+    {
+      "id": "sangre_3d",
+      "title": "Sangre y elementos figurados",
+      "subject": "Biología",
+      "topic": "Sangre",
+      "description": "Glóbulos rojos, glóbulos blancos y plaquetas circulando por un vaso.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/sangre_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t08_s04"
+        ]
+      }
+    },
+    {
+      "id": "musculo_3d",
+      "title": "Músculo esquelético y sarcómero",
+      "subject": "Biología",
+      "topic": "Tejido muscular",
+      "description": "Del músculo al sarcómero: actina y miosina en contracción.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/musculo_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t07_s04"
+        ]
+      }
+    },
+    {
+      "id": "hueso_3d",
+      "title": "Hueso largo",
+      "subject": "Biología",
+      "topic": "Tejido óseo",
+      "description": "Hueso largo en corte: epífisis, diáfisis, hueso compacto y esponjoso y médula.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/hueso_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t07_s03"
+        ]
+      }
+    },
+    {
+      "id": "piel_3d",
+      "title": "La piel",
+      "subject": "Biología",
+      "topic": "Tejido epitelial y conectivo: la piel",
+      "description": "Epidermis, dermis e hipodermis con pelo, glándulas, vasos y receptores.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/piel_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t07_s03"
+        ]
+      }
+    },
+    {
+      "id": "flor_3d",
+      "title": "Partes de la flor",
+      "subject": "Biología",
+      "topic": "Reproducción de las plantas",
+      "description": "Flor completa: sépalos, pétalos, estambres y pistilo con sus partes.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/flor_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t02_s03"
+        ]
+      }
+    },
+    {
+      "id": "hoja_3d",
+      "title": "Corte transversal de la hoja",
+      "subject": "Biología",
+      "topic": "Tejidos vegetales",
+      "description": "Corte de la hoja: epidermis, parénquimas, xilema, floema y estomas.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/hoja_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t07_s01",
+          "bio_t07_s02"
+        ]
+      }
+    },
+    {
+      "id": "mitosis_3d",
+      "title": "Mitosis paso a paso",
+      "subject": "Biología",
+      "topic": "Mitosis",
+      "description": "Profase, metafase, anafase y telofase animadas, con huso y cromosomas.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/mitosis_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t10_s02"
+        ]
+      }
+    },
+    {
+      "id": "virus_3d",
+      "title": "Estructura de un virus",
+      "subject": "Biología",
+      "topic": "Virus",
+      "description": "Virus envuelto en corte: espículas, envoltura, cápside y ácido nucleico.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/virus_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "biologia": [
+          "bio_t12_s04"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/circuitos-electricos.png",
+      "id": "circuitos-electricos",
+      "title": "Circuitos Eléctricos",
+      "subject": "Física",
+      "topic": "Circuitos Eléctricos",
+      "description": "Serie, paralelo y mixto con la corriente en movimiento: resistencia equivalente, corrientes, voltajes y potencia, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/circuitos-electricos/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t09_s01",
+          "fis_t09_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/estatica-equilibrio.png",
+      "id": "estatica-equilibrio",
+      "title": "Estática y Equilibrio",
+      "subject": "Física",
+      "topic": "Estática y Equilibrio",
+      "description": "Palanca con pesos movibles y momentos en vivo (ΣM = 0), más ejercicios resueltos: balancín, barra con dos apoyos y palanca.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/estatica-equilibrio/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t04_s01",
+          "fis_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/funciones-matematicas.png",
+      "id": "funciones-matematicas",
+      "title": "Funciones Matemáticas",
+      "subject": "Álgebra",
+      "topic": "Funciones Matemáticas",
+      "description": "Lineal, cuadrática, exponencial, logarítmica y seno: mueve coeficientes y mira vértice, raíces y asíntotas, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/funciones-matematicas/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "algebra": [
+          "alg_t12_s01",
+          "alg_t12_s02",
+          "alg_t13_s01",
+          "alg_t13_s02",
+          "alg_t14_s01",
+          "alg_t14_s02"
+        ],
+        "trigonometria": [
+          "trig_t10_s01",
+          "trig_t10_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/limites-continuidad.png",
+      "id": "limites-continuidad",
+      "title": "Límites y Continuidad",
+      "subject": "Álgebra",
+      "topic": "Límites y Continuidad",
+      "description": "Acércate a un punto por la izquierda y por la derecha: huecos, saltos, asíntotas y continuidad, con 3 ejercicios resueltos (0/0, al infinito, a trozos).",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/limites-continuidad/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {}
+    },
+    {
+      "previewAsset": "courses/previews/movimiento-circular.png",
+      "id": "movimiento-circular",
+      "title": "Movimiento circular",
+      "subject": "Física",
+      "topic": "Movimiento circular",
+      "description": "MCU con vectores v y ac en vivo: periodo, frecuencia y ángulo barrido, más ejercicios resueltos (RPM, aceleración centrípeta y poleas con faja).",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/movimiento-circular/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t02_s01",
+          "fis_t02_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/mru-mruv.png",
+      "id": "mru-mruv",
+      "title": "MRU y MRUV",
+      "subject": "Física",
+      "topic": "Cinemática",
+      "description": "Autos en una pista con su gráfica x–t y v–t: MRU, MRUV, tiempo de encuentro y frenado, con ejercicios resueltos paso a paso.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/mru-mruv/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t02_s01",
+          "fis_t02_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/movimiento-parabolico.png",
+      "id": "movimiento-parabolico",
+      "title": "Movimiento parabólico",
+      "subject": "Física",
+      "topic": "Movimiento parabólico",
+      "description": "Lanza un proyectil y mira sus componentes vx y vy en vivo: altura máxima, tiempo de vuelo y alcance, con 4 ejercicios resueltos paso a paso.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/movimiento-parabolico/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t02_s01",
+          "fis_t02_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/numeros-complejos.png",
+      "id": "numeros-complejos",
+      "title": "Números Complejos",
+      "subject": "Álgebra",
+      "topic": "Números Complejos",
+      "description": "Arrastra complejos en el plano de Argand: módulo, argumento, forma polar, suma y producto que gira, con ejercicios resueltos (3 + 4i, conjugados, potencias de i).",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/numeros-complejos/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "algebra": [
+          "alg_t11_s01",
+          "alg_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/ondas-mecanicas.png",
+      "id": "ondas-mecanicas",
+      "title": "Ondas mecánicas",
+      "subject": "Física",
+      "topic": "Ondas mecánicas",
+      "description": "Ondas transversales y longitudinales en movimiento: cresta, valle, λ, amplitud y v = λ·f, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/ondas-mecanicas/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t11_s01",
+          "fis_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/optica-geometrica.png",
+      "id": "optica-geometrica",
+      "title": "Óptica Geométrica",
+      "subject": "Física",
+      "topic": "Óptica Geométrica",
+      "description": "Lente convergente, divergente y espejo cóncavo con rayos principales: dónde se forma la imagen y cómo es, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/optica-geometrica/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t11_s01",
+          "fis_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/plano-inclinado.png",
+      "id": "plano-inclinado",
+      "title": "Plano inclinado",
+      "subject": "Física",
+      "topic": "Plano inclinado",
+      "description": "Cambia ángulo, masa y rozamiento: peso descompuesto, normal, fricción y aceleración en vivo, con 3 ejercicios resueltos (con y sin rozamiento, ángulo crítico).",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/plano-inclinado/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t03_s01",
+          "fis_t03_s02",
+          "fis_t04_s01",
+          "fis_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/probabilidad-estadistica.png",
+      "id": "probabilidad-estadistica",
+      "title": "Probabilidad y Estadística",
+      "subject": "Razonamiento Matemático",
+      "topic": "Probabilidad y Estadística",
+      "description": "Lanza monedas y dados y compara la frecuencia con la probabilidad teórica; ejercicios resueltos de espacio muestral (dos monedas, dos dados, urna).",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/probabilidad-estadistica/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "raz_matematico": [
+          "rm_t06_s01",
+          "rm_t06_s02",
+          "rm_t07_s01",
+          "rm_t07_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/proyectiles-resistencia.png",
+      "id": "proyectiles-resistencia",
+      "title": "Proyectiles con Resistencia",
+      "subject": "Física",
+      "topic": "Proyectiles con Resistencia",
+      "description": "Compara un tiro ideal con uno que sufre resistencia del aire: cuánto se acortan el alcance y la altura.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/proyectiles-resistencia/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t02_s01",
+          "fis_t02_s02",
+          "fis_t03_s01",
+          "fis_t03_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/vectores-interactivos.png",
+      "id": "vectores-interactivos",
+      "title": "Vectores paso a paso",
+      "subject": "Física",
+      "topic": "Vectores Interactivos",
+      "description": "Componentes, suma (polígono y paralelogramo), resta y producto escalar arrastrando flechas, más 6 ejercicios resueltos paso a paso.",
+      "engine": "web-course",
+      "asset": "courses/simulaciones/vectores-interactivos/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t01_s01",
+          "fis_t01_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/campo_magnetico_3d.png",
+      "id": "campo_magnetico_3d",
+      "title": "Campo Magnético 3D e Interacciones Electromagnéticas",
+      "subject": "Física",
+      "topic": "Campo Magnético 3D e Interacciones Electromagnéticas",
+      "description": "Líneas de campo de imanes y corrientes en 3D: polos, dirección del campo y fuerza entre imanes.",
+      "engine": "web-course",
+      "asset": "courses/recursos/campo_magnetico_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t10_s01",
+          "fis_t10_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/capas_atmosfera_3d.png",
+      "id": "capas_atmosfera_3d",
+      "title": "Capas de la Atmósfera 3D",
+      "subject": "Geografía",
+      "topic": "Capas de la Atmósfera 3D",
+      "description": "Troposfera, estratosfera, mesosfera, termosfera y exosfera con su altura, temperatura y fenómenos típicos.",
+      "engine": "web-course",
+      "asset": "courses/recursos/capas_atmosfera_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t05_s01",
+          "geo_t05_s02"
+        ],
+        "quimica": [
+          "quim_t16_s01",
+          "quim_t16_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/ciclo_agua_3d.png",
+      "id": "ciclo_agua_3d",
+      "title": "Ciclo del Agua Interactivo 3D",
+      "subject": "Geografía",
+      "topic": "Ciclo del Agua Interactivo 3D",
+      "description": "Evaporación, condensación, precipitación, escorrentía e infiltración sobre un paisaje en 3D.",
+      "engine": "web-course",
+      "asset": "courses/recursos/ciclo_agua_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t06_s01",
+          "geo_t06_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/circunferencia_trigonometrica.png",
+      "id": "circunferencia_trigonometrica",
+      "title": "Circunferencia trigonométrica",
+      "subject": "Trigonometría",
+      "topic": "Circunferencia Trigonométrica Unitaria",
+      "description": "Arrastra el ángulo: seno, coseno y tangente como segmentos, valores exactos de ángulos notables y signos por cuadrante, con 3 ejercicios de reducción.",
+      "engine": "web-course",
+      "asset": "courses/recursos/circunferencia_trigonometrica/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "trigonometria": [
+          "trig_t04_s01",
+          "trig_t04_s02",
+          "trig_t05_s01",
+          "trig_t05_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/corrientes_oceanicas_interactivas.png",
+      "id": "corrientes_oceanicas_interactivas",
+      "title": "Corrientes Oceánicas",
+      "subject": "Geografía",
+      "topic": "Corrientes Oceánicas",
+      "description": "Corrientes cálidas y frías del planeta, incluida la de Humboldt frente al Perú, y su efecto en el clima.",
+      "engine": "web-course",
+      "asset": "courses/recursos/corrientes_oceanicas_interactivas/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t07_s01",
+          "geo_t07_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/enlaces_quimicos_3d.png",
+      "id": "enlaces_quimicos_3d",
+      "title": "Enlaces Químicos y Geometría Molecular 3D",
+      "subject": "Química",
+      "topic": "Enlaces Químicos y Geometría Molecular 3D",
+      "description": "Enlace iónico, covalente y metálico en 3D: cómo se transfieren o comparten los electrones.",
+      "engine": "web-course",
+      "asset": "courses/recursos/enlaces_quimicos_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t05_s01",
+          "quim_t05_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/equilibrio_quimico_3d.png",
+      "id": "equilibrio_quimico_3d",
+      "title": "Equilibrio Químico y Principio de Le Châtelier 3D",
+      "subject": "Química",
+      "topic": "Equilibrio Químico y Principio de Le Châtelier 3D",
+      "description": "Cambia concentración, presión o temperatura y mira hacia dónde se desplaza el equilibrio (principio de Le Châtelier).",
+      "engine": "web-course",
+      "asset": "courses/recursos/equilibrio_quimico_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t11_s01",
+          "quim_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/escala_ph_3d.png",
+      "id": "escala_ph_3d",
+      "title": "Escala de pH 3D e Indicadores Químicos",
+      "subject": "Química",
+      "topic": "Escala de pH 3D e Indicadores Químicos",
+      "description": "Sustancias de la vida diaria ordenadas de ácidas a básicas y el color que toman con los indicadores.",
+      "engine": "web-course",
+      "asset": "courses/recursos/escala_ph_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t12_s01",
+          "quim_t12_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/estaciones_ano_3d.png",
+      "id": "estaciones_ano_3d",
+      "title": "Estaciones del Año 3D",
+      "subject": "Geografía",
+      "topic": "Estaciones del Año 3D",
+      "description": "La Tierra alrededor del Sol con su eje inclinado: solsticios, equinoccios y por qué hay estaciones.",
+      "engine": "web-course",
+      "asset": "courses/recursos/estaciones_ano_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t03_s01",
+          "geo_t03_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/estructura_tierra_3d.png",
+      "id": "estructura_tierra_3d",
+      "title": "Estructura Interna de la Tierra 3D",
+      "subject": "Geografía",
+      "topic": "Estructura Interna de la Tierra 3D",
+      "description": "Corteza, manto, núcleo externo e interno en corte, con su estado, composición y profundidad.",
+      "engine": "web-course",
+      "asset": "courses/recursos/estructura_tierra_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t04_s01",
+          "geo_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/fases_luna_eclipses_3d.png",
+      "id": "fases_luna_eclipses_3d",
+      "title": "Fases de la Luna y Eclipses 3D",
+      "subject": "Geografía",
+      "topic": "Fases de la Luna y Eclipses 3D",
+      "description": "Posiciones del Sol, la Tierra y la Luna que producen las fases lunares y los eclipses de Sol y de Luna.",
+      "engine": "web-course",
+      "asset": "courses/recursos/fases_luna_eclipses_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t03_s01",
+          "geo_t03_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/gases_ideales_3d.png",
+      "id": "gases_ideales_3d",
+      "title": "Gases ideales",
+      "subject": "Química",
+      "topic": "Gases Ideales 3D",
+      "description": "Partículas en un cilindro con émbolo, manómetro y termómetro: PV = nRT y leyes de Boyle, Charles y Gay-Lussac, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/recursos/gases_ideales_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t09_s01",
+          "quim_t09_s02"
+        ],
+        "fisica": [
+          "fis_t07_s01",
+          "fis_t07_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/geometria_espacial_3d.png",
+      "id": "geometria_espacial_3d",
+      "title": "Geometría Espacial 3D",
+      "subject": "Geometría",
+      "topic": "Geometría Espacial 3D",
+      "description": "Prismas, pirámides, cilindros, conos y esferas en 3D con sus áreas y volúmenes.",
+      "engine": "web-course",
+      "asset": "courses/recursos/geometria_espacial_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geometria": [
+          "geom_t09_s01",
+          "geom_t09_s02",
+          "geom_t10_s01",
+          "geom_t10_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/geometria_molecular_3d.png",
+      "id": "geometria_molecular_3d",
+      "title": "Geometría Molecular 3D y Teoría RPECV",
+      "subject": "Química",
+      "topic": "Geometría Molecular 3D y Teoría RPECV",
+      "description": "Forma de las moléculas según la teoría RPECV: lineal, angular, trigonal, tetraédrica y más.",
+      "engine": "web-course",
+      "asset": "courses/recursos/geometria_molecular_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t05_s01",
+          "quim_t05_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/induccion_electromagnetica.png",
+      "id": "induccion_electromagnetica",
+      "title": "Inducción Electromagnética 3D (Leyes de Faraday y Lenz)",
+      "subject": "Física",
+      "topic": "Inducción Electromagnética 3D (Leyes de Faraday y Lenz)",
+      "description": "Mueve un imán dentro de una bobina: corriente inducida, ley de Faraday y sentido según la ley de Lenz.",
+      "engine": "web-course",
+      "asset": "courses/recursos/induccion_electromagnetica/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t10_s01",
+          "fis_t10_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/modelo_atomico_3d.png",
+      "id": "modelo_atomico_3d",
+      "title": "Modelo Atómico Interactivo 3D",
+      "subject": "Química",
+      "topic": "Modelo Atómico Interactivo 3D",
+      "description": "Núcleo, protones, neutrones y electrones por niveles: arma átomos y mira su configuración.",
+      "engine": "web-course",
+      "asset": "courses/recursos/modelo_atomico_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t03_s01",
+          "quim_t03_s02",
+          "quim_t04_s01",
+          "quim_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/secciones_conicas_3d.png",
+      "id": "secciones_conicas_3d",
+      "title": "Secciones Cónicas 3D",
+      "subject": "Geometría",
+      "topic": "Secciones Cónicas 3D",
+      "description": "Corta un cono con un plano y obtén circunferencia, elipse, parábola e hipérbola.",
+      "engine": "web-course",
+      "asset": "courses/recursos/secciones_conicas_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geometria": [
+          "geom_t11_s01",
+          "geom_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/sistema_solar_3d.png",
+      "id": "sistema_solar_3d",
+      "title": "Sistema Solar 3D Interactivo",
+      "subject": "Geografía",
+      "topic": "Sistema Solar 3D Interactivo",
+      "description": "El Sol y los planetas en órbita, con su orden, tamaño relativo y datos principales.",
+      "engine": "web-course",
+      "asset": "courses/recursos/sistema_solar_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t03_s01",
+          "geo_t03_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/tabla_periodica.png",
+      "id": "tabla_periodica",
+      "title": "Tabla periódica",
+      "subject": "Química",
+      "topic": "Tabla Periódica Interactiva de los 118 Elementos",
+      "description": "118 elementos, tendencias, átomos, enlaces e historia en un espacio de estudio.",
+      "engine": "web-workspace",
+      "asset": "periodic-study/index.html",
+      "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
+      "attribution": "Datos adaptados: Bowserinator / Wikipedia, CC BY-SA 3.0; PubChem (NIH). Meyer: Kawarayaki, CC BY-SA 4.0. Mendeléyev 1871: dominio público, cortesía de Science History Institute. Fuentes y condiciones individuales dentro del visor.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t04_s01",
+          "quim_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/titulacion_acido_base.png",
+      "id": "titulacion_acido_base",
+      "title": "Titulación ácido-base",
+      "subject": "Química",
+      "topic": "Titulación Ácido-Base Virtual 3D",
+      "description": "Agrega NaOH a HCl: curva de pH en vivo, color del indicador y punto de equivalencia, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/recursos/titulacion_acido_base/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t12_s01",
+          "quim_t12_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/transferencia_calor_3d.png",
+      "id": "transferencia_calor_3d",
+      "title": "Transferencia de Calor 3D",
+      "subject": "Física",
+      "topic": "Transferencia de Calor 3D",
+      "description": "Conducción, convección y radiación lado a lado para ver cómo viaja el calor en cada caso.",
+      "engine": "web-course",
+      "asset": "courses/recursos/transferencia_calor_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t07_s01",
+          "fis_t07_s02"
+        ],
+        "quimica": [
+          "quim_t02_s01",
+          "quim_t02_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/transformaciones_geometricas.png",
+      "id": "transformaciones_geometricas",
+      "title": "Transformaciones geométricas",
+      "subject": "Geometría",
+      "topic": "Transformaciones Geométricas",
+      "description": "Traslación, rotación, reflexión y homotecia de un triángulo con sus coordenadas y áreas, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/recursos/transformaciones_geometricas/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geometria": [
+          "geom_t11_s01",
+          "geom_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/volcan_3d.png",
+      "id": "volcan_3d",
+      "title": "Volcán Interactivo 3D",
+      "subject": "Geografía",
+      "topic": "Volcán Interactivo 3D",
+      "description": "Volcán en corte: cámara magmática, chimenea, cráter y tipos de erupción.",
+      "engine": "web-course",
+      "asset": "courses/recursos/volcan_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t04_s01",
+          "geo_t04_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/colisiones_1d.png",
+      "id": "colisiones_1d",
+      "title": "Choques en una dimensión",
+      "subject": "Física",
+      "topic": "Colisiones Unidimensionales 1D",
+      "description": "Choques elásticos, inelásticos y plásticos: cantidad de movimiento y energía antes y después, con 3 ejercicios resueltos (plástico, billar, retroceso).",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/colisiones_1d/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t05_s01",
+          "fis_t05_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/maquinas_simples.png",
+      "id": "maquinas_simples",
+      "title": "Máquinas simples",
+      "subject": "Física",
+      "topic": "Máquinas Simples 3D",
+      "description": "Palancas de 1.er, 2.º y 3.er género, poleas y polipastos con su ventaja mecánica, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/maquinas_simples/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t04_s01",
+          "fis_t04_s02",
+          "fis_t06_s01",
+          "fis_t06_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/movimiento_armonico_simple.png",
+      "id": "movimiento_armonico_simple",
+      "title": "Movimiento armónico simple",
+      "subject": "Física",
+      "topic": "Movimiento Armónico Simple (MAS) 3D",
+      "description": "Masa y resorte con su gráfica x(t) en vivo: ω, periodo, velocidad y aceleración máximas y energía, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/movimiento_armonico_simple/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t11_s01",
+          "fis_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/pendulo_simple.png",
+      "id": "pendulo_simple",
+      "title": "Péndulo simple",
+      "subject": "Física",
+      "topic": "Péndulo Simple No Lineal 3D",
+      "description": "Péndulo que oscila de verdad: periodo medido frente a T = 2π√(L/g), en la Tierra, la Luna o Júpiter, con 3 ejercicios resueltos.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/pendulo_simple/index.html",
+      "sourceUrl": "",
+      "attribution": "Laboratorio creado por RASTRO (licencia MIT): plano, animaciones y ejercicios resueltos propios.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "fisica": [
+          "fis_t11_s01",
+          "fis_t11_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/hidrocarburos_3d.png",
+      "id": "hidrocarburos_3d",
+      "title": "Hidrocarburos 3D",
+      "subject": "Química",
+      "topic": "Hidrocarburos 3D",
+      "description": "Alcanos, alquenos, alquinos y aromáticos en 3D: enlaces simples, dobles y triples y su nombre.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/hidrocarburos_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t14_s01",
+          "quim_t14_s02"
+        ]
+      }
+    },
+    {
+      "previewAsset": "courses/previews/biomoleculas_3d.png",
+      "id": "biomoleculas_3d",
+      "title": "Biomoléculas Interactivas 3D",
+      "subject": "Química",
+      "topic": "Biomoléculas Interactivas 3D",
+      "description": "Glúcidos, lípidos, proteínas y ácidos nucleicos en 3D: sus unidades y cómo se unen.",
+      "engine": "web-course",
+      "asset": "courses/laboratorios/biomoleculas_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Recurso local proporcionado para RASTRO. Se conservan los avisos de las dependencias en el paquete.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "quim_t15_s01",
+          "quim_t15_s02"
+        ]
+      }
+    },
+    {
+      "id": "globo_terrestre_3d",
+      "title": "Globo terrestre y líneas imaginarias",
+      "subject": "Geografía",
+      "topic": "Coordenadas y continentes",
+      "description": "Globo con continentes, el Perú y las líneas imaginarias; toca un punto para leer su latitud y longitud.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/globo_terrestre_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t02_s01",
+          "geo_t02_s02"
+        ]
+      }
+    },
+    {
+      "id": "placas_tectonicas_3d",
+      "title": "Tectónica de placas",
+      "subject": "Geografía",
+      "topic": "Tectónica de placas",
+      "description": "Subducción de Nazca bajo la Sudamericana, límite divergente y transformante, en movimiento.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/placas_tectonicas_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t04_s01",
+          "geo_t04_s02"
+        ]
+      }
+    },
+    {
+      "id": "sismos_3d",
+      "title": "Sismos: ondas y efectos",
+      "subject": "Geografía",
+      "topic": "Sismos",
+      "description": "Falla, hipocentro, epicentro, ondas P, S y superficiales, casas que tiemblan y sismograma.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/sismos_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t04_s01",
+          "geo_t04_s02"
+        ],
+        "fisica": [
+          "fis_t11_s01",
+          "fis_t11_s02"
+        ]
+      }
+    },
+    {
+      "id": "pisos_altitudinales_3d",
+      "title": "Las 8 regiones naturales",
+      "subject": "Geografía",
+      "topic": "Regiones naturales del Perú",
+      "description": "Corte de los Andes de la costa a la selva: chala, yunga, quechua, suni, puna, janca, rupa rupa y omagua con su altitud.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/pisos_altitudinales_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t08_s01",
+          "geo_t08_s02"
+        ]
+      }
+    },
+    {
+      "id": "relieve_peru_3d",
+      "title": "Relieve del Perú",
+      "subject": "Geografía",
+      "topic": "Relieve y regiones del Perú",
+      "description": "Mapa del Perú en 3D: costa, sierra y selva, ríos Marañón, Ucayali y Amazonas, lago Titicaca, Huascarán y ciudades.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/relieve_peru_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t06_s02",
+          "geo_t07_s02",
+          "geo_t11_s02"
+        ]
+      }
+    },
+    {
+      "id": "mar_peruano_3d",
+      "title": "El mar peruano",
+      "subject": "Geografía",
+      "topic": "Relieve submarino",
+      "description": "Plataforma, talud, fosa Perú-Chile y dorsal de Nazca, con la corriente de Humboldt y el afloramiento en movimiento.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/mar_peruano_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "geografia": [
+          "geo_t07_s01"
+        ]
+      }
+    },
+    {
+      "id": "estados_materia_3d",
+      "title": "Estados de la materia",
+      "subject": "Química",
+      "topic": "Materia",
+      "description": "Las mismas partículas en sólido, líquido y gas: cambia de estado y mira su orden y su movimiento.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/estados_materia_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t02_s03"
+        ]
+      }
+    },
+    {
+      "id": "isotopos_hidrogeno_3d",
+      "title": "Isótopos del hidrógeno",
+      "subject": "Química",
+      "topic": "Estructura atómica",
+      "description": "Protio, deuterio y tritio: mismo número de protones, distinto número de neutrones y de masa.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/isotopos_hidrogeno_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t03_s03"
+        ]
+      }
+    },
+    {
+      "id": "orbitales_3d",
+      "title": "Orbitales atómicos",
+      "subject": "Química",
+      "topic": "Estructura atómica",
+      "description": "Formas de los orbitales s, p y d alrededor del núcleo, orientados en los ejes x, y, z.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/orbitales_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t04_s01"
+        ]
+      }
+    },
+    {
+      "id": "cristal_nacl_3d",
+      "title": "Cristal de cloruro de sodio",
+      "subject": "Química",
+      "topic": "Enlace químico",
+      "description": "Red iónica de la sal: Na⁺ y Cl⁻ alternados, celda unitaria y número de coordinación 6.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/cristal_nacl_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t06_s02"
+        ]
+      }
+    },
+    {
+      "id": "agua_puentes_h_3d",
+      "title": "Agua y puentes de hidrógeno",
+      "subject": "Química",
+      "topic": "Enlace químico",
+      "description": "Molécula angular y polar del agua (104,5°), sus pares libres y los puentes de hidrógeno entre moléculas.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/agua_puentes_h_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t06_s04"
+        ]
+      }
+    },
+    {
+      "id": "carbono_alotropos_3d",
+      "title": "Alótropos del carbono",
+      "subject": "Química",
+      "topic": "Materia",
+      "description": "Diamante, grafito y fullereno C₆₀: el mismo carbono con estructuras y propiedades distintas.",
+      "engine": "web-anatomy",
+      "asset": "anatomia/carbono_alotropos_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t02_s02",
+          "qui_t16_s01"
+        ]
+      }
+    },
+    {
+      "id": "pila_daniell_3d",
+      "title": "Pila de Daniell",
+      "subject": "Química",
+      "topic": "Electroquímica",
+      "description": "Celda galvánica Zn | Cu: ánodo, cátodo, puente salino y electrones viajando por el cable (1,10 V).",
+      "engine": "web-anatomy",
+      "asset": "anatomia/pila_daniell_3d/index.html",
+      "sourceUrl": "",
+      "attribution": "Modelo 3D procedimental creado por RASTRO (licencia MIT) con three.js r128 (MIT). Formas y colores simplificados para estudiar.",
+      "licenseUrl": "",
+      "lessonIdsBySubject": {
+        "quimica": [
+          "qui_t15_s01"
+        ]
+      }
+    }
+  ]
+}

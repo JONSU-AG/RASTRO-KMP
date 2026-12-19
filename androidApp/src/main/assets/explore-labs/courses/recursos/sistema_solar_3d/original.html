@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sistema Solar 3D Interactivo - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg"></svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior con Controles y Planetas -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Sistema Solar 3D</h1>
+        <span>Mecánica Celeste y Astronomía</span>
+      </div>
+
+      <div class="top-controls-group">
+        <!-- Selector de Modo de Visualización -->
+        <button id="btn-mode-orbits" class="btn-secondary active">Órbitas Planetarias</button>
+        <button id="btn-mode-comparison" class="btn-secondary">Comparar Tamaños</button>
+
+        <!-- Selector de Velocidad -->
+        <div class="speed-controls">
+          <button class="speed-btn" data-speed="0">⏸</button>
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="5">5x</button>
+          <button class="speed-btn" data-speed="15">15x</button>
+        </div>
+
+        <button id="btn-toggle-labels" class="btn-secondary active">Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary">Vista Global</button>
+      </div>
+    </div>
+
+    <!-- Banner de Escala Pedagógica -->
+    <div class="scale-disclaimer-banner">
+       <strong>Aviso sobre Escalas:</strong> Las distancias interplanetarias reales son inmensamente superiores al tamaño de los cuerpos celestes. Para permitir su estudio interactivo conjunto, este recurso utiliza una escala visual adaptada donde las órbitas y los diámetros planetarios guardan proporciones relativas calibradas didácticamente.
+    </div>
+
+    <!-- Barra de Cuerpos Celestes -->
+    <div class="planets-scroll" id="planets-bar"></div>
+  </header>
+
+  <!-- Panel Educativo Lateral -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Cuerpo Celeste</h2>
+        <p id="panel-subtitle">Tipo de astro</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close">&times;</button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Descripción General</h3>
+      <p id="panel-desc"></p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Datos Físicos y Orbitales</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-focus-body" class="btn-secondary" style="flex: 1;"> Centrar Cámara</button>
+      <button id="btn-tts" class="btn-primary"> Escuchar</button>
+    </div>
+  </aside>
+
+  <!-- Dependencias Locales (Three.js r128 y OrbitControls) -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Lógica de la Aplicación -->
+  <script src="js/data/solar-data.js"></script>
+  <script src="js/models/solar-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

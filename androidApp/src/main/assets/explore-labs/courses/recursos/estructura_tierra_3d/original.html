@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Estructura Interna de la Tierra 3D - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg"></svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior con Título y Capas -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Estructura de la Tierra 3D</h1>
+        <span>Corte Transversal y Geodinámica</span>
+      </div>
+
+      <div class="top-controls-group">
+        <button id="btn-toggle-labels" class="btn-secondary active">Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary">Centrar</button>
+      </div>
+    </div>
+
+    <!-- Barra de Selección de Capas y Discontinuidades -->
+    <div class="layers-scroll" id="layers-bar"></div>
+  </header>
+
+  <!-- Control de Despiece / Apertura Concéntrica -->
+  <div class="controls-card">
+    <label for="slider-explode">Apertura y Despiece:</label>
+    <input type="range" id="slider-explode" min="0" max="1" step="0.02" value="0">
+  </div>
+
+  <!-- Panel Educativo Lateral -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Capa Terrestre</h2>
+        <p id="panel-subtitle">Subtítulo</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close">&times;</button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Descripción Geológica</h3>
+      <p id="panel-desc"></p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Propiedades Físico-Químicas</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-primary"> Escuchar</button>
+    </div>
+  </aside>
+
+  <!-- Dependencias Locales (Three.js r128 y OrbitControls) -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Lógica de la Aplicación -->
+  <script src="js/data/earth-data.js"></script>
+  <script src="js/models/earth-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

@@ -1,0 +1,451 @@
+/**
+ * Estilos para el Laboratorio Virtual de Titulación Ácido-Base
+ * Desarrollado por JOHJNA para RASTRO
+ */
+
+:root {
+  --bg-primary: #0b1120;
+  --bg-secondary: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.88);
+  --border-color: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #2563eb;
+  --accent-green: #22c55e;
+  --accent-pink: #f43f5e;
+  --accent-amber: #f59e0b;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+#canvas-container {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(circle at center, #1e293b 0%, #0b1120 100%);
+}
+
+#labels-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.label-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--accent-cyan);
+  color: #e2e8f0;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: auto;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+.top-bar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 460px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.app-title-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+.app-title-card h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-title-card p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.toolbar-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.tool-btn:hover {
+  background: #334155;
+  border-color: var(--accent-cyan);
+}
+
+.tool-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* Visor digital flotante de pH y volumen sobre el laboratorio */
+.digital-meter-overlay {
+  position: absolute;
+  top: 90px;
+  left: 20px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid #0284c7;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.meter-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.meter-lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.meter-val {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* Controles de dosificación inferiores */
+.bottom-controls-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 460px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.dosing-panel-card {
+  pointer-events: auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+.dosing-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.dosing-buttons-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-dose {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-dose:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
+}
+
+.btn-auto {
+  background: #0369a1;
+  border-color: #0284c7;
+}
+
+.btn-auto.active {
+  background: #b91c1c;
+  border-color: #ef4444;
+}
+
+.btn-reset {
+  background: #475569;
+}
+
+/* Barra lateral derecha */
+#sidebar {
+  width: 440px;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.sidebar-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.select-system {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  color: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.indicator-selector-group {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-indicator {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  color: #94a3b8;
+  padding: 6px 4px;
+  font-size: 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.btn-indicator:hover {
+  color: #fff;
+  border-color: #64748b;
+}
+
+.btn-indicator.active {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+/* Gráfico de la curva */
+.curve-wrapper {
+  background: #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #334155;
+  padding: 6px;
+}
+
+#curve-canvas {
+  width: 100%;
+  display: block;
+}
+
+/* Panel Educativo */
+#education-container {
+  padding: 14px 16px;
+  flex: 1;
+}
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.btn-tts {
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  color: #cbd5e1;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-tts:hover {
+  background: #334155;
+  color: #fff;
+}
+
+.live-status-box {
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-item .lbl {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.status-item .val {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.status-item .val.highlight {
+  color: #38bdf8;
+}
+
+.status-item .badge-equiv {
+  color: #f59e0b;
+}
+
+.edu-section h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.edu-section p {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.stoichiometry-box {
+  background: #0f172a;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+}
+
+.reaction-eq {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.reaction-ionic {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  #app-container {
+    flex-direction: column;
+  }
+  #sidebar {
+    width: 100%;
+    height: 48vh;
+  }
+  .top-bar, .bottom-controls-overlay {
+    right: 20px;
+  }
+}

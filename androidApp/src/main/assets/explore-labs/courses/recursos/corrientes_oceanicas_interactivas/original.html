@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corrientes Oceánicas — Simulación Cartográfica y de Afloramiento</title>
+  <meta name="description" content="Simulación interactiva de corrientes marinas superficiales, efecto de Coriolis, transporte de Ekman, afloramiento de la Corriente de Humboldt y el fenómeno de El Niño (ENSO).">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <span style="font-size: 1.5rem;"></span>
+      <h1>Corrientes Oceánicas</h1>
+      <span class="header-tag">Oceanografía y Clima</span>
+    </div>
+    <div class="header-info">
+      <span style="font-size: 0.8rem; color: #94a3b8;">Dinámica Geofísica de Fluidos Marinos</span>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <section class="viewport-section">
+      <div id="canvas-container"></div>
+      <div id="controls-container"></div>
+    </section>
+
+    <aside class="education-section">
+      <div id="education-container"></div>
+    </aside>
+  </main>
+
+  <!-- Datos y módulos de la aplicación -->
+  <script src="js/data/currents-data.js"></script>
+  <script src="js/models/ocean-map.js"></script>
+  <script src="js/ui/currents-controls.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

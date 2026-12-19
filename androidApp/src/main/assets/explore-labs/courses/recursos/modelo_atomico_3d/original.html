@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Modelo Atómico Interactivo 3D - JOHJNA</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../runtime/course-shell.css"></head>
+<body>
+  <!-- Contenedor 3D Three.js -->
+  <div id="canvas-container"></div>
+  <svg id="indicator-svg"></svg>
+  <div id="labels-container"></div>
+
+  <!-- Barra Superior con HUD y Presets -->
+  <header class="top-bar">
+    <div class="header-row">
+      <div class="app-title-card">
+        <h1>Átomo 3D</h1>
+        <span>Visualización Cuántica vs Bohr</span>
+      </div>
+      <div class="top-controls-group">
+        <button id="btn-mode-quantum" class="btn-secondary active">Nube Cuántica (|ψ|²)</button>
+        <button id="btn-mode-bohr" class="btn-secondary">Niveles de Bohr</button>
+        <button id="btn-compare-models" class="btn-secondary">Modelos Históricos</button>
+        <button id="btn-toggle-labels" class="btn-secondary active">Etiquetas</button>
+        <button id="btn-reset-view" class="btn-secondary">Centrar</button>
+      </div>
+    </div>
+
+    <!-- Banner de Advertencia Bohr -->
+    <div id="bohr-warning-banner">
+       <strong>Nota Científica:</strong> El modelo de Bohr es un esquema histórico útil para niveles discretos de energía. Físicamente los electrones <em>no</em> describen órbitas circulares planas fijas, sino nubes tridimensionales de probabilidad cuántica.
+    </div>
+
+    <!-- HUD de Magnitudes Atómicas -->
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Número Atómico (Z)</span>
+        <span id="hud-val-z" class="hud-value">6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Neutrones (N)</span>
+        <span id="hud-val-n" class="hud-value">6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Número Másico (A)</span>
+        <span id="hud-val-a" class="hud-value">12</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Electrones (e⁻)</span>
+        <span id="hud-val-e" class="hud-value">6</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Carga Neta</span>
+        <span id="hud-val-charge" class="hud-value charge-neutral">0 (Neutro)</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Símbolo Notación</span>
+        <span id="hud-val-symbol" class="hud-value"><sup>12</sup><sub>6</sub>C</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Configuración Electrónica</span>
+        <span id="hud-val-config" class="hud-value">1s² 2s² 2p²</span>
+      </div>
+    </div>
+
+    <!-- Selector Rápido de Elementos -->
+    <div class="presets-scroll" id="presets-bar"></div>
+  </header>
+
+  <!-- Panel Izquierdo: Constructor de Isótopos e Iones -->
+  <aside class="left-controls-panel">
+    <div class="panel-section-title">Ajuste de Partículas</div>
+    
+    <!-- Protones -->
+    <div class="particle-control-row">
+      <div class="particle-badge">
+        <div class="dot-indicator dot-proton"></div>
+        <span>Protones (p⁺)</span>
+      </div>
+      <div class="counter-buttons">
+        <button id="btn-p-minus" class="btn-counter">-</button>
+        <button id="btn-p-plus" class="btn-counter">+</button>
+      </div>
+    </div>
+
+    <!-- Neutrones -->
+    <div class="particle-control-row">
+      <div class="particle-badge">
+        <div class="dot-indicator dot-neutron"></div>
+        <span>Neutrones (n⁰)</span>
+      </div>
+      <div class="counter-buttons">
+        <button id="btn-n-minus" class="btn-counter">-</button>
+        <button id="btn-n-plus" class="btn-counter">+</button>
+      </div>
+    </div>
+
+    <!-- Electrones -->
+    <div class="particle-control-row">
+      <div class="particle-badge">
+        <div class="dot-indicator dot-electron"></div>
+        <span>Electrones (e⁻)</span>
+      </div>
+      <div class="counter-buttons">
+        <button id="btn-e-minus" class="btn-counter">-</button>
+        <button id="btn-e-plus" class="btn-counter">+</button>
+      </div>
+    </div>
+
+    <div class="slider-container">
+      <label for="slider-explode">Separación Nuclear (Despiece):</label>
+      <input type="range" id="slider-explode" min="0" max="1" step="0.02" value="0">
+    </div>
+
+    <!-- Isótopos Frecuentes -->
+    <div class="panel-section-title">Isótopos</div>
+    <div class="sub-buttons-group" id="isotope-buttons"></div>
+
+    <!-- Estados de Ion -->
+    <div class="panel-section-title">Iones (Carga)</div>
+    <div class="sub-buttons-group" id="ion-buttons"></div>
+  </aside>
+
+  <!-- Panel Educativo Lateral -->
+  <aside id="education-panel" class="education-panel hidden">
+    <div class="panel-header">
+      <div>
+        <h2 id="panel-title">Estructura Atómica</h2>
+        <p id="panel-subtitle">Subtítulo Descriptivo</p>
+      </div>
+      <button id="btn-close-panel" class="btn-close">&times;</button>
+    </div>
+
+    <div class="panel-section">
+      <h3>Descripción Física</h3>
+      <p id="panel-desc"></p>
+    </div>
+
+    <div class="panel-section">
+      <h3>Propiedades y Funciones</h3>
+      <ul id="panel-functions"></ul>
+    </div>
+
+    <div class="panel-section">
+      <h3>Parámetros Cuánticos / Datos</h3>
+      <div id="panel-details" class="details-grid"></div>
+    </div>
+
+    <div id="panel-key-fact" class="key-fact-box"></div>
+
+    <div class="panel-footer">
+      <button id="btn-tts" class="btn-primary"> Escuchar</button>
+    </div>
+  </aside>
+
+  <!-- Modal Comparativo de Modelos Atómicos -->
+  <div id="models-comparison-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="panel-header">
+        <h2>Evolución de los Modelos Atómicos</h2>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <p style="font-size: 13px; color: #86868b;">
+        Comparativa epistemológica desde la concepción mecanicista clásica hasta la mecánica cuántica ondulatoria actual.
+      </p>
+      <div id="models-timeline-container"></div>
+    </div>
+  </div>
+
+  <!-- Dependencias Locales (Three.js r128 y OrbitControls) -->
+  <script src="../../vendor/9274bbcec8d96168626c.js"></script>
+  <script src="../../vendor/02bb4ade710f3e607329.js"></script>
+
+  <!-- Datos y Lógica de la Aplicación -->
+  <script src="js/data/atomic-data.js"></script>
+  <script src="js/models/atomic-builder.js"></script>
+  <script src="js/ui/labels-manager.js"></script>
+  <script src="js/ui/education-panel.js"></script>
+  <script src="js/ui/interaction.js"></script>
+  <script src="js/main.js"></script>
+<script src="../../runtime/course-shell.js" defer></script></body>
+</html>

@@ -1,0 +1,41 @@
+name: RastroIPad
+options:
+  bundleIdPrefix: com.jonsuapps.rastro
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  RastroIPad:
+    type: application
+    platform: iOS
+    sources:
+      - path: RastroIPad
+      - path: ../../androidApp/src/main/assets/explore-labs
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonsuapps.rastro.ipad
+        PRODUCT_NAME: RastroIPad
+        PRODUCT_MODULE_NAME: RastroIPadHost
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: RASTRO PreU
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        SWIFT_VERSION: "5.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework RastroIPad"
+    preBuildScripts:
+      - name: Compile Kotlin
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          cd "$SRCROOT/../.."
+          bash ./gradlew -p ios-compose embedAndSignAppleFrameworkForXcode
+schemes:
+  RastroIPad:
+    build:
+      targets:
+        RastroIPad: all
